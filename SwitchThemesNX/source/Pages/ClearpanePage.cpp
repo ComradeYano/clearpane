@@ -70,7 +70,10 @@ void ClearpanePage::Render(int X, int Y)
 			{
 				const std::string msg = Clearpane::Install();
 				dirty = true;
-				Dialog(msg);
+				// Restart soon: the running HOME Menu and overlay still hold the old files' sizes for screens they
+				// haven't opened yet
+				if (YesNoPage::Ask(msg + "\n\nRestart now?", "Restart now", "Later"))
+					PlatformReboot();
 			}
 			catch (const std::exception& ex)
 			{
@@ -93,7 +96,8 @@ void ClearpanePage::Render(int X, int Y)
 			{
 				const std::string msg = Clearpane::Remove();
 				dirty = true;
-				Dialog(msg);
+				if (YesNoPage::Ask(msg + "\n\nRestart now?", "Restart now", "Later"))
+					PlatformReboot();
 			}
 			catch (const std::exception& ex)
 			{

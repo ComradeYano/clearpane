@@ -3,3 +3,8 @@
 
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Added for Clearpane (2026-11-11): patch-set files are binary, never line-ending converted
+*.cpd binary
+*.ips binary
+*.ttf binary

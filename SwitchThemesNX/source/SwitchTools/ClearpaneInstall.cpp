@@ -359,7 +359,7 @@ std::string Clearpane::Install()
 	WriteRecord(firmware, true, outs);
 
 	std::string msg = "Clearpane is installed for firmware " + firmware + " (" + std::to_string(outs.size()) +
-		" files). Restart the console to see it.";
+		" files). Restart the console before opening other screens.";
 	if (!skipped.empty())
 		msg += "\n\n" + skipped;
 	return msg;
@@ -400,6 +400,6 @@ std::string Clearpane::Remove()
 	std::string msg = "Clearpane is removed (" + std::to_string(removed) + " files";
 	if (missing)
 		msg += ", " + std::to_string(missing) + " were already gone";
-	msg += "). Restart the console.";
+	msg += "). Restart the console before opening other screens.";
 	return msg;
 }
