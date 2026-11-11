@@ -22,3 +22,9 @@ Menu and system apps with one button. Work in progress. Not affiliated with or e
   ID, and compares them with the sizes and SHA-256 hashes in `romfs/clearpane/<firmware>.json`. Read-only. Also in
   `SwitchTools/key_loader.cpp`: each program lookup now closes its location resolver and lr session (they were left
   open), and the error names the right call.
+- 2026-11-11, stage 3: Install and Remove (`source/SwitchTools/ClearpaneInstall.*`, main page
+  `source/Pages/ClearpanePage.*`, first in the list). The patch set (`romfs/clearpane/<firmware>.json`, one delta per
+  archive in `romfs/clearpane/<firmware>/`, fade patches, font) carries only our changes: each delta copies from
+  Nintendo's original read on the console and adds our bytes. Install checks every program's build ID and every
+  original's hash, builds and checks every file in memory, then writes them (temporary name, then rename) and a
+  record (`/config/clearpane/installed.json`); Remove deletes exactly the recorded files. Version 0.3.0.

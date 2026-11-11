@@ -22,8 +22,9 @@
 #include "Pages/SettingsPage.hpp"
 #include "Pages/RebootPage.cpp"
 #include "Pages/QlaunchPatchPage.hpp"
-// Added for Clearpane (2026-11-11): the read-only system file check (stage 2)
+// Added for Clearpane (2026-11-11): the read-only system file check (stage 2), the main page (stage 3)
 #include "Pages/ClearpaneCheckPage.hpp"
+#include "Pages/ClearpanePage.hpp"
 
 #include "SwitchTools/PatchMng.hpp"
 #include "fs.hpp"
@@ -396,6 +397,9 @@ int main(int argc, char **argv)
 		if (missingPatches)
 			t->AddPage(patchPage);
 
+		// Added for Clearpane (2026-11-11): its main page first
+		ClearpanePage *clearpane = new ClearpanePage();
+		t->AddPage(clearpane);
 		ThemesPage *p = new ThemesPage();
 		t->AddPage(p);
 		// Added for Clearpane (2026-11-11)
@@ -418,6 +422,7 @@ int main(int argc, char **argv)
 
 		MainLoop();
 		
+		delete clearpane;
 		delete p;
 		delete check;
 		delete up;
