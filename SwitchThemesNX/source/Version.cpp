@@ -1,3 +1,4 @@
+// Modified for Clearpane (2026-11-11): UPSTREAM_VER; the user agent names Clearpane after NXThemes.
 #include "Version.hpp"
 
 #ifdef _MSC_VER
@@ -6,6 +7,11 @@
 
 #ifndef GITVER
 	#define GITVER "Unknown version"
+#endif
+
+// The NXThemes Installer release this fork is based on (from the makefile)
+#ifndef UPSTREAM_VER
+	#define UPSTREAM_VER "unknown"
 #endif
 
 // VER_NUM and GITVER come from the makefile
@@ -18,4 +24,6 @@
 #endif
 
 const std::string Version::Commit = "Commit: " GITVER;
-const std::string Version::UserAgent = "NXThemes/" VER_NUM;
+// Services that check for "NXThemes/<version>" keep seeing the release this fork is based on
+const std::string Version::UserAgent = "NXThemes/" UPSTREAM_VER " (Clearpane/" VER_NUM ")";
+const std::string Version::Upstream = UPSTREAM_VER;

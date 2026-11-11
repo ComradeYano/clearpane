@@ -120,8 +120,9 @@ void TabRenderer::Render(int X, int Y)
 		CurrentControl->Render((int)SideRect.z + 30, (int)TopRect.w + 14);
 }
 
+// Modified for Clearpane (2026-11-11): window title.
 TabRenderer::TabRenderer() :
-Title("NXThemes Installer " + Version::Name)
+Title("Clearpane " + Version::Name)
 {
 	CurrentControl = nullptr;
 }

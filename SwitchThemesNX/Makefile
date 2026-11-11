@@ -1,4 +1,6 @@
 #---------------------------------------------------------------------------------
+# Modified for Clearpane (2026-11-11): TARGET, APP_TITLE, APP_AUTHOR, APP_VERSION, UPSTREAM_VERSION, -DUPSTREAM_VER.
+#---------------------------------------------------------------------------------
 .SUFFIXES:
 #---------------------------------------------------------------------------------
 
@@ -30,7 +32,7 @@ include $(DEVKITPRO)/libnx/switch_rules
 #     - icon.jpg
 #     - <libnx folder>/default_icon.jpg
 #---------------------------------------------------------------------------------
-TARGET		:=	$(notdir $(CURDIR))
+TARGET		:=	Clearpane
 BUILD		:=	build
 SOURCES		:=	Libs/SOIL2 Libs/stb_image Libs/zip \
 				source \
@@ -51,9 +53,11 @@ INCLUDES	:=	include Libs
 EXEFS_SRC	:=	exefs_src
 ROMFS	:=	romfs
 
-APP_TITLE	:=	NXThemes Installer
-APP_AUTHOR	:=	exelix
-APP_VERSION := 3.0.2
+APP_TITLE	:=	Clearpane
+APP_AUTHOR	:=	Clearpane, based on NXThemes Installer by exelix
+APP_VERSION := 0.1.0
+# The NXThemes Installer release this fork is based on (credits page, user agent)
+UPSTREAM_VERSION := 3.0.2
 
 GITVER ?= Unknown
 #---------------------------------------------------------------------------------
@@ -64,7 +68,7 @@ ARCH	:=	-march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE
 CFLAGS	:=	-O2 -ffunction-sections \
 			$(ARCH) $(DEFINES)
 
-CFLAGS	+=	$(INCLUDE) -D__SWITCH__ -Wall -Werror -DGITVER=\"$(GITVER)\"  -DMINIZ_NO_STDIO=1 -DVER_NUM=\"$(APP_VERSION)\"
+CFLAGS	+=	$(INCLUDE) -D__SWITCH__ -Wall -Werror -DGITVER=\"$(GITVER)\"  -DMINIZ_NO_STDIO=1 -DVER_NUM=\"$(APP_VERSION)\" -DUPSTREAM_VER=\"$(UPSTREAM_VERSION)\"
 
 ifneq ($(DEVBUILD),)         
 	CFLAGS	+=	-DDEVBUILD=1

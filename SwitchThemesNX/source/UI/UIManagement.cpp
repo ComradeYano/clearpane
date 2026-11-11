@@ -129,7 +129,8 @@ bool GFX::Init()
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 4);
 	glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
 	glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-	mainWindow = glfwCreateWindow(SCR_W, SCR_H, "NXThemesInstaller", nullptr, nullptr);
+	// Modified for Clearpane (2026-11-11): window name.
+	mainWindow = glfwCreateWindow(SCR_W, SCR_H, "Clearpane", nullptr, nullptr);
 	if (!mainWindow)
 	{
 		LOGf("glfw: failed to create window\n");

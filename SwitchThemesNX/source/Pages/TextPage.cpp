@@ -33,9 +33,11 @@ void TextPage::Update()
 	Parent->PageLeaveFocus(this);
 }
 
+// Modified for Clearpane (2026-11-11): credits name the fork and the release it's based on.
 CreditsPage::CreditsPage() :
-	creditsText("NXThemes installer by exelix - " + Version::Name + " - Core Ver." + SwitchThemesCommon::CoreVer +
+	creditsText("Clearpane " + Version::Name + " - Core Ver." + SwitchThemesCommon::CoreVer +
 		'\n' + Version::Commit +
+		"\nBased on NXThemes Installer " + Version::Upstream + " by exelix (GPL-2.0)" +
 		"\nSource: github.com/exelix11/SwitchThemeInjector"+
 		"\nDonations: ko-fi.com/exelix11\n\n")
 {

@@ -1,0 +1,47 @@
+# Added for Clearpane (2026-11-11): builds Clearpane.nro from this fork's main branch, the way upstream's
+# InstallerBuild.yml builds NXThemes Installer (which only runs on upstream's master branch).
+name: Clearpane
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+jobs:
+  Build:
+    runs-on: ubuntu-latest
+    container: devkitpro/devkita64:latest
+    steps:
+    - uses: actions/checkout@v2
+    - uses: actions/setup-dotnet@v5
+      with:
+        dotnet-version: '8.0.x'
+    - name: Toolchain versions
+      run: |
+        aarch64-none-elf-gcc --version | head -n 1
+        dkp-pacman -Q | grep -E 'libnx|devkitA64|switch-(curl|glfw|mesa|libdrm_nouveau|zlib)' || true
+    - name: Build sysmodule
+      run: |
+        cd ThemeSysmodule
+        make
+        # Sanity check that the sysmodule contains the correct version flag
+        strings ThemeSysmodule.nsp | grep -oE "THEME_SYMODULE:[0-9]{1,2}=" || exit 1
+        mkdir -p ../SwitchThemesNX/romfs/sysmodule/
+        cp ThemeSysmodule.nsp toolbox.json ../SwitchThemesNX/romfs/sysmodule/
+    - name: Generate C++ sources
+      run: |
+        cd NxThemeTool
+        dotnet run -- cppgen ../SwitchThemesNX/source/SwitchThemesCommon/Generated
+    - name: Build
+      run: |
+        cd $GITHUB_WORKSPACE/SwitchThemesNX/
+        make all "GITVER=CI-$GITHUB_SHA" -j6
+    - name: Package
+      run: |
+        cd $GITHUB_WORKSPACE/SwitchThemesNX/
+        mkdir artifacts
+        mv Clearpane.nro artifacts/
+        gzip -9 -c Clearpane.elf > artifacts/Clearpane.elf.gz
+        sha256sum artifacts/*
+    - uses: actions/upload-artifact@v4
+      with:
+        name: Clearpane
+        path: ${{ github.workspace }}/SwitchThemesNX/artifacts/
