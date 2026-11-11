@@ -22,6 +22,8 @@
 #include "Pages/SettingsPage.hpp"
 #include "Pages/RebootPage.cpp"
 #include "Pages/QlaunchPatchPage.hpp"
+// Added for Clearpane (2026-11-11): the read-only system file check (stage 2)
+#include "Pages/ClearpaneCheckPage.hpp"
 
 #include "SwitchTools/PatchMng.hpp"
 #include "fs.hpp"
@@ -396,6 +398,9 @@ int main(int argc, char **argv)
 
 		ThemesPage *p = new ThemesPage();
 		t->AddPage(p);
+		// Added for Clearpane (2026-11-11)
+		ClearpaneCheckPage *check = new ClearpaneCheckPage();
+		t->AddPage(check);
 		RemoteInstallPage* rmi = new RemoteInstallPage();
 		t->AddPage(rmi);
 		UninstallPage *up = new UninstallPage();
@@ -414,6 +419,7 @@ int main(int argc, char **argv)
 		MainLoop();
 		
 		delete p;
+		delete check;
 		delete up;
 		delete dp;
 		delete rmi;

@@ -71,6 +71,8 @@ void hactool::ExtractionContext::ExitServices()
 	splExit();
 }
 
+// Modified for Clearpane (2026-11-11): close the location resolver and the lr session after each lookup (every call
+// left both open, which adds up when many programs are read in one run), and name the failing call correctly.
 std::string hactool::ExtractionContext::getNcaPath(uint64_t id)
 {
 	char path[FS_MAX_PATH] = { 0 };
@@ -81,11 +83,16 @@ std::string hactool::ExtractionContext::getNcaPath(uint64_t id)
 	LrLocationResolver res;
 	rc = lrOpenLocationResolver(NcmStorageId_BuiltInSystem, &res);
 	if (R_FAILED(rc))
+	{
+		lrExit();
 		throw std::runtime_error("lrOpenLocationResolver :"s + std::to_string(rc));
+	}
 
 	rc = lrLrResolveProgramPath(&res, id, path);
+	serviceClose(&res.s);
+	lrExit();
 	if (R_FAILED(rc))
-		throw std::runtime_error("lrLrResolveDataPath : "s + std::to_string(rc));
+		throw std::runtime_error("lrLrResolveProgramPath : "s + std::to_string(rc));
 
 	std::string result(path);
 	result.erase(0, ((std::string)"@SystemContent://").length());

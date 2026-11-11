@@ -17,3 +17,8 @@ Menu and system apps with one button. Work in progress. Not affiliated with or e
   NXThemes Installer release it's based on, a user agent that still starts with that release
   (`NXThemes/3.0.2 (Clearpane/0.1.0)`), this file and the build workflow. Otherwise the app behaves exactly like
   NXThemes Installer 3.0.2.
+- 2026-11-11, stage 2: a "Check system files" page (`source/Pages/ClearpaneCheckPage.*`, listed in `main.cpp`). It
+  reads the original files the firmware's patch set needs from the console's system storage and each program's build
+  ID, and compares them with the sizes and SHA-256 hashes in `romfs/clearpane/<firmware>.json`. Read-only. Also in
+  `SwitchTools/key_loader.cpp`: each program lookup now closes its location resolver and lr session (they were left
+  open), and the error names the right call.

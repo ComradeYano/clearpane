@@ -1,0 +1,371 @@
+{
+ "format": 1,
+ "firmware": "21.0.0",
+ "titles": [
+  {
+   "title": "0100000000001000",
+   "name": "HOME Menu",
+   "build_id": "D2974F38DF43169A1CD61B774CCEC5C702D48072",
+   "files": [
+    {
+     "path": "/lyt/common.szs",
+     "size": 159494,
+     "sha256": "af4710db73655764215a96462ffaaa638b593758b50c5362daca30c9a8facf27"
+    },
+    {
+     "path": "/lyt/DataTransfer.szs",
+     "size": 160276,
+     "sha256": "f840428462f567df0c3831bd9b3be884b73018291d135b77f8e538afd7d34a94"
+    },
+    {
+     "path": "/lyt/Entrance.szs",
+     "size": 87859,
+     "sha256": "95ce9d58cd3e23830b314652c629bb925b5a8ab8256519bf135cf31b514f56e0"
+    },
+    {
+     "path": "/lyt/Eula.szs",
+     "size": 22237,
+     "sha256": "225f1bae38af022dd96b02fef507d60913275d86e1b1bdd12dfeb9d1ba6d28ba"
+    },
+    {
+     "path": "/lyt/Flaunch.szs",
+     "size": 92496,
+     "sha256": "34ce01c033339dd7e6f124dd37d14bfa54d730840ae57b0a229b0654a279ea0b"
+    },
+    {
+     "path": "/lyt/Gift.szs",
+     "size": 92236,
+     "sha256": "7588258dfab8870cc60d6be9558b6cf5a140d1619dab7ab86d3bd78d80dc582a"
+    },
+    {
+     "path": "/lyt/Interrupt.szs",
+     "size": 36690,
+     "sha256": "e08d6b8b98df94ec1f94e764d92173e5a85917073814953ab676ae5f51893d77"
+    },
+    {
+     "path": "/lyt/Migration.szs",
+     "size": 534894,
+     "sha256": "8578687a4744bde16b893e4e04ee461bda76ed0ca51decf1459dbad30d075254"
+    },
+    {
+     "path": "/lyt/Notification.szs",
+     "size": 160476,
+     "sha256": "902c4cfb29a73ac3a790d2762d600db75cfde51157f6f840a6ff1cebcddb9da2"
+    },
+    {
+     "path": "/lyt/Option.szs",
+     "size": 86322,
+     "sha256": "fcad5ca4a9fe62072b04f81a7ce7083f12649f2489afed2767324673076bf2b6"
+    },
+    {
+     "path": "/lyt/ResidentMenu.szs",
+     "size": 130782,
+     "sha256": "177810afa6470d6f35c66ee29587746077d0c5a43f9187c2c3879d715ec1477b"
+    },
+    {
+     "path": "/lyt/SaveMove.szs",
+     "size": 60085,
+     "sha256": "27c9cf7cc686625d50bd370a50ec9994b52fc4cdbc01fafe7293a682ebdc213c"
+    },
+    {
+     "path": "/lyt/Set.szs",
+     "size": 559532,
+     "sha256": "ef34adcbac678d21ca435c3d79b261f3b45253870c0b91e24b69997b43ebc97a"
+    },
+    {
+     "path": "/lyt/Vgc.szs",
+     "size": 204141,
+     "sha256": "d848d6055b391d3f935dc4a66622b969086ff03189ba1ee11d11cb37309bb5f8"
+    }
+   ]
+  },
+  {
+   "title": "0100000000001001",
+   "name": "Account sign-in",
+   "build_id": "D8E2F8164CAF0F5B92FDE80AE1A1C8221AC7B071",
+   "files": [
+    {
+     "path": "/lyt/Auth.szs",
+     "size": 58961,
+     "sha256": "bbc25fc9804f7c0d3ed3ac6db8b0f632faab7351000a31e60e964159e285cc99"
+    },
+    {
+     "path": "/lyt/common.szs",
+     "size": 29502,
+     "sha256": "50238775145021e94129d1f94d286b86a90b2351f135a362c7ff77f007a9e9fa"
+    }
+   ]
+  },
+  {
+   "title": "0100000000001002",
+   "name": "amiibo settings",
+   "build_id": "169A8E4E35986C3523E3955E11F80C862AF1D7B8",
+   "files": [
+    {
+     "path": "/lyt/common.szs",
+     "size": 102116,
+     "sha256": "6f8bdb12f758e9a5a613ca4cf0f339a95cd448d460db1d156f21334433484614"
+    },
+    {
+     "path": "/lyt/dataDelete.szs",
+     "size": 30337,
+     "sha256": "b7695361532e298d7a4070d3d1ac4aaa5c8f141e32677a3fecfea4e863202d4d"
+    },
+    {
+     "path": "/lyt/entry.szs",
+     "size": 14446,
+     "sha256": "f84663d99014b3628c18114aa8ed0cd2dc83235b48b0cc70b5479484817a4ddf"
+    },
+    {
+     "path": "/lyt/initialize.szs",
+     "size": 42919,
+     "sha256": "535415e210065ff92e2f3da5cc4ed273cd3713c963bfc917f9d9f821e10c3fd6"
+    }
+   ]
+  },
+  {
+   "title": "0100000000001003",
+   "name": "Controllers",
+   "build_id": "CF3F355D4604E1D5EA5AB64A84AE2272DA1BC9C5",
+   "files": [
+    {
+     "path": "/lyt/common.szs",
+     "size": 29389,
+     "sha256": "1ed74dd19bb9c6d90e2c755c3f55d5d301df7b7d80338279b0607559b58b8fff"
+    },
+    {
+     "path": "/lyt/Controller.szs",
+     "size": 548466,
+     "sha256": "03cce07feceadae9bb6d5f7264958ebe48d40ca07ed3ae1fca459144b6cf998c"
+    }
+   ]
+  },
+  {
+   "title": "0100000000001004",
+   "name": "Data management",
+   "build_id": "EA72EC7BEF79FD7015C4C80CD02B59C84504988D",
+   "files": [
+    {
+     "path": "/lyt/common.szs",
+     "size": 44952,
+     "sha256": "6aec183d896034df2e2b4da20f730bc769ce00e6aac43cdeee46d293e75bb32c"
+    },
+    {
+     "path": "/lyt/DataErase.szs",
+     "size": 42154,
+     "sha256": "62558ddafdedbeadb4ccb18044d625285e78e0b02f8f637f2cbf4c16569b5b5b"
+    }
+   ]
+  },
+  {
+   "title": "0100000000001005",
+   "name": "Error screens",
+   "build_id": "5DB5A0D9060F4F9D990F2DB99EF1A9791AA499DA",
+   "files": [
+    {
+     "path": "/lyt/common.szs",
+     "size": 56930,
+     "sha256": "a3474bf5ecf90fa80957163cb4b8f4eb80ca14a315aae5ff0503d45713580250"
+    },
+    {
+     "path": "/lyt/Error.szs",
+     "size": 18563,
+     "sha256": "e86d2136e0a89ab070791ba6173184abe0fc38c79ea6cd82821a6d45d06e43bf"
+    }
+   ]
+  },
+  {
+   "title": "0100000000001006",
+   "name": "Network connection",
+   "build_id": "E568DE048D0B8AE27B7062C61AF7B592CE99EA7D",
+   "files": [
+    {
+     "path": "/lyt/common.szs",
+     "size": 40396,
+     "sha256": "8cc08fe49641fbf9841f346ae076b55c2c5f61686d7ba8cba034eb240433b7fb"
+    },
+    {
+     "path": "/lyt/NetConnect.szs",
+     "size": 88257,
+     "sha256": "a11e6b93c6da6c97b04f22cbbe91f337950ec46259bd6d9af18404a754c91a97"
+    }
+   ]
+  },
+  {
+   "title": "0100000000001007",
+   "name": "Player Select",
+   "build_id": "FF428ACC9DD0AAD1EE8BF414484C049A0EBDB7BF",
+   "files": [
+    {
+     "path": "/lyt/common.szs",
+     "size": 64506,
+     "sha256": "a0c35da7d5994107ae5876e131fdd407109a36772aeb61102aedb4b12146153b"
+    },
+    {
+     "path": "/lyt/Psl.szs",
+     "size": 255236,
+     "sha256": "a744d68bec89741b797a270b0d35aae59205f23938786de3188d08f74601b4ad"
+    }
+   ]
+  },
+  {
+   "title": "0100000000001008",
+   "name": "Keyboard",
+   "build_id": "1024BFC052D0DA9C0E56A6AB68BB9993F2169EF2",
+   "files": [
+    {
+     "path": "/lyt/50on.szs",
+     "size": 22140,
+     "sha256": "aadc655d423f6eeb22988c551e2ea0c6b10fbfbac4c2723b5a420efbff54b568"
+    },
+    {
+     "path": "/lyt/common.szs",
+     "size": 33253,
+     "sha256": "bcfde46a248d8e59bf3884232a76389de0669512fe898dbde00236f7894e5d8a"
+    },
+    {
+     "path": "/lyt/Numeric.szs",
+     "size": 14003,
+     "sha256": "21fafc7ac5243eed06b30168ff294921ea09b540da0544ecad68fe7e6e07fa8a"
+    },
+    {
+     "path": "/lyt/Qwerty.szs",
+     "size": 25279,
+     "sha256": "e9b37117da2f1cd07b922636dc290868a74047872c767b755b6608dcf9013404"
+    },
+    {
+     "path": "/lyt/Sign.szs",
+     "size": 21259,
+     "sha256": "8b9fb742960f58ee621cac8b1b7452a315cc125b52e96345c1c4d8aed627d6eb"
+    },
+    {
+     "path": "/lyt/Swkbd.szs",
+     "size": 27079,
+     "sha256": "735781953d4fa6f5541e8657de0906f17f1b2bc4ee903c52a94209a042d5a13f"
+    }
+   ]
+  },
+  {
+   "title": "010000000000100C",
+   "name": "Quick Settings, POWER menu, pop-ups",
+   "build_id": "CB66D312CD7472EECEBF88D9A4B0F656530B28DC",
+   "files": [
+    {
+     "path": "/lyt/common.szs",
+     "size": 7556,
+     "sha256": "c08863c8233b87e655a2ab37adccdc0bde9720e4aa1b2e28d48af0e6ab0f72ee"
+    },
+    {
+     "path": "/lyt/Curtain.szs",
+     "size": 11125,
+     "sha256": "8f1eedacf95a41d610eaa6203c60cdc4b0b9cf58a5f4c9a0b6fca5be759fefb3"
+    },
+    {
+     "path": "/lyt/MiniSet.szs",
+     "size": 27931,
+     "sha256": "5376fdb6b856d06771c6ed7f99373f8399b53b94109f76cfa3f627270e88c133"
+    },
+    {
+     "path": "/lyt/OverlayNotification.szs",
+     "size": 56878,
+     "sha256": "aee02b68acc3ca670bfb2d9f471967714cc99e93fb908636953d2b013e8c8289"
+    },
+    {
+     "path": "/lyt/SleepMenu.szs",
+     "size": 6840,
+     "sha256": "8aa75aec0f5cafdc6b721787a54329bfb1f40efad1697409c8fb17400e0e7cd4"
+    },
+    {
+     "path": "/lyt/ZoomGuide.szs",
+     "size": 12866,
+     "sha256": "0cb9029f3fd2c77bf361492ed10b0ffe1ca8b7e18d1fb67270e9c36113a18f4f"
+    }
+   ]
+  },
+  {
+   "title": "010000000000100D",
+   "name": "Album",
+   "build_id": "6F25005580E4AAFB024E8E79CC07A325F704A055",
+   "files": [
+    {
+     "path": "/lyt/common.szs",
+     "size": 29368,
+     "sha256": "6275f1650084be3746d78c153d7464a45f62c9c0fa71ca019b58beb324ddec0a"
+    },
+    {
+     "path": "/lyt/PhotoViewer.szs",
+     "size": 104370,
+     "sha256": "83989e8088c560135d0aabf980e635cd85e0befe1fcd051af50625b9da921209"
+    }
+   ]
+  },
+  {
+   "title": "0100000000001012",
+   "name": "First-time setup",
+   "build_id": "808315345F04914A5F40DB0B9E470435531E8E7D",
+   "files": [
+    {
+     "path": "/lyt/common.szs",
+     "size": 446126,
+     "sha256": "a2509509de13e7f657472925743826bd4a47554adeb2e924915068253f7abdca"
+    }
+   ]
+  },
+  {
+   "title": "0100000000001013",
+   "name": "User page",
+   "build_id": "420A51207A06EBE7AA023E8B8F1D304D8B5AC903",
+   "files": [
+    {
+     "path": "/lyt/common.szs",
+     "size": 53482,
+     "sha256": "fc84f9930978218ae6370a865bfa8238b2a969b4040eced26195a058b57217db"
+    },
+    {
+     "path": "/lyt/MyPage.szs",
+     "size": 258185,
+     "sha256": "8915ff3ffd468bcb97fa58660e0832929a7eed6fa59e9f3d1b629bcf94e6dc93"
+    },
+    {
+     "path": "/lyt/Set.szs",
+     "size": 43355,
+     "sha256": "2c53c33a154c0d543f62d3220215dbfc2e1effcce4cf2bf2bed6ea4667522b50"
+    }
+   ]
+  },
+  {
+   "title": "0100000000001015",
+   "name": "Maintenance",
+   "build_id": "0DB13331942AB27433171632D29B9AE058CD18DA",
+   "files": [
+    {
+     "path": "/lyt/common.szs",
+     "size": 63556,
+     "sha256": "da08f647cc2814297c627943bd80ec5fa7147194f218a40de85c9421d2fcf937"
+    },
+    {
+     "path": "/lyt/maintenance.szs",
+     "size": 11737,
+     "sha256": "9962514ebd0ac5ea30f69c1c886c10e1398a29ad8de12ceda04187f3d94dcdd4"
+    }
+   ]
+  },
+  {
+   "title": "0100000000001048",
+   "name": "GameShare",
+   "build_id": "7EB863CA0C03F83A8F7F719B72FCC385533252A7",
+   "files": [
+    {
+     "path": "/lyt/common.szs",
+     "size": 38177,
+     "sha256": "25081bd0685f4e56a3f620939bb8b9c937537819c3441b026b46c40af7508723"
+    },
+    {
+     "path": "/lyt/Splay.szs",
+     "size": 97343,
+     "sha256": "31e40351bf4221e9f52df676bd57639a59cda91684538877f0082699e1b27df8"
+    }
+   ]
+  }
+ ]
+}
