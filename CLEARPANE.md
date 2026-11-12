@@ -65,3 +65,6 @@ apps with one button (`readme.md`). Not affiliated with or endorsed by Nintendo 
 - 2026-11-12, 0.5.1: the parts-only install read its list of parts through a destroyed temporary (a range-for over
   `Index().at("parts")`), so 0.5.0 found no parts on the console and wrote nothing. The list is now a named copy, an
   empty list is an error of its own, and "none of the parts could be built" names each part's reason.
+- 2026-11-12, 1.0.0, the first public release: the Clearpane page says when NXThemes Installer's lock-screen patch
+  for this HOME Menu isn't on the SD card (it's fetched when the app starts, which can fail right after a restart or
+  offline), and so does the Install question, since Install then leaves the lock screen as it is.

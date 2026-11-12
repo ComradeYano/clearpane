@@ -716,6 +716,10 @@ Clearpane::Status Clearpane::ReadStatus()
 	for (const auto& l : ReadLines(GuardLogPath))
 		if (StartsWith(l, "result: "))
 			s.LastBoot = l.substr(8);
+	// The lock screen needs NXThemes Installer's HOME Menu patch on firmware 9.0.0 and later. Clearpane, like NXThemes
+	// Installer, fetches it when it starts; right after a restart, or offline, that can fail (stage 5's check 11)
+	if (hos::Version.major >= 9 && !PatchMng::QlaunchBuildId().empty())
+		s.LockPatchMissing = !fs::Exists(fs::path::CfwFolder() + "exefs_patches/NxThemesInstaller/" + PatchMng::QlaunchBuildId() + ".ips");
 	return s;
 }
 

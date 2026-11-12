@@ -60,6 +60,8 @@ namespace Clearpane
 		std::vector<std::string> Stored; // firmware of the other sets the guard keeps
 		bool TestSwitch = false;         // the guard's test switch is on
 		std::string LastBoot;            // the guard's result at the last boot
+		bool LockPatchMissing = false;   // NXThemes Installer's HOME Menu patch for this build isn't on the SD card:
+		                                 // Install would leave the lock screen as it is (1.0.0)
 	};
 
 	struct OutFile

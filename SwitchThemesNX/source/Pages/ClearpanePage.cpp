@@ -5,6 +5,8 @@
 // before writing; when the full set doesn't fit this console it offers the parts instead. The status comes from the
 // boot guard's files, so installs for two firmwares (emuMMC and sysMMC, or before and after an update) read right.
 // Removed files that changed are named, since nothing records them afterwards.
+// 1.0.0 (2026-11-12): a line (and a sentence in the Install question) when NXThemes Installer's lock-screen patch for
+// this HOME Menu isn't on the SD card, since Install then leaves the lock screen as it is.
 #include "ClearpanePage.hpp"
 #include "../ViewFunctions.hpp"
 #include "../SwitchTools/ClearpaneRecord.hpp"
@@ -22,6 +24,11 @@ namespace
 	const char* Replaces =
 		"It replaces any theme installed for the HOME Menu, the User page and Player Select, and the system font. Its "
 		"boot guard takes the place of NXThemes Installer's update-detection module.";
+
+	const char* LockPatchNote =
+		"The lock screen needs NXThemes Installer's HOME Menu patch for this firmware, and it isn't on the SD card yet. "
+		"Clearpane downloads it when it starts if the Switch is online: close Clearpane and open it again, or use the "
+		"\"Themes patches\" page if it's shown. Installing without it leaves the lock screen as it is.";
 
 	void Line(const std::string& text, const ImVec4& colour)
 	{
@@ -142,6 +149,8 @@ void ClearpanePage::Render(int X, int Y)
 		Line("This version supports firmware " + firmware + " with parts only: " + PartsCover, grey);
 	else if (offer == Clearpane::Kind::None)
 		Line(offerReason, Colors::Red);
+	if (offer != Clearpane::Kind::None && status.LockPatchMissing)
+		Line(LockPatchNote, Colors::Red);
 	ImGui::NewLine();
 
 	if (offer != Clearpane::Kind::None)
@@ -169,13 +178,15 @@ void ClearpanePage::Render(int X, int Y)
 void ClearpanePage::RunInstall(Clearpane::Kind kind)
 {
 	const std::string firmware = status.Running.Firmware;
+	const std::string lock = status.LockPatchMissing ?
+		"\n\nThe lock screen's HOME Menu patch isn't on the SD card, so the lock screen will stay as it is." : "";
 	if (kind == Clearpane::Kind::Full)
 	{
-		if (!YesNoPage::Ask(std::string("Install Clearpane?\n\n") + Replaces + " Restart the console afterwards."))
+		if (!YesNoPage::Ask(std::string("Install Clearpane?\n\n") + Replaces + " Restart the console afterwards." + lock))
 			return;
 	}
 	else if (!YesNoPage::Ask("Install Clearpane's parts for firmware " + firmware + "?\n\nThat's " + PartsCover + "\n\n" +
-		Replaces + " Clearpane builds the parts first and shows what fits before anything is written."))
+		Replaces + " Clearpane builds the parts first and shows what fits before anything is written." + lock))
 		return;
 
 	try

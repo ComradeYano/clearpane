@@ -36,8 +36,10 @@ Clearpane reads the system's own files on your console, checks each one against 
 theme from them in memory. It writes nothing until every file is built and checked. It ships no Nintendo files.
 
 The lock screen needs NXThemes Installer's small HOME Menu patch for your firmware. Clearpane, like NXThemes Installer,
-downloads it from [exelix's theme-patches](https://github.com/exelix11/theme-patches) when it starts. Without an
-internet connection the lock screen stays stock until the "Themes patches" page can download it; then install again.
+downloads it from [exelix's theme-patches](https://github.com/exelix11/theme-patches) when it starts. If that fails
+(the Switch is offline, or its connection isn't up yet right after a restart), Clearpane's page says so, and Install
+leaves the lock screen stock: open Clearpane again once the Switch is online (or use the "Themes patches" page), then
+press **Install again**.
 
 ## Uninstall
 
