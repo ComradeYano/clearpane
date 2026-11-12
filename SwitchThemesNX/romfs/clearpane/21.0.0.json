@@ -136,7 +136,7 @@
    ],
    "fade": {
     "file": "21.0.0/exefs/D2974F38DF43169A1CD61B774CCEC5C702D48072.ips",
-    "dest": "atmosphere/exefs_patches/liquidglass_fade/D2974F38DF43169A1CD61B774CCEC5C702D48072.ips"
+    "dest": "atmosphere/exefs_patches/clearpane_fade/D2974F38DF43169A1CD61B774CCEC5C702D48072.ips"
    }
   },
   {
@@ -165,7 +165,7 @@
    ],
    "fade": {
     "file": "21.0.0/exefs/D8E2F8164CAF0F5B92FDE80AE1A1C8221AC7B071.ips",
-    "dest": "atmosphere/exefs_patches/liquidglass_fade/D8E2F8164CAF0F5B92FDE80AE1A1C8221AC7B071.ips"
+    "dest": "atmosphere/exefs_patches/clearpane_fade/D8E2F8164CAF0F5B92FDE80AE1A1C8221AC7B071.ips"
    }
   },
   {
@@ -212,7 +212,7 @@
    ],
    "fade": {
     "file": "21.0.0/exefs/169A8E4E35986C3523E3955E11F80C862AF1D7B8.ips",
-    "dest": "atmosphere/exefs_patches/liquidglass_fade/169A8E4E35986C3523E3955E11F80C862AF1D7B8.ips"
+    "dest": "atmosphere/exefs_patches/clearpane_fade/169A8E4E35986C3523E3955E11F80C862AF1D7B8.ips"
    }
   },
   {
@@ -241,7 +241,7 @@
    ],
    "fade": {
     "file": "21.0.0/exefs/CF3F355D4604E1D5EA5AB64A84AE2272DA1BC9C5.ips",
-    "dest": "atmosphere/exefs_patches/liquidglass_fade/CF3F355D4604E1D5EA5AB64A84AE2272DA1BC9C5.ips"
+    "dest": "atmosphere/exefs_patches/clearpane_fade/CF3F355D4604E1D5EA5AB64A84AE2272DA1BC9C5.ips"
    }
   },
   {
@@ -270,7 +270,7 @@
    ],
    "fade": {
     "file": "21.0.0/exefs/EA72EC7BEF79FD7015C4C80CD02B59C84504988D.ips",
-    "dest": "atmosphere/exefs_patches/liquidglass_fade/EA72EC7BEF79FD7015C4C80CD02B59C84504988D.ips"
+    "dest": "atmosphere/exefs_patches/clearpane_fade/EA72EC7BEF79FD7015C4C80CD02B59C84504988D.ips"
    }
   },
   {
@@ -299,7 +299,7 @@
    ],
    "fade": {
     "file": "21.0.0/exefs/5DB5A0D9060F4F9D990F2DB99EF1A9791AA499DA.ips",
-    "dest": "atmosphere/exefs_patches/liquidglass_fade/5DB5A0D9060F4F9D990F2DB99EF1A9791AA499DA.ips"
+    "dest": "atmosphere/exefs_patches/clearpane_fade/5DB5A0D9060F4F9D990F2DB99EF1A9791AA499DA.ips"
    }
   },
   {
@@ -328,7 +328,7 @@
    ],
    "fade": {
     "file": "21.0.0/exefs/E568DE048D0B8AE27B7062C61AF7B592CE99EA7D.ips",
-    "dest": "atmosphere/exefs_patches/liquidglass_fade/E568DE048D0B8AE27B7062C61AF7B592CE99EA7D.ips"
+    "dest": "atmosphere/exefs_patches/clearpane_fade/E568DE048D0B8AE27B7062C61AF7B592CE99EA7D.ips"
    }
   },
   {
@@ -357,7 +357,7 @@
    ],
    "fade": {
     "file": "21.0.0/exefs/FF428ACC9DD0AAD1EE8BF414484C049A0EBDB7BF.ips",
-    "dest": "atmosphere/exefs_patches/liquidglass_fade/FF428ACC9DD0AAD1EE8BF414484C049A0EBDB7BF.ips"
+    "dest": "atmosphere/exefs_patches/clearpane_fade/FF428ACC9DD0AAD1EE8BF414484C049A0EBDB7BF.ips"
    }
   },
   {
@@ -422,7 +422,7 @@
    ],
    "fade": {
     "file": "21.0.0/exefs/1024BFC052D0DA9C0E56A6AB68BB9993F2169EF2.ips",
-    "dest": "atmosphere/exefs_patches/liquidglass_fade/1024BFC052D0DA9C0E56A6AB68BB9993F2169EF2.ips"
+    "dest": "atmosphere/exefs_patches/clearpane_fade/1024BFC052D0DA9C0E56A6AB68BB9993F2169EF2.ips"
    }
   },
   {
@@ -512,7 +512,7 @@
    ],
    "fade": {
     "file": "21.0.0/exefs/6F25005580E4AAFB024E8E79CC07A325F704A055.ips",
-    "dest": "atmosphere/exefs_patches/liquidglass_fade/6F25005580E4AAFB024E8E79CC07A325F704A055.ips"
+    "dest": "atmosphere/exefs_patches/clearpane_fade/6F25005580E4AAFB024E8E79CC07A325F704A055.ips"
    }
   },
   {
@@ -532,7 +532,7 @@
    ],
    "fade": {
     "file": "21.0.0/exefs/808315345F04914A5F40DB0B9E470435531E8E7D.ips",
-    "dest": "atmosphere/exefs_patches/liquidglass_fade/808315345F04914A5F40DB0B9E470435531E8E7D.ips"
+    "dest": "atmosphere/exefs_patches/clearpane_fade/808315345F04914A5F40DB0B9E470435531E8E7D.ips"
    }
   },
   {
@@ -570,7 +570,7 @@
    ],
    "fade": {
     "file": "21.0.0/exefs/420A51207A06EBE7AA023E8B8F1D304D8B5AC903.ips",
-    "dest": "atmosphere/exefs_patches/liquidglass_fade/420A51207A06EBE7AA023E8B8F1D304D8B5AC903.ips"
+    "dest": "atmosphere/exefs_patches/clearpane_fade/420A51207A06EBE7AA023E8B8F1D304D8B5AC903.ips"
    }
   },
   {
@@ -599,7 +599,7 @@
    ],
    "fade": {
     "file": "21.0.0/exefs/0DB13331942AB27433171632D29B9AE058CD18DA.ips",
-    "dest": "atmosphere/exefs_patches/liquidglass_fade/0DB13331942AB27433171632D29B9AE058CD18DA.ips"
+    "dest": "atmosphere/exefs_patches/clearpane_fade/0DB13331942AB27433171632D29B9AE058CD18DA.ips"
    }
   },
   {
@@ -628,12 +628,12 @@
    ],
    "fade": {
     "file": "21.0.0/exefs/7EB863CA0C03F83A8F7F719B72FCC385533252A7.ips",
-    "dest": "atmosphere/exefs_patches/liquidglass_fade/7EB863CA0C03F83A8F7F719B72FCC385533252A7.ips"
+    "dest": "atmosphere/exefs_patches/clearpane_fade/7EB863CA0C03F83A8F7F719B72FCC385533252A7.ips"
    }
   }
  ],
  "font": {
-  "file": "font/Inter-SemiBold-LiquidGlass-UH.ttf",
-  "sha256": "75ab86121bb6938535a341296f0b38bf469f24f1d02823a8c38ac704ede6243e"
+  "file": "font/Inter-SemiBold-Clearpane.ttf",
+  "sha256": "fbefc1335c93559cc28d8dece0ca950c9538afcf4f77f5abf8e6202587a78a16"
  }
 }

@@ -1,4 +1,5 @@
-// Modified for Clearpane (2026-11-11): UPSTREAM_VER; the user agent names Clearpane after NXThemes.
+// Modified for Clearpane (2026-11-11): UPSTREAM_VER; the user agent names Clearpane after NXThemes. 2026-11-12:
+// Version::Number.
 #include "Version.hpp"
 
 #ifdef _MSC_VER
@@ -23,6 +24,7 @@
 	const std::string Version::Name = VER_NAME;
 #endif
 
+const std::string Version::Number = VER_NUM;
 const std::string Version::Commit = "Commit: " GITVER;
 // Services that check for "NXThemes/<version>" keep seeing the release this fork is based on
 const std::string Version::UserAgent = "NXThemes/" UPSTREAM_VER " (Clearpane/" VER_NUM ")";

@@ -1,3 +1,4 @@
+// Modified for Clearpane (2026-11-12): the HTTP error code shows as a number.
 #include "QlaunchPatchPage.hpp"
 #include "RemoteInstall/Worker.hpp"
 #include "../ViewFunctions.hpp"
@@ -137,7 +138,8 @@ void QlaunchPatchPage::CheckForUpdates() {
 	else if (res.httpCode != 200)
 	{
 		updateMessageIsError = true;
-		updateMessageString = "HTTP error: code " + res.httpCode;
+		// Modified for Clearpane (2026-11-12): the code as text ("..." + long was pointer arithmetic)
+		updateMessageString = "HTTP error: code " + std::to_string(res.httpCode);
 	}
 	else
 	{

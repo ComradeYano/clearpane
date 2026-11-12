@@ -8,3 +8,7 @@
 *.cpd binary
 *.ips binary
 *.ttf binary
+# 2026-11-12: the parts' images; and the theme data ships inside the app byte for byte, so no line-ending conversion
+# there either (scripts/nro_check.py compares the files in the .nro with these)
+*.dds binary
+SwitchThemesNX/romfs/clearpane/** -text

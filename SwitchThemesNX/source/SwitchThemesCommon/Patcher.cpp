@@ -1,3 +1,4 @@
+// Modified for Clearpane (2026-11-12): ApplyLayoutPatch keeps a layout's edits when one of its added groups doesn't fit.
 #include "Patcher.hpp"
 #include "Layouts/Bflan.hpp"
 #include "Layouts/Bflyt/Bflyt.hpp"
@@ -122,12 +123,10 @@ bool SzsPatcher::ApplyLayoutPatch(const LayoutFilePatch& p)
 	if (res != true)
 		return res;
 
-	if (EnableAnimations)
-	{
-		res = target.AddGroupNames(p.AddGroups);
-		if (res != true)
-			return res;
-	}
+	// Modified for Clearpane (2026-11-12): a group that can't be added (its panes aren't all in this firmware's layout)
+	// is left out and counted; the layout's other edits are kept. Before, every edit to the layout was lost silently.
+	if (EnableAnimations && !target.AddGroupNames(p.AddGroups))
+		TotalNonCompatibleFixes++;
 
 	for (const auto& n : p.PullFrontPanes)
 		target.PanePullToFront(n);

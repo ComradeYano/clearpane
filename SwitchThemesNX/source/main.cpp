@@ -400,17 +400,14 @@ int main(int argc, char **argv)
 		// Added for Clearpane (2026-11-11): its main page first
 		ClearpanePage *clearpane = new ClearpanePage();
 		t->AddPage(clearpane);
-		ThemesPage *p = new ThemesPage();
-		t->AddPage(p);
+		// Modified for Clearpane (2026-11-12): NXThemes Installer's Themes, Download themes and Extract home menu
+		// pages aren't shown. Clearpane installs one theme; those pages install other themes into its folders, and
+		// Extract copies Nintendo's files to the SD card. NXThemes Installer itself keeps them.
 		// Added for Clearpane (2026-11-11)
 		ClearpaneCheckPage *check = new ClearpaneCheckPage();
 		t->AddPage(check);
-		RemoteInstallPage* rmi = new RemoteInstallPage();
-		t->AddPage(rmi);
 		UninstallPage *up = new UninstallPage();
 		t->AddPage(up);
-		NcaDumpPage *dp = new NcaDumpPage();
-		t->AddPage(dp);
 		SettingsPage *sf = new SettingsPage();
 		t->AddPage(sf);
 		CreditsPage *credits = new CreditsPage();
@@ -423,11 +420,8 @@ int main(int argc, char **argv)
 		MainLoop();
 		
 		delete clearpane;
-		delete p;
 		delete check;
 		delete up;
-		delete dp;
-		delete rmi;
 		delete sf;
 		delete credits;
 		delete q;

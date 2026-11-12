@@ -1,5 +1,7 @@
 // Modified for Clearpane (2026-11-11): "Uninstall everything" also removes Clearpane (its files in every app, the
 // boot guard's stored sets and the record), so it can't leave themed apps behind without their boot guard.
+// 2026-11-12: so does "Remove the current theme", which otherwise deleted only Clearpane's HOME Menu, User page, Player
+// Select and font files and left its other apps' files, its boot guard and its record behind.
 #include <string>
 #include <exception>
 #include "UninstallPage.hpp"
@@ -72,16 +74,34 @@ void UninstallPage::Render(int X, int Y)
 	if (Utils::ImGuiCenterButton("Remove the current theme", 550))
 	{
 		PushFunction([]() {
-			if (!YesNoPage::Ask(
+			const bool clearpane = Clearpane::ReadStatus().Installed;
+			if (!YesNoPage::Ask(clearpane ?
+				"This removes Clearpane (every file it installed, for every firmware, its boot guard and the files the "
+				"guard keeps aside), then any other theme installed for the HOME Menu, the User page and Player Select.\n"
+				"Do you want to continue ?" :
 				"This will remove the installed theme for all the supported home menu parts.\n"
 				"Do you want to continue ?"
 			))
 				return;
 
+			std::string removed;
+			if (clearpane)
+			{
+				try
+				{
+					removed = Clearpane::Remove(true) + "\n\n";
+				}
+				catch (const std::exception& ex)
+				{
+					Dialog("Error removing Clearpane: " + std::string(ex.what()));
+					return;
+				}
+			}
+
 			DisplayLoading("Loading...");
 
 			if (RemoveTheme(false))
-				Dialog("Done, all the installed themes have been removed, restart your console to apply the changes");
+				Dialog(removed + "Done, all the installed themes have been removed, restart your console to apply the changes");
 		});
 	}
 	PAGE_RESET_FOCUS;

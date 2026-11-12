@@ -1,8 +1,8 @@
 # Clearpane
 
 Clearpane is a fork of [NXThemes Installer](https://github.com/exelix11/SwitchThemeInjector) by exelix, under the
-same licence (GPL-2.0, see `LICENSE`). It's being built to install the Clearpane theme for the Nintendo Switch HOME
-Menu and system apps with one button. Work in progress. Not affiliated with or endorsed by Nintendo or by exelix.
+same licence (GPL-2.0, see `LICENSE`). It installs the Clearpane theme for the Nintendo Switch HOME Menu and system
+apps with one button (`readme.md`). Not affiliated with or endorsed by Nintendo or by exelix.
 
 - Upstream: github.com/exelix11/SwitchThemeInjector, from commit 66ccc56 (NXThemes Installer 3.0.2). Its history is
   kept; this fork's work is on the `main` branch.
@@ -43,3 +43,22 @@ Menu and system apps with one button. Work in progress. Not affiliated with or e
   Remove to put back) and the list; Remove deletes them, the stored sets, and only the recorded files that are still
   Clearpane's unless the user says otherwise; the Clearpane page shows the guard's state; the Settings page's module
   section is a status line; "Uninstall everything" also removes Clearpane. Version 0.4.0.
+- 2026-11-12, stage 5: parts only on firmware 20.0.0 and later without a patch set
+  (`source/SwitchTools/ClearpaneParts.*`): the seven theme parts are built on the console from its own archives with
+  the theme engine (NxEntry::DoInstall's steps without its dialogs), then `ClearpaneAnim.*` applies the theme's
+  animation edits in place (hold a track, per-key values, rename a pane, replace the group: the operations of the theme
+  project's `anim_patch.py`), so no whole animation is shipped; the parts are in `romfs/clearpane/parts/`. The app
+  shows what it built and left out before writing, and offers the parts when the full set doesn't fit the console.
+  The install record has one entry per firmware (`ClearpaneRecord.*`, format 3; formats 1 and 2 still read): Remove
+  deletes every install's files, a file is Clearpane's when it matches any install's hash, and installing again for a
+  firmware deletes what its earlier install wrote and this one doesn't. The status page reads the boot guard's list and
+  stored sets. While the guard's test switch is on, Clearpane sees firmware "test" as the guard does. Linux tests for
+  both (`test/clearpane/`, CI job AppTests). "Remove the current theme" (Uninstall page) runs Clearpane's Remove first.
+  The Themes, Download themes and Extract home menu pages aren't shown, and upstream's part previews
+  (`romfs/preview/`) and `ThemeScreenshot.jpg` (screenshots with game box art) are gone. Fixes that also apply to
+  upstream: `BflytPatcher::AddGroupNames` skips a group whose panes are missing and keeps adding the others, and
+  `SzsPatcher::ApplyLayoutPatch` keeps a layout's edits when a group can't be added (they used to be dropped without a
+  word); the patch page's HTTP error shows its code (`QlaunchPatchPage.cpp`). Credits name Clearpane's source, its
+  author, the font's licence and the lock-screen patches; `readme.md` is Clearpane's; `THIRD-PARTY.md`;
+  `romfs/clearpane/LICENSE.md` and `font/OFL.txt`; an issue template for console tests. Version 0.5.0, author
+  ComradeYano.

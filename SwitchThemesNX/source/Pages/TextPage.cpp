@@ -34,12 +34,15 @@ void TextPage::Update()
 }
 
 // Modified for Clearpane (2026-11-11): credits name the fork and the release it's based on.
+// 2026-11-12: Clearpane's own source (GPL-2.0: every copy points to its source), its author, the font's licence, the
+// lock-screen patches, and that it isn't Nintendo's.
 CreditsPage::CreditsPage() :
-	creditsText("Clearpane " + Version::Name + " - Core Ver." + SwitchThemesCommon::CoreVer +
+	creditsText("Clearpane " + Version::Name + " by ComradeYano - Core Ver." + SwitchThemesCommon::CoreVer +
 		'\n' + Version::Commit +
+		"\nSource (GPL-2.0): github.com/ComradeYano/clearpane" +
 		"\nBased on NXThemes Installer " + Version::Upstream + " by exelix (GPL-2.0)" +
-		"\nSource: github.com/exelix11/SwitchThemeInjector"+
-		"\nDonations: ko-fi.com/exelix11\n\n")
+		"\nNXThemes Installer's source: github.com/exelix11/SwitchThemeInjector"+
+		"\nDonations to exelix: ko-fi.com/exelix11\n\n")
 {
 	Name = "Credits";
 }
@@ -54,6 +57,11 @@ void CreditsPage::Render(int X, int Y)
 
 	ImGui::PushFont(font25);
 	ImGui::TextWrapped(
+		"The theme's system font is Inter by The Inter Project Authors (github.com/rsms/inter), with Clearpane's line "
+		"spacing, under the SIL Open Font License 1.1 (the licence text is in this app's files: clearpane/font/OFL.txt).\n"
+		"The lock-screen HOME Menu patches are exelix's (github.com/exelix11/theme-patches).\n"
+		"Clearpane is not affiliated with or endorsed by Nintendo. It ships no Nintendo files: it builds the theme from "
+		"this console's own files.\n\n"
 		"Thanks to:\n"
 		"Migush for themezer\n"
 		"Syroot for BinaryData lib\n"

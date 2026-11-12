@@ -1,0 +1,128 @@
+{
+ "format": 1,
+ "parts": [
+  {
+   "part": "home",
+   "name": "HOME Menu",
+   "title": "0100000000001000",
+   "archive": "ResidentMenu.szs",
+   "files": {
+    "album.dds": "ac6fd1380808226e570036abf44dcd65e20d280eed2269f151370c274c9c499c",
+    "card.dds": "2b015f1f71cb353c3b19af9516cd12c32ba8e448e10bcdbc04c33eeb8536e74f",
+    "common.json": "5bff3809c6fe8e1dadb62bf832d41efbb6ae6f57e08cbab36ffd95c78aa1f5e2",
+    "controller.dds": "e4c2d6ab34c2670b83ea9258ae31c5057b7909280110099bd500d937ad052902",
+    "image.dds": "8899b2893626772a8d045c0f64d83a951b6a9b272bcb70fd0c23ddfe816fc8b0",
+    "info.json": "d1490770db5eb6d648aec8d7bc56d7c0b4bfa4480c538795f7bee2196d1082ec",
+    "layout.json": "e1ab7912d914da91ea34c182789b6d9561a376fc5ce225d019177bd4964c82e9",
+    "news.dds": "8891af7cca72652bff8c902902d1ff04954d86430c19e4133f8d902d7ffd30e6",
+    "nso.dds": "f7ce5fc4a33249ab4d3cecbf7def86f771e9e26a354728516492a1e72da4eb9e",
+    "power.dds": "5a04ef915cd8d65f81829e2d415c4439e5b46c3e1ebb69cb7414b191f075867a",
+    "settings.dds": "491ad23255c44fcacc0c3b2061b1c0abc878a479e74fa9049aad71ffbd92c4e6",
+    "share.dds": "f56eb47e4e862b0810b943840f581144094be6a4ec2a5b07d7aabfed1f2c8c31",
+    "shop.dds": "86d1b6a8a150e5e91c5a3f6a8fe103c90feb698f675401110daacfdd60b0adf5"
+   },
+   "anims": {
+    "file": "anims.json",
+    "sha256": "f955bff9c2c9d7f10d309445a69b1769eb90f07e57fb0e29bf0672502c94c41d"
+   },
+   "common_anims": {
+    "file": "common.anims.json",
+    "sha256": "70feaeec128ae4a12aa3e1bdf64ea049bbde848c8b8737bd3da270202c03de7e"
+   }
+  },
+  {
+   "part": "lock",
+   "name": "Lock screen",
+   "title": "0100000000001000",
+   "archive": "Entrance.szs",
+   "files": {
+    "image.dds": "2fcc222b4ed9a71903781355afa6f1db93b5fe2bf782865091052b99c7d8111b",
+    "info.json": "d48b82f14811296629728bfa4131b1999049f524ac0259ac93afe89d2c1b1ed7",
+    "layout.json": "0ffb36d1210393a440df54623ecb772829c91569d7b7b763d292df6937b891f7"
+   },
+   "anims": {
+    "file": "anims.json",
+    "sha256": "b5a01fee160f82e2572a331aab9284fac09ab8dc816a44ed21989e681d05d400"
+   }
+  },
+  {
+   "part": "apps",
+   "name": "All Software",
+   "title": "0100000000001000",
+   "archive": "Flaunch.szs",
+   "files": {
+    "image.dds": "2fcc222b4ed9a71903781355afa6f1db93b5fe2bf782865091052b99c7d8111b",
+    "info.json": "7380f7c87c56cdf94bd087c60bec7998b9240608dc9f9be27206d2ba1da8365a",
+    "layout.json": "8a286ed2c947c33cb6b95452074b093e713f045b315fe5c406340572c006dc37"
+   },
+   "anims": {
+    "file": "anims.json",
+    "sha256": "d041bc9605a0a40697ab44893257c65711c62d5bee3fe699082d6c69b89a4081"
+   }
+  },
+  {
+   "part": "set",
+   "name": "Settings",
+   "title": "0100000000001000",
+   "archive": "Set.szs",
+   "files": {
+    "image.dds": "fe68cba03d03bc4e8b17a0f2d201ed3ed8fc71eae65104cb7f1b26f734a45ce1",
+    "info.json": "5c6c7a08d87c361d16be0b5606bbe5ef693b7a8e253e25de8a0ecf0147dd53d7",
+    "layout.json": "fd17189925cd6ec1d884f802e7a77c9a8d5c245e09d26d5d6ed71be7c9b591c2"
+   },
+   "anims": {
+    "file": "anims.json",
+    "sha256": "181aa62aaa393e1a3cccef4efe8fe4afa4ad313a0aea0eb62eb17819e287acbb"
+   }
+  },
+  {
+   "part": "news",
+   "name": "News",
+   "title": "0100000000001000",
+   "archive": "Notification.szs",
+   "files": {
+    "image.dds": "2fcc222b4ed9a71903781355afa6f1db93b5fe2bf782865091052b99c7d8111b",
+    "info.json": "0b9e75917a3a34a20607a86ebcb83c71a8cc8b404a14655f66b90bbaa4fd8f73",
+    "layout.json": "61463f84a96b3b9769ee7b6b73182370c00893862bb0d52272c5dc1ad2ce0f29"
+   },
+   "anims": {
+    "file": "anims.json",
+    "sha256": "88f3415f7936a3b296739a857cbc68e8a96c3687420ff4d48ad29fa9287ecbcf"
+   }
+  },
+  {
+   "part": "user",
+   "name": "User page",
+   "title": "0100000000001013",
+   "archive": "MyPage.szs",
+   "files": {
+    "image.dds": "a566f3bf75ebdff1b415e3ddc87669b228fb1d2108e6bbc4507a17892c9b0116",
+    "info.json": "7c5c7591e6cb2733708a794771e46b0d54cd21a65059d750bf11b2b3984f2cda",
+    "layout.json": "8c85f79bbe2d670a03f91a552113eef2956b08f5707ae900cae2835954423c73"
+   },
+   "anims": {
+    "file": "anims.json",
+    "sha256": "416caacbaa5b1a03e5cb96f4410d645698908a48a6d55537361760a53e6496e5"
+   }
+  },
+  {
+   "part": "psl",
+   "name": "Player Select",
+   "title": "0100000000001007",
+   "archive": "Psl.szs",
+   "files": {
+    "image.dds": "1dcfce12b7a2816a4155cf565ac25bd32182424a1bb1fae54270da41bed82b6e",
+    "info.json": "a7d50f5fd5e0eb313b328e8c336213fa238c7c4b959891772516864aa61ebc18",
+    "layout.json": "1aac5cf4cb9255f389795d7389fd7703277389e002f6598111c865846dd92e44"
+   },
+   "anims": {
+    "file": "anims.json",
+    "sha256": "dcd8c98df76021fe3758e0ff7736b64acf723d3620ff20041562fef95902423b"
+   }
+  }
+ ],
+ "font": {
+  "file": "font/Inter-SemiBold-Clearpane.ttf",
+  "sha256": "fbefc1335c93559cc28d8dece0ca950c9538afcf4f77f5abf8e6202587a78a16"
+ }
+}

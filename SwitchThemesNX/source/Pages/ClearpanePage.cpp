@@ -1,22 +1,72 @@
 // Added for Clearpane (2026-11-11): stage 3, the app's main page. Shows whether the theme is installed (from the
 // record Install writes) and offers Install and Remove; the work is in SwitchTools/ClearpaneInstall.cpp.
 // Stage 4 (2026-11-11): the boot guard's state, and Remove asks before deleting files that changed since install.
+// Stage 5 (2026-11-12): on firmware without a patch set it offers the parts only, and shows what it built and left out
+// before writing; when the full set doesn't fit this console it offers the parts instead. The status comes from the
+// boot guard's files, so installs for two firmwares (emuMMC and sysMMC, or before and after an update) read right.
+// Removed files that changed are named, since nothing records them afterwards.
 #include "ClearpanePage.hpp"
 #include "../ViewFunctions.hpp"
+#include "../SwitchTools/ClearpaneRecord.hpp"
 
 #include <exception>
 #include <string>
 
+namespace
+{
+	const char* PartsCover =
+		"the HOME Menu and its dialogs, the lock screen, All Software, Settings, News, the User page, Player Select and "
+		"the system font. Controllers, the Album, the keyboard, Quick Settings, the POWER menu, pop-ups, the options "
+		"menu and the other system screens stay stock, and screen changes may flash grey.";
+
+	const char* Replaces =
+		"It replaces any theme installed for the HOME Menu, the User page and Player Select, and the system font. Its "
+		"boot guard takes the place of NXThemes Installer's update-detection module.";
+
+	void Line(const std::string& text, const ImVec4& colour)
+	{
+		ImGui::PushStyleColor(ImGuiCol_Text, colour);
+		ImGui::TextWrapped("%s", text.c_str());
+		ImGui::PopStyleColor();
+	}
+
+	std::string Lines(const std::vector<std::string>& items)
+	{
+		std::string s;
+		for (size_t i = 0; i < items.size() && i < 6; i++)
+			s += "\n" + items[i];
+		if (items.size() > 6)
+			s += "\n(and " + std::to_string(items.size() - 6) + " more)";
+		return s;
+	}
+
+	std::string Join(const std::vector<std::string>& items)
+	{
+		std::string s;
+		for (size_t i = 0; i < items.size(); i++)
+			s += (i == 0 ? "" : i + 1 == items.size() ? " and " : ", ") + items[i];
+		return s;
+	}
+
+	// The record's install for the running firmware: the same version hash, or the same firmware for an old record
+	const Clearpane::InstallInfo* InstallFor(const Clearpane::Status& s)
+	{
+		const std::string hash = ClearpaneRecord::Lower(s.Running.Hash);
+		for (const auto& i : s.Installs)
+			if ((!i.Hash.empty() && i.Hash == hash) || (i.Hash.empty() && i.Firmware == s.Running.Firmware))
+				return &i;
+		return nullptr;
+	}
+
+	std::string KindText(const Clearpane::InstallInfo& i)
+	{
+		return i.Kind == "parts" ? "parts only" : "the full theme";
+	}
+}
+
 ClearpanePage::ClearpanePage()
 {
 	Name = "Clearpane";
-}
-
-static void Line(const std::string& text, const ImVec4& colour)
-{
-	ImGui::PushStyleColor(ImGuiCol_Text, colour);
-	ImGui::TextWrapped("%s", text.c_str());
-	ImGui::PopStyleColor();
 }
 
 void ClearpanePage::Render(int X, int Y)
@@ -24,10 +74,11 @@ void ClearpanePage::Render(int X, int Y)
 	if (dirty)
 	{
 		status = Clearpane::ReadStatus();
-		hasPatchSet = Clearpane::HasPatchSet();
+		offerReason.clear();
+		offer = Clearpane::Offer(offerReason);
 		dirty = false;
 	}
-	const std::string firmware = Clearpane::RunningFirmware();
+	const std::string& firmware = status.Running.Firmware;
 	const ImVec4 grey = { 0.75f, 0.75f, 0.75f, 1.0f };
 
 	Utils::ImGuiSetupPage(this, X, Y);
@@ -35,21 +86,34 @@ void ClearpanePage::Render(int X, int Y)
 	ImGui::TextWrapped("Clearpane themes the HOME Menu, Settings, the User page, Player Select, the system apps, the keyboard and the system font.");
 	ImGui::NewLine();
 
+	const Clearpane::InstallInfo* here = InstallFor(status);
 	if (!status.Installed)
 		Line("Not installed.", grey);
-	else if (!status.Complete)
-		Line("An install didn't finish. Install again, or remove it.", Colors::Red);
-	else if (status.Firmware != firmware)
-		Line("Switched off: Clearpane was installed for firmware " + status.Firmware + " and this console runs " + firmware +
-			". The boot guard keeps its files aside until " + status.Firmware + " runs again. Install again if this build "
-			"supports " + firmware + ", or remove it.", Colors::Red);
-	else if (status.TestSwitch)
-		Line("Switched off by the boot guard's test switch (SD:/config/clearpane/guard-test-mismatch): the theme is moved "
-			"aside at every restart until that file is deleted.", Colors::Red);
-	else if (!status.ListActive && !status.Stored.empty())
+	else if (!status.RecordError.empty())
+		Line("Clearpane's install record (SD:/config/clearpane/installed.json) can't be read: " + status.RecordError, Colors::Red);
+	else if (status.ListActive && status.ListMatches)
+	{
+		if (here && !here->Complete)
+			Line("An install didn't finish. Install again, or remove it.", Colors::Red);
+		else if (here)
+			Line("On: " + KindText(*here) + " for firmware " + firmware + " (" + std::to_string(here->Files) + " files).", Colors::Highlight);
+		else
+			Line("On for firmware " + firmware + ".", Colors::Highlight);
+	}
+	else if (status.ListActive)
+		Line("The theme's files in place were made for firmware " + status.ListFirmware + ", and this console runs " +
+			firmware + ". Restart the console so the boot guard can switch them off.", Colors::Red);
+	else if (status.StoredForRunning)
 		Line("Switched off: the boot guard moved the theme's files aside. Restart the console to switch it back on.", Colors::Red);
+	else if (!status.Stored.empty())
+		Line("Switched off: installed for " + Join(status.Stored) + ", and this console runs " + firmware + ". The boot "
+			"guard keeps those files aside until that firmware runs again.", Colors::Red);
 	else
-		Line("Installed for firmware " + firmware + " (" + std::to_string(status.Files) + " files).", Colors::Highlight);
+		Line("The theme's files aren't in place for firmware " + firmware + ". Install again, or remove it.", Colors::Red);
+
+	if (status.TestSwitch)
+		Line("Test switch on (SD:/config/clearpane/guard-test-mismatch): Clearpane and the boot guard treat this console "
+			"as firmware \"test\", which has no full set.", Colors::Red);
 
 	if (status.Installed)
 	{
@@ -70,86 +134,123 @@ void ClearpanePage::Render(int X, int Y)
 			Line("Boot guard: not installed. Install again to add it.", Colors::Red);
 			break;
 		}
-		std::string others;
-		for (const auto& s : status.Stored)
-			if (s != firmware)
-				others += (others.empty() ? "" : ", ") + s;
-		if (!others.empty())
-			Line("Stored for other firmware: " + others + ".", grey);
+		if ((status.ListActive || status.StoredForRunning) && !status.Stored.empty())
+			Line("Also installed for: " + Join(status.Stored) + " (kept aside while this firmware runs).", grey);
 	}
 
-	if (!hasPatchSet)
-		Line("This build has no patch set for firmware " + firmware + ", so it can't install here yet.", Colors::Red);
+	if (offer == Clearpane::Kind::Parts)
+		Line("This version supports firmware " + firmware + " with parts only: " + PartsCover, grey);
+	else if (offer == Clearpane::Kind::None)
+		Line(offerReason, Colors::Red);
 	ImGui::NewLine();
 
-	if (hasPatchSet && ImGui::Button(status.Installed ? "Install again" : "Install"))
+	if (offer != Clearpane::Kind::None)
 	{
-		PushFunction([this]()
+		std::string label;
+		if (offer == Clearpane::Kind::Full)
+			label = here ? "Install again" : status.Installed ? "Install for " + firmware : "Install";
+		else
+			label = here ? "Install parts only again" : "Install parts only";
+		if (ImGui::Button(label.c_str()))
 		{
-			if (!YesNoPage::Ask(
-				"Install Clearpane?\n\n"
-				"It replaces any theme installed for the HOME Menu, the User page and Player Select, and the system font. "
-				"Its boot guard takes the place of NXThemes Installer's update-detection module. "
-				"Restart the console afterwards."))
-				return;
-			try
-			{
-				const std::string msg = Clearpane::Install();
-				dirty = true;
-				// Restart soon: the running HOME Menu and overlay still hold the old files' sizes for screens they
-				// haven't opened yet
-				if (YesNoPage::Ask(msg + "\n\nRestart now?", "Restart now", "Later"))
-					PlatformReboot();
-			}
-			catch (const std::exception& ex)
-			{
-				dirty = true;
-				DialogBlocking(std::string("Install failed: ") + ex.what());
-			}
-		});
+			const auto kind = offer;
+			PushFunction([this, kind]() { RunInstall(kind); });
+		}
 	}
 	PAGE_RESET_FOCUS;
 
 	if (status.Installed && ImGui::Button("Remove"))
-	{
-		PushFunction([this]()
-		{
-			if (!YesNoPage::Ask(
-				"Remove Clearpane?\n\n"
-				"This deletes every file it installed, its boot guard and the files the guard keeps aside for other "
-				"firmware. Restart the console afterwards."))
-				return;
-			try
-			{
-				bool deleteChanged = true;
-				const auto changed = Clearpane::ChangedFiles();
-				if (!changed.empty())
-				{
-					std::string list;
-					for (size_t i = 0; i < changed.size() && i < 4; i++)
-						list += "\n" + changed[i];
-					if (changed.size() > 4)
-						list += "\n(and " + std::to_string(changed.size() - 4) + " more)";
-					deleteChanged = YesNoPage::Ask(
-						std::to_string(changed.size()) + " installed files changed since Clearpane wrote them; another "
-						"theme or tool may have replaced them:" + list + "\n\nDelete them too?",
-						"Delete them", "Keep them");
-				}
-				const std::string msg = Clearpane::Remove(deleteChanged);
-				dirty = true;
-				if (YesNoPage::Ask(msg + "\n\nRestart now?", "Restart now", "Later"))
-					PlatformReboot();
-			}
-			catch (const std::exception& ex)
-			{
-				dirty = true;
-				DialogBlocking(std::string("Remove failed: ") + ex.what());
-			}
-		});
-	}
+		PushFunction([this]() { RunRemove(); });
 
 	ImGui::PopFont();
 	Utils::ImGuiCloseWin();
+}
+
+void ClearpanePage::RunInstall(Clearpane::Kind kind)
+{
+	const std::string firmware = status.Running.Firmware;
+	if (kind == Clearpane::Kind::Full)
+	{
+		if (!YesNoPage::Ask(std::string("Install Clearpane?\n\n") + Replaces + " Restart the console afterwards."))
+			return;
+	}
+	else if (!YesNoPage::Ask("Install Clearpane's parts for firmware " + firmware + "?\n\nThat's " + PartsCover + "\n\n" +
+		Replaces + " Clearpane builds the parts first and shows what fits before anything is written."))
+		return;
+
+	try
+	{
+		Clearpane::Prepared p;
+		try
+		{
+			p = Clearpane::Prepare(kind);
+		}
+		catch (const Clearpane::MismatchError& ex)
+		{
+			dirty = true;
+			if (!YesNoPage::Ask(std::string("The full set can't be used on this console: ") + ex.what() +
+				" Nothing was written.\n\nInstall the parts only instead? That's " + PartsCover, "Parts only", "Cancel"))
+				return;
+			p = Clearpane::Prepare(Clearpane::Kind::Parts);
+		}
+
+		if (p.Type == Clearpane::Kind::Parts)
+		{
+			std::string summary = "Ready to write " + std::to_string(p.Files.size()) + " files: " + Join(p.Themed) +
+				", the system font and the boot guard.";
+			if (!p.Problems.empty())
+				summary += "\n\nLeft out because they don't fit firmware " + p.Id.Firmware + ":" + Lines(p.Problems);
+			for (const auto& n : p.Notes)
+				summary += "\n\n" + n;
+			if (!YesNoPage::Ask(summary + "\n\nWrite them now?", "Write them", "Cancel"))
+			{
+				dirty = true;
+				return;
+			}
+		}
+
+		const std::string msg = Clearpane::Write(p);
+		dirty = true;
+		// Restart soon: the running HOME Menu and overlay still hold the old files' sizes for screens they haven't
+		// opened yet
+		if (YesNoPage::Ask(msg + "\n\nRestart now?", "Restart now", "Later"))
+			PlatformReboot();
+	}
+	catch (const std::exception& ex)
+	{
+		dirty = true;
+		DialogBlocking(std::string("Install failed: ") + ex.what());
+	}
+}
+
+void ClearpanePage::RunRemove()
+{
+	if (!YesNoPage::Ask(
+		"Remove Clearpane?\n\n"
+		"This deletes every file it installed, for every firmware, its boot guard and the files the guard keeps aside. "
+		"Restart the console afterwards."))
+		return;
+	try
+	{
+		bool deleteChanged = true;
+		const auto changed = Clearpane::ChangedFiles();
+		if (!changed.empty())
+			deleteChanged = YesNoPage::Ask(
+				std::to_string(changed.size()) + (changed.size() == 1 ? " installed file has" : " installed files have") +
+				" changed since Clearpane wrote " + (changed.size() == 1 ? "it" : "them") + "; another theme or tool may "
+				"have replaced " + (changed.size() == 1 ? "it" : "them") + ":" + Lines(changed) + "\n\nDelete " +
+				(changed.size() == 1 ? "it" : "them") + " too?",
+				changed.size() == 1 ? "Delete it" : "Delete them", changed.size() == 1 ? "Keep it" : "Keep them");
+		const std::string msg = Clearpane::Remove(deleteChanged);
+		dirty = true;
+		if (YesNoPage::Ask(msg + "\n\nRestart now?", "Restart now", "Later"))
+			PlatformReboot();
+	}
+	catch (const std::exception& ex)
+	{
+		dirty = true;
+		DialogBlocking(std::string("Remove failed: ") + ex.what());
+	}
 }
 
 void ClearpanePage::Update()

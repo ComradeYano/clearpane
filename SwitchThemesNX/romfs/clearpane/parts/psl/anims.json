@@ -1,0 +1,32 @@
+{
+ "Tracks": [
+  {
+   "anim": "anim/PslSelectSinglePlayer_In.bflan",
+   "pane": "N_Root",
+   "tag": "FLVC",
+   "target": 16,
+   "value": 255
+  },
+  {
+   "anim": "anim/PslSelectSinglePlayer_In.bflan",
+   "pane": "N_Root",
+   "tag": "FLPA",
+   "target": 1,
+   "value": 0
+  },
+  {
+   "anim": "anim/PslSelectSinglePlayer_Out.bflan",
+   "pane": "N_Root",
+   "tag": "FLVC",
+   "target": 16,
+   "value": 255
+  },
+  {
+   "anim": "anim/PslSelectSinglePlayer_Out.bflan",
+   "pane": "N_Root",
+   "tag": "FLPA",
+   "target": 1,
+   "value": 0
+  }
+ ]
+}

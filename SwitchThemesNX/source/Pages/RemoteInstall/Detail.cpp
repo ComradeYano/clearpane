@@ -1,3 +1,4 @@
+// Modified for Clearpane (2026-11-12): checks that the Themes page exists before selecting the downloaded theme.
 #include "Detail.hpp"
 #include "Worker.hpp"
 #include "../../fs.hpp"
@@ -80,7 +81,9 @@ void RemoteInstall::DetailPage::UserDownload(Action action)
 			{
 				fs::WriteFile(name, theme);
 				fs::theme::RequestThemeListRefresh();
-				ThemesPage::Instance->SelectElementOnRescan(name);
+				// Modified for Clearpane (2026-11-12): Clearpane doesn't show the Themes page, so it may not exist
+				if (ThemesPage::Instance)
+					ThemesPage::Instance->SelectElementOnRescan(name);
 			}
 		}
 

@@ -1,3 +1,4 @@
+// Modified for Clearpane (2026-11-12): AddGroupNames skips a group whose panes aren't all there and adds the others.
 #include "BflytPatcher.hpp"
 #include "Pic1Pane.hpp"
 #include "Usd1Pane.hpp"
@@ -188,17 +189,27 @@ bool BflytPatcher::AddGroupNames(const std::vector<ExtraGroup>& Groups)
 			return false;
 		});
 
+	// Modified for Clearpane (2026-11-12): a group whose panes aren't all in the layout is skipped and the others are
+	// still added; false then says some group was left out. It used to return at the first such group, and the caller
+	// (SzsPatcher::ApplyLayoutPatch) then dropped every other edit to the layout.
+	bool all = true;
 	for (const auto& g : Groups)
 	{
 		if (Utils::IndexOf(groupNames, g.GroupName) != SIZE_MAX) continue;
+		bool panesFound = true;
 		for (const auto& s : g.Panes)
-			if (Utils::IndexOf(paneNames, s) == SIZE_MAX) return false;
+			if (Utils::IndexOf(paneNames, s) == SIZE_MAX) panesFound = false;
+		if (!panesFound)
+		{
+			all = false;
+			continue;
+		}
 		auto toAdd = new Grp1Pane(lyt.Version);
 		toAdd->GroupName = g.GroupName;
 		toAdd->Panes = g.Panes;
 		lyt.GetRootGroup()->Children.emplace_back(toAdd);
 	}
-	return true;
+	return all;
 }
 
 bool BflytPatcher::PatchTextureName(const std::string& original, const std::string& _new)

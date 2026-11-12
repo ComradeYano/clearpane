@@ -1,56 +1,109 @@
-# Switch theme injector
-[![Discord](https://img.shields.io/discord/643436008452521984.svg?logo=discord&logoColor=white&label=Discord&color=7289DA
-)](https://discord.gg/rqU5Tf8)
-[![Latest release](https://img.shields.io/github/v/release/exelix11/SwitchThemeInjector)](https://github.com/exelix11/SwitchThemeInjector/releases)
-[![Download](https://img.shields.io/github/downloads/exelix11/SwitchThemeInjector/total)](https://github.com/exelix11/SwitchThemeInjector/releases)
-[![ko-fi](https://img.shields.io/badge/supporting-ko--fi-f96854)](https://ko-fi.com/exelix11)
+# Clearpane
 
-![ThemeScreenshot](ThemeScreenshot.jpg)
+A dark, glassy theme for the Nintendo Switch HOME Menu and its system screens, installed and removed with one
+button. Clearpane is a fork of [NXThemes Installer](https://github.com/exelix11/SwitchThemeInjector) by exelix; the
+original README is in that repository and in this one's history.
 
-This repo contains tools to create and install custom themes for the home menu "qlaunch" of the nintendo switch. You will need a modded console with the atmosphere CFW.
+![HOME Menu](docs/images/home.png)
 
-To install themes download **NXThemes installer** from the [releases page](https://github.com/exelix11/SwitchThemeInjector/releases) and run it on your console, to create themes you can use the tools provided by [themezer.net](themezer.net) or the standalone [online theme creator](https://themezernx.github.io/nxtheme-editor/).
+| | |
+| --- | --- |
+| ![Settings](docs/images/settings.png) | ![User page](docs/images/user-page.png) |
+| ![News](docs/images/news.png) | ![Lock screen](docs/images/lock-screen.png) |
 
-Since the console OS doesn't implement custom themes natively this tool patches the system layout files stored in the SZS in the romfs of qlaunch.
+These are renders of the design; the theme on the console matches them.
 
-SZS files extracted from the console are considered copyrighted data and can't be shared online that's why the **nxtheme format** has been developed, it contains only differential info and can be freely shared. Unless you're dealing with making your own patches and custom layouts you should only use nxtheme files.
+## What it themes
 
-# Getting started
-To use custom themes you need as hacked switch on a recent firmware.
+- **The full theme** (firmware 21.0.0): the HOME Menu and its dialogs, the lock screen, All Software, System Settings,
+  News, the User page and its profile settings, Player Select, the game options menu, Controllers, the Album,
+  the software keyboard, Quick Settings, the POWER menu, pop-up notifications, the HOME Menu's other screens, eight
+  other system apps, the system font (Inter) and the colour of screen changes.
+- **Parts only** (firmware 20.0.0 and later without a full set): the HOME Menu and its dialogs, the lock screen,
+  All Software, Settings, News, the User page, Player Select and the system font. The other screens stay stock, and
+  screen changes may flash grey. Parts only is best effort: it's built on your console for a firmware nobody has
+  checked it on.
 
-You can find some themes on the [themezer website](https://themezer.net/)
+Clearpane needs a Switch running [Atmosphère](https://github.com/Atmosphere-NX/Atmosphere).
 
-## Installing themes
-This is the most common scenario, you just need the theme installer homebrew. 
+## Install
 
-Make a folder called `themes` in the root of your sd card and copy your themes, accepted formats are `.nxtheme`, `.szs`, `.jpg` and `.png`. Launch the theme installer and select the theme you want to install.
+1. Copy `Clearpane.nro` to the SD card's `/switch/` folder.
+2. Open Clearpane from the homebrew menu.
+3. Press **Install** (or **Install parts only**), then restart the console.
 
-Reboot your console and your theme should be applied.
+Clearpane reads the system's own files on your console, checks each one against the hash it expects, and builds the
+theme from them in memory. It writes nothing until every file is built and checked. It ships no Nintendo files.
 
-Note that each file is a single home menu part (eg just the lockscreen or just the main menu), a full home menu theme is composed by multiple nxtheme files.
+The lock screen needs NXThemes Installer's small HOME Menu patch for your firmware. Clearpane, like NXThemes Installer,
+downloads it from [exelix's theme-patches](https://github.com/exelix11/theme-patches) when it starts. Without an
+internet connection the lock screen stays stock until the "Themes patches" page can download it; then install again.
 
-**Layout modifications**: Some themes may alter the UI layout of the home menu via custom layouts. These can be version specific and may look broken on different firmware versions, if you find a theme that doesn't look right it probably needs to be updated by the author. Themezer maintains a number of common layouts for all firmware versions.
+## Uninstall
 
-## Uninstalling themes
-Themes live only on the SD card. To remove installed themes, select uninstall in the theme installer. You can also install a different theme to overwrite the currently installed one.
+Open Clearpane, press **Remove**, then restart. Remove deletes exactly the files Clearpane wrote. If another theme or
+tool has replaced some of them since, it lists them and asks whether to delete them too. Other mods are left alone.
 
-## Crashes on boot
-If you install a bad theme or update your firmware without removing the current theme your console may crash on boot, to fix this you need to delete the `\atmosphere\contents\01000000001000` folder from your sd scard.
+## Firmware updates
 
-Starting with version 2.9 the theme installer provides an **update detection sysmodule** that automatically uninstall themes when the firmware is updated, you can install it from the settings page of the theme installer.
+Clearpane installs a small boot guard. At every start it compares the firmware the theme was made for with the one
+that runs:
 
-# Custom layouts
-Custom layouts are JSON files that allow changing the appearance of the home menu by moving the UI components. \
-To create a custom layout you will need the original home menu szs files found in `/themes/systemData` on your sd (if you ever used the theme installer) and a tool capable of editing them like the [switch layout editor](https://github.com/FuryBaguette/SwitchLayoutEditor).
+- **After an update** it moves the theme's files aside, so the console starts with the stock look instead of
+  crashing. Open Clearpane: it offers to install for the new firmware (the full theme if this version has a set for
+  it, otherwise the parts), or to remove everything.
+- **Back on the old firmware** (or on the other MMC, below) it moves that firmware's files back.
 
-[Here](https://github.com/exelix11/SwitchThemeInjector/blob/master/CustomLayouts.md) you can find more info about layouts and the supported properties.
+The guard takes the place of NXThemes Installer's update-detection module, which only protects the HOME Menu. Remove
+puts that module back if it was there before.
 
-For layout editing read the [Layout editor wiki](https://github.com/FuryBaguette/SwitchLayoutEditor/wiki) to get started, parts of the main home menu layout are documented in this repo [wiki](https://github.com/exelix11/SwitchThemeInjector/wiki/ResidentMenu.szs).
+## emuMMC and sysMMC on different firmware
 
-# Additional projects
+Both start from the same SD card. Install once on each; the guard swaps the right set in at every start. A sysMMC
+that runs without Atmosphère loads nothing from the SD card, so it needs nothing.
 
-This repository also provides NXThemeTool which is a PC command line application to create and edit nxtheme files, it also supports the remote install feature of the theme installer. You can run it on any OS with .NET 8 installed.
+## If the console doesn't start
 
-The following tools previously provided by this reporsitory have been deprecated:
-- Switch theme injector: was the original Windows-only theme creator application, it has been replaced by the online theme creator and NXThemeTool. The source code can be found in the history of this repo and previous releases are still available.
-- [Switch theme injector online](http://exelix11.github.io/SwitchThemeInjector/v2) (also called WebInjector): it was an early port of the theme injector to the web, the old links still work but the project is no longer maintained and has been replaced by the themezer online theme creator.
+If it still reaches the HOME Menu, open Clearpane and press **Remove**. If it doesn't, put the SD card in a PC and
+delete these folders, as far as they exist:
+
+| Folder | What it is |
+| --- | --- |
+| `atmosphere/contents/0100000000001000/` | the HOME Menu's theme files (try this first) |
+| `atmosphere/contents/00FF007468656D65/` | Clearpane's boot guard |
+| `atmosphere/contents/0100000000000811/`, `0100000000000039/` | the system font |
+| `atmosphere/contents/010000000000100C/` | Quick Settings, the POWER menu and pop-ups |
+| `atmosphere/contents/0100000000001008/` | the keyboard |
+| `atmosphere/contents/<title>/romfs/lyt/` | any other screen that fails to open |
+| `atmosphere/exefs_patches/clearpane_fade/` | the screen-change colour |
+| `config/clearpane/` | Clearpane's record, the guard's list and the files it keeps aside |
+
+## Help test it
+
+Clearpane is tested on a Switch Lite on firmware 21.0.0. TV mode, attached Joy-Con, other models and other firmware
+haven't been seen yet. If you try them, please open an issue with the "Console test" template.
+
+## How it's built
+
+- The app builds in GitHub Actions (`.github/workflows/clearpane.yml`) in the devkitPro container, after the boot
+  guard's scenario tests and the app's own tests pass on Linux.
+- The patch set for each firmware (`SwitchThemesNX/romfs/clearpane/`) holds deltas: instructions that copy from the
+  console's original file plus the theme's own bytes, with the SHA-256 of the original and of the result. A check on
+  the PC makes sure no stretch of Nintendo's bytes is carried.
+- The theme's sources (layouts, art, the build scripts) are in
+  [ComradeYano/clearpane-theme](https://github.com/ComradeYano/clearpane-theme).
+- `CLEARPANE.md` lists every change made to NXThemes Installer.
+
+## Credits and licences
+
+- Clearpane by ComradeYano, based on NXThemes Installer and its update-detection module by
+  [exelix](https://github.com/exelix11) (GPL-2.0, `LICENSE`). The fork stays under the GPL-2.0.
+- The theme's data in `SwitchThemesNX/romfs/clearpane/`: GPL-2.0-or-later, and CC BY 4.0 for the art in it
+  (wallpaper, backgrounds, icons); see `SwitchThemesNX/romfs/clearpane/LICENSE.md`.
+- [Inter](https://github.com/rsms/inter) by The Inter Project Authors, under the SIL Open Font License 1.1
+  (`SwitchThemesNX/romfs/clearpane/font/OFL.txt`).
+- Libraries built into the app: `THIRD-PARTY.md`.
+- Thanks to the Themezer layout documentation and Atmosphère's LayeredFS and exefs patches, which make themes
+  possible at all.
+
+Clearpane is not affiliated with or endorsed by Nintendo. "Nintendo Switch" is used only to say what it runs on.
