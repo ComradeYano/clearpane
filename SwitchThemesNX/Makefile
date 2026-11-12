@@ -55,7 +55,7 @@ ROMFS	:=	romfs
 
 APP_TITLE	:=	Clearpane
 APP_AUTHOR	:=	ComradeYano, based on NXThemes Installer by exelix
-APP_VERSION := 0.5.0
+APP_VERSION := 0.5.1
 # The NXThemes Installer release this fork is based on (credits page, user agent)
 UPSTREAM_VERSION := 3.0.2
 

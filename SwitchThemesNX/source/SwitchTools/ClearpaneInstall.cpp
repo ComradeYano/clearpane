@@ -674,7 +674,8 @@ Clearpane::Status Clearpane::ReadStatus()
 		s.Installed = true;
 		try
 		{
-			for (const auto& e : LoadRecord().Entries)
+			const auto rec = LoadRecord();
+			for (const auto& e : rec.Entries)
 				s.Installs.push_back({ e.Firmware, e.Hash, e.Kind, e.Complete, e.Files.size() });
 		}
 		catch (const std::exception& ex)

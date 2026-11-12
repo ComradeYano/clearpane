@@ -64,7 +64,10 @@ namespace
 	std::vector<Part> LoadParts()
 	{
 		std::vector<Part> parts;
-		for (const auto& e : Index().at("parts"))
+		// A named copy: a range-for over Index().at("parts") would read a destroyed temporary (C++20 doesn't extend a
+		// temporary's life through a function returning a reference into it; 0.5.0 saw no parts at all because of it)
+		const json idx = Index();
+		for (const auto& e : idx.at("parts"))
 		{
 			Part p;
 			p.Id = e.at("part").get<std::string>();
@@ -87,6 +90,8 @@ namespace
 			}
 			parts.push_back(std::move(p));
 		}
+		if (parts.empty())
+			throw std::runtime_error("This build's list of theme parts is empty. Nothing was written.");
 		return parts;
 	}
 
@@ -323,6 +328,11 @@ ClearpaneParts::Result ClearpaneParts::Build(bool lockPatchOk)
 	}
 
 	if (res.Files.empty())
-		throw std::runtime_error("None of the theme parts could be built on this firmware. Nothing was written.");
+	{
+		std::string why;
+		for (const auto& p : res.Problems)
+			why += "\n" + p;
+		throw std::runtime_error("None of the theme parts could be built on this firmware. Nothing was written." + why);
+	}
 	return res;
 }

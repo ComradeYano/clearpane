@@ -62,3 +62,6 @@ apps with one button (`readme.md`). Not affiliated with or endorsed by Nintendo 
   author, the font's licence and the lock-screen patches; `readme.md` is Clearpane's; `THIRD-PARTY.md`;
   `romfs/clearpane/LICENSE.md` and `font/OFL.txt`; an issue template for console tests. Version 0.5.0, author
   ComradeYano.
+- 2026-11-12, 0.5.1: the parts-only install read its list of parts through a destroyed temporary (a range-for over
+  `Index().at("parts")`), so 0.5.0 found no parts on the console and wrote nothing. The list is now a named copy, an
+  empty list is an error of its own, and "none of the parts could be built" names each part's reason.
