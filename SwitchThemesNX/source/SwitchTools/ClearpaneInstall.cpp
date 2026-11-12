@@ -10,6 +10,13 @@
 // writes next to a theme (fsmitm.flag, version_hash.bin) go in the same way. The lock-screen archive is only written
 // when the installer's own HOME Menu patch is in place (without it the HOME Menu crashes at boot).
 // Remove: deletes exactly the recorded files, then the folders that became empty, then the record.
+//
+// Stage 4 (2026-11-11): the boot guard. Install also writes the boot module (ThemeSysmodule, built from this fork with
+// Clearpane's guard; it takes the place of NXThemes Installer's own, which is kept for Remove to put back) and, last,
+// the guard list (/config/clearpane/guard.txt: the running firmware's version hash and the files that can crash an app
+// on another firmware). At every boot the module moves those files to /config/clearpane/sets/<hash>/ when the
+// firmware differs, and back when it matches again (ThemeSysmodule/source/guard.c). Remove also deletes the module,
+// the list and every stored set, and only deletes a recorded file that's still the one Clearpane wrote unless told to.
 #include "ClearpaneInstall.hpp"
 #include "hactool.hpp"
 #include "PatchMng.hpp"
@@ -44,12 +51,20 @@ namespace
 {
 	const std::string RecordDir = SD_PREFIX "/config/clearpane/";
 	const std::string RecordPath = RecordDir + "installed.json";
+	const std::string GuardListPath = RecordDir + "guard.txt";
+	const std::string GuardSetsDir = RecordDir + "sets/";
+	const std::string GuardSwitchPath = RecordDir + "guard-test-mismatch";
+	const std::string GuardLogPath = RecordDir + "guard.log";
+	const std::string ReplacedDir = RecordDir + "replaced-module/";
 	const std::string QlaunchTid = "0100000000001000";
+	const std::string ModuleTid = "00FF007468656D65";
+	const std::string GuardMarker = "CLEARPANE_GUARD:";
 
 	struct OutFile
 	{
 		std::string Path;
 		std::vector<uint8_t> Data;
+		bool Guard = false; // on the boot guard's list: moved aside when the console runs another firmware
 	};
 
 	std::string Hex(const uint8_t* data, size_t len)
@@ -83,6 +98,11 @@ namespace
 		return s;
 	}
 
+	bool StartsWith(const std::string& s, const std::string& prefix)
+	{
+		return s.compare(0, prefix.size(), prefix) == 0;
+	}
+
 	std::string SetPath(const std::string& firmware)
 	{
 		return std::string(ASSET("clearpane/")) + firmware + ".json";
@@ -92,6 +112,82 @@ namespace
 	{
 		const auto raw = fs::OpenFile(path);
 		return json::parse(std::string(raw.begin(), raw.end()));
+	}
+
+	// A text file's lines, without line ends; none if it can't be read
+	std::vector<std::string> ReadLines(const std::string& path)
+	{
+		std::vector<std::string> lines;
+		try
+		{
+			if (!fs::Exists(path))
+				return lines;
+			const auto raw = fs::OpenFile(path);
+			std::string cur;
+			for (const auto c : raw)
+			{
+				if (c == '\n')
+				{
+					lines.push_back(cur);
+					cur.clear();
+				}
+				else if (c != '\r')
+					cur.push_back((char)c);
+			}
+			if (!cur.empty())
+				lines.push_back(cur);
+		}
+		catch (const std::exception&)
+		{
+		}
+		return lines;
+	}
+
+	// "sdmc:/atmosphere/..." -> "/atmosphere/...": the boot guard opens the SD card directly
+	std::string SdPath(const std::string& p)
+	{
+		const std::string prefix = SD_PREFIX;
+		return StartsWith(p, prefix) ? p.substr(prefix.size()) : p;
+	}
+
+	std::string ModuleDir()
+	{
+		return fs::path::FsMitmFolder() + ModuleTid + "/";
+	}
+
+	bool HasMarker(const std::vector<uint8_t>& data, const std::string& marker)
+	{
+		return std::search(data.begin(), data.end(), marker.begin(), marker.end()) != data.end();
+	}
+
+	// Whether the boot module in place is Clearpane's guard
+	bool ModuleIsOurs()
+	{
+		const std::string nsp = ModuleDir() + "exefs.nsp";
+		return fs::Exists(nsp) && HasMarker(fs::OpenFile(nsp), GuardMarker);
+	}
+
+	// The running firmware's version hash as text (the boot guard compares the same bytes)
+	std::string RunningHash()
+	{
+		std::string h;
+		for (const auto c : hos::VersionHash)
+		{
+			if (!c)
+				break;
+			h.push_back((char)c);
+		}
+		return h;
+	}
+
+	bool HashUsable(const std::string& h)
+	{
+		if (h.empty() || h.size() > 64)
+			return false;
+		for (const char c : h)
+			if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')))
+				return false;
+		return true;
 	}
 
 	uint32_t ReadU32(const std::vector<uint8_t>& d, size_t& p)
@@ -194,10 +290,11 @@ namespace
 	void WriteRecord(const std::string& firmware, bool complete, const std::vector<OutFile>& files)
 	{
 		json rec;
-		rec["format"] = 1;
+		rec["format"] = 2;
 		rec["app"] = "Clearpane";
 		rec["firmware"] = firmware;
 		rec["complete"] = complete;
+		rec["guard"] = true;
 		json list = json::array();
 		for (const auto& f : files)
 		{
@@ -210,6 +307,41 @@ namespace
 		rec["files"] = list;
 		const std::string text = rec.dump(1);
 		WriteFileChecked(RecordPath, std::vector<uint8_t>(text.begin(), text.end()));
+	}
+
+	// The boot guard's list: the running firmware's version hash, then every file that can crash an app on another
+	// firmware (the format is in ThemeSysmodule/source/guard.h)
+	std::string GuardList(const std::string& hash, const std::string& firmware, const std::vector<OutFile>& outs)
+	{
+		std::string s = "clearpane-guard 1\nhash " + hash + "\nfirmware " + firmware + "\n";
+		for (const auto& o : outs)
+		{
+			if (!o.Guard)
+				continue;
+			const std::string p = SdPath(o.Path);
+			if (!StartsWith(p, "/atmosphere/contents/"))
+				throw std::runtime_error("Internal error: " + p + " can't go on the boot guard's list. Nothing was written.");
+			s += p + "\n";
+		}
+		return s + "end\n";
+	}
+
+	// Keeps a copy of a boot module that isn't Clearpane's (NXThemes Installer's own), so Remove can put it back
+	void KeepReplacedModule()
+	{
+		const std::string dir = ModuleDir();
+		if (!fs::Exists(dir + "exefs.nsp"))
+			return;
+		const auto nsp = fs::OpenFile(dir + "exefs.nsp");
+		if (HasMarker(nsp, GuardMarker))
+			return;
+		if (fs::DirectoryExists(ReplacedDir))
+			fs::DeleteDirectory(RecordDir + "replaced-module");
+		WriteFileChecked(ReplacedDir + "exefs.nsp", nsp);
+		if (fs::Exists(dir + "toolbox.json"))
+			WriteFileChecked(ReplacedDir + "toolbox.json", fs::OpenFile(dir + "toolbox.json"));
+		if (fs::Exists(dir + "flags/boot2.flag"))
+			WriteFileChecked(ReplacedDir + "boot2.flag", fs::OpenFile(dir + "flags/boot2.flag"));
 	}
 
 	// Removes a file's parent folders while they're empty, up to (not including) the folders every SD card has
@@ -233,6 +365,19 @@ namespace
 			dir = dir.parent_path();
 		}
 	}
+
+	// The folders of the sets the boot guard stored
+	std::vector<std::string> StoredSetDirs()
+	{
+		std::vector<std::string> dirs;
+		std::error_code ec;
+		if (!std::filesystem::is_directory(GuardSetsDir, ec))
+			return dirs;
+		for (const auto& e : std::filesystem::directory_iterator(GuardSetsDir, ec))
+			if (e.is_directory(ec))
+				dirs.push_back(e.path().string());
+		return dirs;
+	}
 }
 
 std::string Clearpane::RunningFirmware()
@@ -251,18 +396,53 @@ Clearpane::Status Clearpane::ReadStatus()
 	Status s;
 	try
 	{
-		if (!fs::Exists(RecordPath))
-			return s;
-		const json rec = LoadJson(RecordPath);
-		s.Installed = true;
-		s.Complete = rec.value("complete", false);
-		s.Firmware = rec.value("firmware", std::string());
-		s.Files = rec.contains("files") ? rec["files"].size() : 0;
+		if (fs::Exists(RecordPath))
+		{
+			s.Installed = true;
+			const json rec = LoadJson(RecordPath);
+			s.Complete = rec.value("complete", false);
+			s.Firmware = rec.value("firmware", std::string());
+			s.Files = rec.contains("files") ? rec["files"].size() : 0;
+		}
 	}
 	catch (const std::exception&)
 	{
-		s.Installed = true;
 	}
+
+	try
+	{
+		const std::string nsp = ModuleDir() + "exefs.nsp";
+		if (fs::Exists(nsp))
+			s.Guard = !HasMarker(fs::OpenFile(nsp), GuardMarker) ? GuardModule::Other
+				: fs::Exists(ModuleDir() + "flags/boot2.flag") ? GuardModule::On : GuardModule::Off;
+	}
+	catch (const std::exception&)
+	{
+	}
+
+	if (fs::Exists(GuardListPath))
+	{
+		s.ListActive = true;
+		for (const auto& l : ReadLines(GuardListPath))
+		{
+			if (StartsWith(l, "hash "))
+				s.ListMatches = l.substr(5) == RunningHash();
+			else if (StartsWith(l, "firmware "))
+				s.ListFirmware = l.substr(9);
+		}
+	}
+	for (const auto& dir : StoredSetDirs())
+	{
+		std::string name = std::filesystem::path(dir).filename().string();
+		for (const auto& l : ReadLines(dir + "/guard.txt"))
+			if (StartsWith(l, "firmware "))
+				name = l.substr(9);
+		s.Stored.push_back(name);
+	}
+	s.TestSwitch = fs::Exists(GuardSwitchPath);
+	for (const auto& l : ReadLines(GuardLogPath))
+		if (StartsWith(l, "result: "))
+			s.LastBoot = l.substr(8);
 	return s;
 }
 
@@ -274,6 +454,14 @@ std::string Clearpane::Install()
 	const json set = LoadJson(SetPath(firmware));
 	if (set.value("format", 0) != 2)
 		throw std::runtime_error("The patch set for " + firmware + " has an unknown format.");
+
+	// The boot guard: this build's module, and the running firmware's version hash for its list
+	const std::string hash = RunningHash();
+	if (!HashUsable(hash))
+		throw std::runtime_error("The boot guard can't use this firmware's version hash. Nothing was written.");
+	const auto guardModule = fs::OpenFile(ASSET("sysmodule/ThemeSysmodule.nsp"));
+	if (!HasMarker(guardModule, GuardMarker))
+		throw std::runtime_error("This build of Clearpane has no boot guard. Nothing was written.");
 
 	// The lock screen needs the installer's HOME Menu patch on firmware 9.0.0 and later (stock behaviour)
 	const std::string ipsPath = fs::path::CfwFolder() + "exefs_patches/NxThemesInstaller/" + PatchMng::QlaunchBuildId() + ".ips";
@@ -321,7 +509,7 @@ std::string Clearpane::Install()
 			if (result.size() != f.at("result_size").get<uint64_t>() || Sha256Hex(result) != Lower(f.at("result_sha256").get<std::string>()))
 				throw std::runtime_error(name + " " + path + ": the patched file doesn't match. Nothing was written.");
 
-			outs.push_back({ fs::path::RomfsFolder(tid) + path.substr(1), Yaz0::Compress(result, 3, f.at("align").get<int>()) });
+			outs.push_back({ fs::path::RomfsFolder(tid) + path.substr(1), Yaz0::Compress(result, 3, f.at("align").get<int>()), true });
 		}
 
 		if (t.contains("fade"))
@@ -342,12 +530,25 @@ std::string Clearpane::Install()
 	outs.push_back({ fs::path::RomfsFolder("0100000000000039") + "dummy.bin", { 0x36, 0x36, 0x36 } });
 	for (const char* flagTid : { "0100000000001000", "0100000000001013", "0100000000001007", "0100000000000811", "0100000000000039" })
 		outs.push_back({ fs::path::FsMitmFolder() + flagTid + "/fsmitm.flag", {} });
+	// On the guard's list too: it moves with the HOME Menu's files, so NXThemes Installer's own check (which the
+	// guard keeps) always sees a consistent folder
 	outs.push_back({ fs::path::FsMitmFolder() + QlaunchTid + "/version_hash.bin",
-		std::vector<uint8_t>(hos::VersionHash.begin(), hos::VersionHash.end()) });
+		std::vector<uint8_t>(hos::VersionHash.begin(), hos::VersionHash.end()), true });
 	if (!ipsExisted && lockOk && fs::Exists(ipsPath))
 		outs.push_back({ ipsPath, fs::OpenFile(ipsPath) });
 
+	// The boot guard, in the place of NXThemes Installer's update-detection module
+	outs.push_back({ ModuleDir() + "exefs.nsp", guardModule });
+	outs.push_back({ ModuleDir() + "toolbox.json", fs::OpenFile(ASSET("sysmodule/toolbox.json")) });
+	outs.push_back({ ModuleDir() + "flags/boot2.flag", { 'a' } });
+	const std::string list = GuardList(hash, firmware, outs);
+
 	// Everything is built and checked: write
+	DisplayLoading("Writing...");
+	KeepReplacedModule();
+	// A set the guard stored for this firmware is older than what's about to be written
+	if (fs::DirectoryExists(GuardSetsDir + hash))
+		fs::DeleteDirectory(GuardSetsDir + hash);
 	WriteRecord(firmware, false, outs);
 	size_t written = 0;
 	for (const auto& o : outs)
@@ -356,50 +557,110 @@ std::string Clearpane::Install()
 			o.Path.substr(o.Path.find_last_of('/') + 1) });
 		WriteFileChecked(o.Path, o.Data);
 	}
+	// The guard's list goes last: a boot after an install that was cut off never finds a list without its files
+	WriteFileChecked(GuardListPath, std::vector<uint8_t>(list.begin(), list.end()));
 	WriteRecord(firmware, true, outs);
 
 	std::string msg = "Clearpane is installed for firmware " + firmware + " (" + std::to_string(outs.size()) +
-		" files). Restart the console before opening other screens.";
+		" files), with its boot guard: after a firmware update the console starts with the stock look until you install "
+		"again. Restart the console before opening other screens.";
 	if (!skipped.empty())
 		msg += "\n\n" + skipped;
 	return msg;
 }
 
-std::string Clearpane::Remove()
+std::vector<std::string> Clearpane::ChangedFiles()
+{
+	std::vector<std::string> changed;
+	if (!fs::Exists(RecordPath))
+		return changed;
+	const json rec = LoadJson(RecordPath);
+	DisplayLoading("Checking the installed files...");
+	const std::string moduleDir = ModuleDir();
+	const bool moduleOurs = ModuleIsOurs();
+	for (const auto& f : rec.at("files"))
+	{
+		const std::string p = f.at("path").get<std::string>();
+		const std::string want = Lower(f.value("sha256", std::string()));
+		// An unfinished install has no hashes; another boot module is left alone anyway
+		if (want.empty() || (StartsWith(p, moduleDir) && !moduleOurs))
+			continue;
+		std::error_code ec;
+		if (std::filesystem::is_regular_file(p, ec) && Sha256Hex(fs::OpenFile(p)) != want)
+			changed.push_back(SdPath(p));
+	}
+	return changed;
+}
+
+std::string Clearpane::Remove(bool deleteChanged)
 {
 	if (!fs::Exists(RecordPath))
 		throw std::runtime_error("There's no record of a Clearpane install on this SD card, so there's nothing to remove.");
 	const json rec = LoadJson(RecordPath);
 
-	size_t removed = 0, missing = 0;
+	const std::string moduleDir = ModuleDir();
+	const bool moduleOurs = ModuleIsOurs();
+	const auto sets = StoredSetDirs();
+	size_t removed = 0, stored = 0, missing = 0, kept = 0;
 	std::vector<std::string> paths;
 	for (const auto& f : rec.at("files"))
 		paths.push_back(f.at("path").get<std::string>());
 
 	DisplayLoading("Removing Clearpane...");
-	for (const auto& p : paths)
+	for (const auto& f : rec.at("files"))
 	{
+		const std::string p = f.at("path").get<std::string>();
 		std::error_code ec;
+		if (StartsWith(p, moduleDir) && !moduleOurs)
+			continue; // another boot module was put in our place: leave it
 		if (std::filesystem::exists(p, ec))
 		{
+			const std::string want = Lower(f.value("sha256", std::string()));
+			if (!deleteChanged && !want.empty() && Sha256Hex(fs::OpenFile(p)) != want)
+			{
+				kept++;
+				continue;
+			}
 			std::filesystem::remove(p, ec);
 			if (ec)
 				throw std::runtime_error("Can't delete " + p);
 			removed++;
 		}
+		else if (std::any_of(sets.begin(), sets.end(), [&](const std::string& s) { return fs::Exists(s + SdPath(p)); }))
+			stored++;
 		else
 			missing++;
 		std::filesystem::remove(p + ".cptmp", ec);
+		std::filesystem::remove(p + ".cpoff", ec); // a file the guard couldn't store, renamed in place
 	}
 	for (const auto& p : paths)
 		RemoveEmptyParents(p);
 
-	fs::Delete(RecordPath);
-	RemoveEmptyParents(RecordPath);
+	// The boot module Install replaced comes back
+	bool putBack = false;
+	if (!fs::Exists(moduleDir + "exefs.nsp") && fs::Exists(ReplacedDir + "exefs.nsp"))
+	{
+		WriteFileChecked(moduleDir + "exefs.nsp", fs::OpenFile(ReplacedDir + "exefs.nsp"));
+		if (fs::Exists(ReplacedDir + "toolbox.json"))
+			WriteFileChecked(moduleDir + "toolbox.json", fs::OpenFile(ReplacedDir + "toolbox.json"));
+		if (fs::Exists(ReplacedDir + "boot2.flag"))
+			WriteFileChecked(moduleDir + "flags/boot2.flag", fs::OpenFile(ReplacedDir + "boot2.flag"));
+		putBack = true;
+	}
+
+	// The guard's list, its stored sets, its log and test switch, the kept module, and the record
+	fs::DeleteDirectory(SD_PREFIX "/config/clearpane");
 
 	std::string msg = "Clearpane is removed (" + std::to_string(removed) + " files";
+	if (stored)
+		msg += ", " + std::to_string(stored) + " the boot guard had stored for another firmware";
 	if (missing)
 		msg += ", " + std::to_string(missing) + " were already gone";
-	msg += "). Restart the console before opening other screens.";
+	msg += ").";
+	if (kept)
+		msg += " " + std::to_string(kept) + " changed files were kept.";
+	if (putBack)
+		msg += " NXThemes Installer's own boot module is back.";
+	msg += " Restart the console before opening other screens.";
 	return msg;
 }

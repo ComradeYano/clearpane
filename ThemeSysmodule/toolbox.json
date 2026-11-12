@@ -1,5 +1,5 @@
 {
-	"name"  : "NxThemes update detection",
-	"tid"   : "00FF0000A53BB665",
+	"name"  : "Clearpane boot guard",
+	"tid"   : "00FF007468656D65",
 	"requires_reboot": true
 }

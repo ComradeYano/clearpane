@@ -351,3 +351,6 @@ LeftAllGamesLayout.json
 *.lnk
 *.nsp
 *.npdm
+# Added for Clearpane (2026-11-11): the boot guard's test builds
+ThemeSysmodule/build_nro/
+ThemeSysmodule/test/host/guard_tests

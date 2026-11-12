@@ -1,8 +1,11 @@
+// Modified for Clearpane (2026-11-11): the update-detection module section is now a read-only status line for
+// Clearpane's boot guard, which the Clearpane page's Install and Remove manage; no notification dot for it.
 #include <vector>
 #include "SettingsPage.hpp"
 #include "../fs.hpp"
 #include "../ViewFunctions.hpp"
 #include "../SwitchThemesCommon/MyTypes.h"
+#include "../SwitchTools/ClearpaneInstall.hpp"
 #include <algorithm>
 
 using namespace std;
@@ -38,11 +41,7 @@ SettingsPage::SettingsPage()
 {
 	Name = "Settings";
 	ReloadSysmoduleInfo();
-
-	if (sysmoduleInstalled && bundledSysmodule && *sysmoduleInstalled < *bundledSysmodule)
-		NotificationIcon = true;
-	else
-		NotificationIcon = !fs::CheckFlagFile("sysmodule2");
+	NotificationIcon = false;
 }
 
 #define SYSMODULE_ID "00FF007468656D65"
@@ -204,47 +203,27 @@ void SettingsPage::Render(int X, int Y)
 	firstUiItem = 0;
 	focusItemPreventsLeft = false;
 
-	if (NotificationIcon)
-	{
-		NotificationIcon = false;
-		fs::SetFlagFile("sysmodule2", true);
-	}
-
 	Utils::ImGuiSetupPage(this, X, Y);
+	// Read again each time the page opens: Install and Remove on the Clearpane page change it
+	if (guardDirty || ImGui::GetCurrentWindow()->Appearing)
+	{
+		guard = Clearpane::ReadStatus().Guard;
+		guardDirty = false;
+	}
 	ImGui::PushFont(font25);
 
 	ImGui::PushFont(font30);
-	ImGui::TextUnformatted("Update detection sysmodule v3");
+	ImGui::TextUnformatted("Boot guard");
 	ImGui::PopFont();
 
-	ImGui::TextWrapped("This sysmodule automatically removes themes when the system firmware changes. This prevents crashes after updates but you still need to remove leftover files from the uninstall page after updating.");
-	if (sysmoduleInstalled)
-	{
-		if (!bundledSysmodule)
-		{
-			UISysmoduleBuildMissing();
-			UISysmoduleAlreadyInstalled();
-		}
-		else if (*sysmoduleInstalled < *bundledSysmodule) 
-		{
-			UISysmoduleUpdateAvailable();
-			ImGui::TextWrapped("This update fixes a number of bugs reported by users.");
-		}
-		else
-			UISysmoduleAlreadyInstalled();
-	}
-	else if (bundledSysmodule)
-		UISysmoduleNotInstalled();
-	else
-		UISysmoduleBuildMissing();
-	
-	UISetupFirstItem();
-
-	PAGE_RESET_FOCUS_FOR(firstUiItem);
-
-	// Fix scrolling: when the first item gets focused return at the top
-	if (ImGui::GetScrollY() > 0 && ImGui::GetFocusID() == firstUiItem)
-		ImGui::SetScrollY(0);
+	ImGui::TextWrapped("Clearpane installs a boot guard in place of NXThemes Installer's update-detection module. At every restart it switches the theme off if the console runs a firmware the theme wasn't made for, and back on when that firmware runs again. Install and Remove on the Clearpane page manage it.");
+	ImGui::PushStyleColor(ImGuiCol_Text, guard == Clearpane::GuardModule::On ? Colors::Highlight : Colors::Red);
+	ImGui::TextWrapped("%s",
+		guard == Clearpane::GuardModule::On ? "The boot guard is on." :
+		guard == Clearpane::GuardModule::Off ? "The boot guard is installed but switched off (its boot2.flag is missing)." :
+		guard == Clearpane::GuardModule::Other ? "NXThemes Installer's own update-detection module is installed instead: it only protects the HOME Menu." :
+		"The boot guard isn't installed.");
+	ImGui::PopStyleColor();
 
 	ImGui::NewLine();
 
@@ -256,6 +235,13 @@ void SettingsPage::Render(int X, int Y)
 
 	ImGui::Text("Home menu layout compatibility options");
 	ImGui::RadioButton("Decide automatically (default)", (int*)&Settings::HomeMenuCompat, (int)SwitchThemesCommon::LayoutCompatibilityOption::Default);
+	UISetupFirstItem();
+
+	PAGE_RESET_FOCUS_FOR(firstUiItem);
+
+	// Fix scrolling: when the first item gets focused return at the top
+	if (ImGui::GetScrollY() > 0 && ImGui::GetFocusID() == firstUiItem)
+		ImGui::SetScrollY(0);
 	ImGui::RadioButton("Force original home menu applet icons (firmware <= 10.0)", (int*)&Settings::HomeMenuCompat, (int)SwitchThemesCommon::LayoutCompatibilityOption::Firmware10);
 	ImGui::RadioButton("Force home menu layout with the NS online icon (firmware 11.0)", (int*)&Settings::HomeMenuCompat, (int)SwitchThemesCommon::LayoutCompatibilityOption::Firmware11);
 	ImGui::RadioButton("Do not apply compatibility fixes", (int*)&Settings::HomeMenuCompat, (int)SwitchThemesCommon::LayoutCompatibilityOption::DisableFixes);

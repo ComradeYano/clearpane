@@ -1,5 +1,7 @@
+// Modified for Clearpane (2026-11-11): the boot guard's status for the Settings page.
 #pragma once
 #include "../SwitchThemesCommon/Patcher.hpp"
+#include "../SwitchTools/ClearpaneInstall.hpp"
 #include "../UI/UI.hpp"
 #include <optional>
 
@@ -32,4 +34,7 @@ class SettingsPage : public IPage
 		void UISetupFirstItem();
 		u32 firstUiItem;
 		bool focusItemPreventsLeft;
+
+		Clearpane::GuardModule guard = Clearpane::GuardModule::Missing;
+		bool guardDirty = true;
 };

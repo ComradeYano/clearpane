@@ -1,8 +1,11 @@
+// Modified for Clearpane (2026-11-11): "Uninstall everything" also removes Clearpane (its files in every app, the
+// boot guard's stored sets and the record), so it can't leave themed apps behind without their boot guard.
 #include <string>
 #include <exception>
 #include "UninstallPage.hpp"
 #include "SettingsPage.hpp"
 #include "../ViewFunctions.hpp"
+#include "../SwitchTools/ClearpaneInstall.hpp"
 #include "../SwitchTools/PatchMng.hpp"
 #include "../fs.hpp"
 
@@ -115,7 +118,20 @@ void UninstallPage::Render(int X, int Y)
 
 			DisplayLoading("Clearing custom themes data...");
 
-			bool success = SettingsPage::RemoveSysmodule(false);
+			bool success = true;
+			if (Clearpane::ReadStatus().Installed)
+			{
+				try
+				{
+					Clearpane::Remove(true);
+				}
+				catch (const std::exception& ex)
+				{
+					Dialog("Error removing Clearpane: " + std::string(ex.what()));
+					success = false;
+				}
+			}
+			success &= SettingsPage::RemoveSysmodule(false);
 			success &= RemoveTheme(true);
 			success &= RemovePatches();
 			success &= RemoveBootlogo();
