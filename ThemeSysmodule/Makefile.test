@@ -39,6 +39,7 @@ include $(DEVKITPRO)/libnx/switch_rules
 #---------------------------------------------------------------------------------
 # Modified for Clearpane (2026-11-11): builds the boot guard's on-console test app (main.c's NRO_BUILD part and the
 # scenario tests in test/common), in its own build folder so it never mixes with the module's objects.
+# GUARD_TESTS (2026-12-23): guard.c's changes to the card go through test/common/guard_cut.h, for the power cuts.
 TARGET		:=	ClearpaneGuardTest
 BUILD		:=	build_nro
 SOURCES		:=	source test/common
@@ -57,7 +58,7 @@ ARCH	:=	-march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -fPIE
 CFLAGS	:=	-g -Wno-stringop-truncation -Wall -Werror -O3 -ffunction-sections \
 			$(ARCH) $(DEFINES)
 
-CFLAGS	+=	$(INCLUDE) -D__SWITCH__ -DNRO_BUILD=1
+CFLAGS	+=	$(INCLUDE) -D__SWITCH__ -DNRO_BUILD=1 -DGUARD_TESTS=1
 
 CXXFLAGS	:= $(CFLAGS) -fno-rtti -fno-exceptions
 

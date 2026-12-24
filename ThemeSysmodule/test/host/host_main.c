@@ -30,7 +30,7 @@ int main(void)
 	}
 	gfs_posix_init(root);
 	int passed = 0, failed = 0;
-	guard_tests_run(out, now_ms, &passed, &failed);
+	guard_tests_run(out, now_ms, true, &passed, &failed);
 	printf("\n%d passed, %d failed\n", passed, failed);
 	rmdir(root); // the tests leave it empty
 	return (failed || !passed) ? 1 : 0;

@@ -3,11 +3,13 @@
 # Stage 4 (2026-11-11): the boot guard's scenario tests run first on Linux (with sanitizers) and must pass; the
 # artifact also carries the guard module on its own and its on-console test app.
 # Stage 5 (2026-11-12): so do the tests of the parts-only install's animation edits and of the install record.
+# 2026-12-23: work/... branches build too, so a version can be finished before it goes on main. The app tests also install
+# and remove the theme on a folder that stands in for the SD card, with the real boot guard and power cuts.
 name: Clearpane
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [ main, 'work/**' ]
 jobs:
   GuardTests:
     runs-on: ubuntu-latest
@@ -19,8 +21,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
-    - name: Animation edits and install record tests (Linux)
-      run: make -C SwitchThemesNX/test/clearpane
+    - name: Install, Remove, install record and animation edit tests (Linux)
+      run: make -j4 --output-sync=target -C SwitchThemesNX/test/clearpane
   Build:
     needs: [ GuardTests, AppTests ]
     runs-on: ubuntu-latest

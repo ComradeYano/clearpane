@@ -65,6 +65,38 @@ apps with one button (`readme.md`). Not affiliated with or endorsed by Nintendo 
 - 2026-11-12, 0.5.1: the parts-only install read its list of parts through a destroyed temporary (a range-for over
   `Index().at("parts")`), so 0.5.0 found no parts on the console and wrote nothing. The list is now a named copy, an
   empty list is an error of its own, and "none of the parts could be built" names each part's reason.
-- 2026-11-12, 1.0.0, the first public release: the Clearpane page says when NXThemes Installer's lock-screen patch
+- 2026-11-12, 1.0.0 (not published): the Clearpane page says when NXThemes Installer's lock-screen patch
   for this HOME Menu isn't on the SD card (it's fetched when the app starts, which can fail right after a restart or
   offline), and so does the Install question, since Install then leaves the lock screen as it is.
+- 2026-12-23, 1.1.0, the first public release: two styles, dark and light, that follow System Settings > Themes.
+  - **Data:** the patch set (`21.0.0.json`, format 3) has a delta per archive and style (`21.0.0/`, `21.0.0/light/`),
+    the parts (`parts.json`, format 2) have both styles' files (`parts/`, `parts/light/`). The font, the small files and
+    the fade patches are shared; the fade patches read the system's own theme colour, so they follow the setting too.
+  - **Boot guard 2** (`CLEARPANE_GUARD:2=`): it also reads the setting at every start. A guard list has a `style` line
+    (`clearpane-guard 2`), and a stored set is a firmware and a style (`/config/clearpane/sets/<hash>-dark/`,
+    `<hash>-light/`). When the setting asks for the other style and its set is stored, the two change places: all or
+    nothing, and a start that's cut off is finished by the next one. A version 1 list and a set named `<hash>` alone
+    (1.0.0's) are dark.
+  - **Install** builds every archive in both styles from the same original, writes the style the setting asks for in
+    place and the other one into its stored set, each with its own list, in an order that leaves a console that starts
+    after a power cut at any point (`ClearpaneInstall.cpp`, at the top). A file that's right already isn't written
+    again. Another firmware's list or a damaged one that's still active is put aside first, as the guard would do it.
+  - **Record** format 4: per firmware, the shared files and each style's (`ClearpaneRecord.*`; formats 1 to 3 still
+    read).
+  - **`ClearpaneYaz0.*`:** the same bytes as `Yaz0::Compress` at level 3, found with hash chains, so building two styles
+    doesn't take twice as long.
+  - **System Settings > Themes** says "Restart required after switching theme" in red under the two choices, in both
+    styles. It's a text added to Settings' own archive, so only the full theme has it, and it's in English whatever the
+    console's language.
+  - **Dark** isn't quite 1.0.0's: the quick menu is less see-through (96% instead of 90%), the volume pop-up shows the
+    empty part of its bar, the Album's empty selection circles are solid rings, Settings' list no longer shows dots
+    under its last row, Connection Test sits clear of the sidebar, and the selected game's title and the lock-screen
+    icons use the theme's own colours.
+  - **Fixed from 1.0.0:** Install again dropped the lock-screen patch an earlier install had written (and so deleted
+    it); Remove with "Keep them" deleted the HOME Menu folder's `version_hash.bin` beside a kept file, and NXThemes
+    Installer's own module deletes a HOME Menu theme without one at the next start.
+  - **Documents:** `readme.md` has pictures of both styles, drawn as the console shows them (two of the old ones showed a
+    News page and a lock-screen clock that the theme doesn't have); the console-test template asks about both styles.
+  - **Tests:** the guard's scenarios with a power cut after every step and a failure of every step
+    (`ThemeSysmodule/test/common/`), and Install and Remove on a folder that stands in for the SD card, cut off at every
+    write (`test/clearpane/install_tests.cpp`). Both run before every build.

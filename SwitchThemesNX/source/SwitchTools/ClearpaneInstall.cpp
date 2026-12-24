@@ -25,9 +25,28 @@
 // while they're unchanged. While the boot guard's test switch is on, Clearpane sees firmware "test" (hash
 // "clearpanetest") as the guard does, so the switch stands in for a firmware update. The status comes from the guard's
 // files (its active list and stored sets) rather than from the record. Building and writing are separate steps.
+//
+// 1.1.0 (2026-12-23): two styles, dark and light, that follow System Settings > Themes (design/proposals/LightStyle.md in
+// the theme project, section 1). Every archive is built twice from the same original. The style the setting asks for goes
+// into /atmosphere/contents/ with its list, the other one into its stored set (/config/clearpane/sets/<hash>-<style>/)
+// with its own; at a restart the boot guard swaps them if the setting changed. Write()'s order, so that a power cut or a
+// full SD card at any point leaves a console that starts, whatever firmware it runs next:
+//   1. Files another firmware's list still has in place go to their stored set, as the boot guard would do it.
+//   2. Files in place that this install doesn't put there are deleted, then the record is saved: unfinished, with every
+//      path.
+//   3. The boot guard, before any list only the new one can read.
+//   4. The sets stored for this firmware (older than what's written now) are deleted, each one's list first.
+//   5. The active list, before the files it names: a list without its files does no harm, files without a list could
+//      stop an app from starting after a firmware update.
+//   6. The shared files and the active style's.
+//   7. The other style's files, then its list: a set without a list doesn't count as installed.
+//   8. The record again, finished, with every file's hash.
+// A file that's right already isn't written again. Remove() goes the other way: the stored sets, the archives, the shared
+// files, the boot guard, and the record last.
 #include "ClearpaneInstall.hpp"
 #include "ClearpaneParts.hpp"
 #include "ClearpaneRecord.hpp"
+#include "ClearpaneYaz0.hpp"
 #include "hactool.hpp"
 #include "PatchMng.hpp"
 #include "../Dialogs.hpp"
@@ -47,6 +66,7 @@
 #include <stdexcept>
 #include <string>
 #include <unordered_map>
+#include <unordered_set>
 #include <vector>
 #include <zlib.h>
 
@@ -71,6 +91,10 @@ namespace
 	const std::string QlaunchTid = "0100000000001000";
 	const std::string ModuleTid = "00FF007468656D65";
 	const std::string GuardMarker = "CLEARPANE_GUARD:";
+	// The first version of the guard that knows styles
+	const int GuardWithStyles = 2;
+	// Where the guard puts a damaged list's files (GUARD_DAMAGED in guard.h); nothing brings them back from there
+	const std::string DamagedSet = "damaged";
 	// The firmware the boot guard's test switch pretends to run (ThemeSysmodule/source/guard.h, GUARD_TEST_HASH)
 	const std::string TestFirmware = "test";
 	const std::string TestHash = "clearpanetest";
@@ -135,20 +159,6 @@ namespace
 		return lines;
 	}
 
-	// The "hash" and "firmware" lines of a guard list
-	void ListStamp(const std::string& path, std::string& hash, std::string& firmware)
-	{
-		hash.clear();
-		firmware.clear();
-		for (const auto& l : ReadLines(path))
-		{
-			if (StartsWith(l, "hash "))
-				hash = l.substr(5);
-			else if (StartsWith(l, "firmware "))
-				firmware = l.substr(9);
-		}
-	}
-
 	// "sdmc:/atmosphere/..." -> "/atmosphere/...": the boot guard opens the SD card directly
 	std::string SdPath(const std::string& p)
 	{
@@ -161,16 +171,23 @@ namespace
 		return fs::path::FsMitmFolder() + ModuleTid + "/";
 	}
 
-	bool HasMarker(const std::vector<uint8_t>& data, const std::string& marker)
+	// The version of Clearpane's boot guard in a boot module ("CLEARPANE_GUARD:2="); 0 for any other module
+	int GuardVersion(const std::vector<uint8_t>& nsp)
 	{
-		return std::search(data.begin(), data.end(), marker.begin(), marker.end()) != data.end();
+		auto it = std::search(nsp.begin(), nsp.end(), GuardMarker.begin(), GuardMarker.end());
+		if (it == nsp.end())
+			return 0;
+		int version = 0;
+		for (it += (long)GuardMarker.size(); it != nsp.end() && *it >= '0' && *it <= '9' && version < 1000; ++it)
+			version = version * 10 + (*it - '0');
+		return version;
 	}
 
-	// Whether the boot module in place is Clearpane's guard
-	bool ModuleIsOurs()
+	// Whether another boot module was put in the place of Clearpane's guard
+	bool OtherModule()
 	{
 		const std::string nsp = ModuleDir() + "exefs.nsp";
-		return fs::Exists(nsp) && HasMarker(fs::OpenFile(nsp), GuardMarker);
+		return fs::Exists(nsp) && GuardVersion(fs::OpenFile(nsp)) == 0;
 	}
 
 	// The running firmware's version hash as text (the boot guard compares the same bytes)
@@ -194,6 +211,56 @@ namespace
 			if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')))
 				return false;
 		return true;
+	}
+
+	// The boot guard's rule (path_ok in ThemeSysmodule/source/guard.c): a list only names files under
+	// /atmosphere/contents/<title>/, never the guard's own folder, and can't lead anywhere else
+	bool ListPathOk(const std::string& p)
+	{
+		const std::string prefix = "/atmosphere/contents/";
+		if (p.size() >= 256 || p.size() < prefix.size() + 18 || !StartsWith(p, prefix) || p[prefix.size() + 16] != '/' ||
+			p.back() == '/')
+			return false;
+		const std::string title = ClearpaneRecord::Lower(p.substr(prefix.size(), 16));
+		if (title.find_first_not_of("0123456789abcdef") != std::string::npos || title == ClearpaneRecord::Lower(ModuleTid))
+			return false;
+		for (const char c : p)
+			if (c < 0x20 || c > 0x7e || std::strchr("\\:*?\"<>|", c))
+				return false;
+		const std::string s = p + "/";
+		return s.find("//") == std::string::npos && s.find("/./") == std::string::npos && s.find("/../") == std::string::npos;
+	}
+
+	// A guard list as the boot guard reads it (the format is in ThemeSysmodule/source/guard.h)
+	struct GuardListInfo
+	{
+		bool Ok = false; // whole; otherwise the guard calls it damaged
+		std::string Hash, Firmware, Style;
+		std::vector<std::string> Paths; // "/atmosphere/contents/..."
+	};
+
+	GuardListInfo ReadGuardList(const std::string& path)
+	{
+		GuardListInfo l;
+		const auto lines = ReadLines(path);
+		const bool first = !lines.empty() && lines[0] == "clearpane-guard 1"; // Clearpane 1.0.0's: its one style is dark
+		size_t i = 1;
+		const auto field = [&](const std::string& name) {
+			return i < lines.size() && StartsWith(lines[i], name + " ") ? lines[i++].substr(name.size() + 1) : std::string();
+		};
+		l.Hash = field("hash");
+		l.Firmware = field("firmware");
+		l.Style = first ? "dark" : field("style");
+		l.Ok = (first || (!lines.empty() && lines[0] == "clearpane-guard 2")) && HashUsable(l.Hash) &&
+			ClearpaneRecord::IsStyle(l.Style) && lines.back() == "end";
+		for (; i + 1 < lines.size(); i++)
+		{
+			if (ListPathOk(lines[i]))
+				l.Paths.push_back(lines[i]);
+			else
+				l.Ok = false;
+		}
+		return l;
 	}
 
 	// version_hash.bin for this identity: the firmware's 64-byte version hash, or the test switch's stamp
@@ -281,11 +348,44 @@ namespace
 		return out;
 	}
 
-	// Write to a temporary name, check every byte went out, then replace the file
+	// Every change to the SD card announces itself here, so the Linux tests can cut the power at any of them
+	void Step([[maybe_unused]] const char* what, [[maybe_unused]] const std::string& path)
+	{
+#ifdef CLEARPANE_TESTS
+		if (Clearpane::TestStep)
+			Clearpane::TestStep(what, path);
+#endif
+	}
+
+	// Whether a file is there already with exactly these bytes
+	bool HasBytes(const std::string& path, const std::vector<uint8_t>& data)
+	{
+		std::error_code ec;
+		if (!std::filesystem::is_regular_file(path, ec) || std::filesystem::file_size(path, ec) != data.size())
+			return false;
+		try
+		{
+			return fs::OpenFile(path) == data;
+		}
+		catch (const std::exception&)
+		{
+			return false; // it can't be read, so it's written again
+		}
+	}
+
+	// Write to a temporary name, check every byte went out, then replace the file. One that's right already stays as it
+	// is, so installing again doesn't take the boot guard away, not even for a moment.
 	void WriteFileChecked(const std::string& path, const std::vector<uint8_t>& data)
 	{
-		std::filesystem::create_directories(std::filesystem::path(path).parent_path());
 		const std::string tmp = path + ".cptmp";
+		if (HasBytes(path, data))
+		{
+			std::error_code ec;
+			std::filesystem::remove(tmp, ec); // from an install that was cut off
+			return;
+		}
+		Step("create", path);
+		std::filesystem::create_directories(std::filesystem::path(path).parent_path());
 		FILE* f = fopen(tmp.c_str(), "wb");
 		if (!f)
 			throw std::runtime_error("Can't create " + tmp);
@@ -298,22 +398,93 @@ namespace
 			throw std::runtime_error("Writing " + path + " failed (is the SD card full?)");
 		}
 		if (std::filesystem::exists(path))
+		{
+			Step("replace", path);
 			remove(path.c_str());
+		}
+		Step("rename", path);
 		if (rename(tmp.c_str(), path.c_str()) != 0)
 			throw std::runtime_error("Can't rename " + tmp + " to " + path);
 	}
 
-	// The boot guard's list: the firmware's version hash, then every file that can crash an app on another firmware
-	// (the format is in ThemeSysmodule/source/guard.h)
-	std::string GuardList(const std::string& hash, const std::string& firmware, const std::vector<Clearpane::OutFile>& outs)
+	void WriteFileChecked(const std::string& path, const std::string& text)
 	{
-		std::string s = "clearpane-guard 1\nhash " + hash + "\nfirmware " + firmware + "\n";
+		WriteFileChecked(path, std::vector<uint8_t>(text.begin(), text.end()));
+	}
+
+	// A file or an empty folder
+	void DeleteItem(const std::string& path)
+	{
+		Step("delete", path);
+		std::error_code ec;
+		std::filesystem::remove(path, ec);
+		if (ec)
+			throw std::runtime_error("Can't delete " + path);
+	}
+
+	// Moves a file, over an older one if there is one
+	void MoveItem(const std::string& from, const std::string& to)
+	{
+		std::error_code ec;
+		Step("move", from);
+		std::filesystem::create_directories(std::filesystem::path(to).parent_path(), ec);
+		if (std::filesystem::exists(to, ec))
+			DeleteItem(to);
+		Step("rename", to);
+		if (rename(from.c_str(), to.c_str()) != 0)
+			throw std::runtime_error("Can't move " + from + " to " + to + ". Restart the console, then try again.");
+	}
+
+	// What's in a folder, by full path: its files and its folders
+	void ListFolder(const std::string& dir, std::vector<std::string>& files, std::vector<std::string>& folders)
+	{
+		std::error_code ec;
+		if (!std::filesystem::is_directory(dir, ec))
+			return;
+		for (const auto& e : std::filesystem::directory_iterator(dir))
+			(e.is_directory(ec) ? folders : files).push_back(dir + "/" + e.path().filename().string());
+	}
+
+	// Every file in a folder and the folders in it
+	void ListTree(const std::string& dir, std::vector<std::string>& files)
+	{
+		std::vector<std::string> folders;
+		ListFolder(dir, files, folders);
+		for (const auto& f : folders)
+			ListTree(f, files);
+	}
+
+	// Deletes a folder with everything in it, if it's there
+	void DeleteTree(const std::string& dir)
+	{
+		std::error_code ec;
+		if (!std::filesystem::is_directory(dir, ec))
+			return;
+		std::vector<std::string> files, folders;
+		ListFolder(dir, files, folders);
+		for (const auto& f : files)
+			DeleteItem(f);
+		for (const auto& f : folders)
+			DeleteTree(f);
+		DeleteItem(dir);
+	}
+
+	// Deletes a stored set. Its list goes first: if this is cut off, the guard sees no set in what's left.
+	void DeleteSet(const std::string& dir)
+	{
+		if (fs::Exists(dir + "/guard.txt"))
+			DeleteItem(dir + "/guard.txt");
+		DeleteTree(dir);
+	}
+
+	// One style's list for the boot guard (the format is in ThemeSysmodule/source/guard.h)
+	std::string GuardList(const Clearpane::Identity& id, const std::string& style, const std::vector<Clearpane::OutFile>& outs)
+	{
+		std::string s = "clearpane-guard 2\nhash " + id.Hash + "\nfirmware " + id.Firmware + "\nstyle " + style + "\n";
 		for (const auto& o : outs)
 		{
-			if (!o.Guard)
-				continue;
 			const std::string p = SdPath(o.Path);
-			if (!StartsWith(p, "/atmosphere/contents/"))
+			if (!ListPathOk(p))
 				throw std::runtime_error("Internal error: " + p + " can't go on the boot guard's list. Nothing was written.");
 			s += p + "\n";
 		}
@@ -327,10 +498,9 @@ namespace
 		if (!fs::Exists(dir + "exefs.nsp"))
 			return;
 		const auto nsp = fs::OpenFile(dir + "exefs.nsp");
-		if (HasMarker(nsp, GuardMarker))
+		if (GuardVersion(nsp) > 0)
 			return;
-		if (fs::DirectoryExists(ReplacedDir))
-			fs::DeleteDirectory(RecordDir + "replaced-module");
+		DeleteTree(RecordDir + "replaced-module");
 		WriteFileChecked(ReplacedDir + "exefs.nsp", nsp);
 		if (fs::Exists(dir + "toolbox.json"))
 			WriteFileChecked(ReplacedDir + "toolbox.json", fs::OpenFile(dir + "toolbox.json"));
@@ -338,7 +508,8 @@ namespace
 			WriteFileChecked(ReplacedDir + "boot2.flag", fs::OpenFile(dir + "flags/boot2.flag"));
 	}
 
-	// Removes a file's parent folders while they're empty, up to (not including) the folders every SD card has
+	// Removes a file's parent folders while they're empty, up to (not including) the folders every SD card has. One that's
+	// gone already doesn't end it: an attempt that was cut off can have left the empty folder it was in.
 	void RemoveEmptyParents(const std::string& file)
 	{
 		const std::vector<std::string> stop = {
@@ -351,43 +522,100 @@ namespace
 			if (std::find(stop.begin(), stop.end(), s) != stop.end())
 				break;
 			std::error_code ec;
-			if (!std::filesystem::is_directory(dir, ec) || !std::filesystem::is_empty(dir, ec))
-				break;
-			std::filesystem::remove(dir, ec);
-			if (ec)
-				break;
+			if (std::filesystem::exists(dir, ec))
+			{
+				if (!std::filesystem::is_directory(dir, ec) || !std::filesystem::is_empty(dir, ec))
+					break;
+				Step("delete", s);
+				std::filesystem::remove(dir, ec);
+				if (ec)
+					break;
+			}
 			dir = dir.parent_path();
 		}
 	}
 
-	// The folders of the sets the boot guard stored
-	std::vector<std::string> StoredSetDirs()
+	// A set in the boot guard's keeping: the files of another firmware, or of the style that isn't in use
+	struct StoredSet
 	{
-		std::vector<std::string> dirs;
-		std::error_code ec;
-		if (!std::filesystem::is_directory(GuardSetsDir, ec))
-			return dirs;
-		for (const auto& e : std::filesystem::directory_iterator(GuardSetsDir, ec))
-			if (e.is_directory(ec))
-				dirs.push_back(e.path().string());
-		return dirs;
+		std::string Folder, Dir; // "<hash>-<style>", or "<hash>" from Clearpane 1.0.0; and its full path
+		GuardListInfo List;
+
+		// Whether the guard would bring it back: a whole list, in the folder it belongs in
+		bool Usable() const
+		{
+			const std::string folder = ClearpaneRecord::Lower(Folder), hash = ClearpaneRecord::Lower(List.Hash);
+			return List.Ok && (folder == hash + "-" + List.Style || (folder == hash && List.Style == "dark"));
+		}
+	};
+
+	std::vector<StoredSet> StoredSets()
+	{
+		std::vector<std::string> files, folders;
+		ListFolder(RecordDir + "sets", files, folders);
+		std::vector<StoredSet> sets;
+		for (const auto& dir : folders)
+			sets.push_back({ dir.substr(dir.find_last_of('/') + 1), dir, ReadGuardList(dir + "/guard.txt") });
+		return sets;
 	}
 
 	// The version hash a format 1 or 2 record's install had: the one on the guard list made for its firmware, active
 	// or stored
 	std::string HashForFirmware(const std::string& firmware)
 	{
-		std::string hash, fw;
-		ListStamp(GuardListPath, hash, fw);
-		if (!hash.empty() && fw == firmware)
-			return hash;
-		for (const auto& dir : StoredSetDirs())
-		{
-			ListStamp(dir + "/guard.txt", hash, fw);
-			if (!hash.empty() && fw == firmware)
-				return hash;
-		}
+		const auto active = ReadGuardList(GuardListPath);
+		if (active.Ok && active.Firmware == firmware)
+			return active.Hash;
+		for (const auto& set : StoredSets())
+			if (set.List.Ok && set.List.Firmware == firmware)
+				return set.List.Hash;
 		return "";
+	}
+
+	bool ListIsFor(const GuardListInfo& l, const Clearpane::Identity& id)
+	{
+		return l.Ok && ClearpaneRecord::Lower(l.Hash) == ClearpaneRecord::Lower(id.Hash);
+	}
+
+	// An active list that isn't for this firmware, or that's damaged, still names files in place: the boot guard hasn't
+	// run since the firmware changed, or can't. They go to their stored set and the list follows them, as the guard does
+	// it. Otherwise the new list would replace theirs, and the files only the old one names would stay behind unguarded.
+	void PutAsideOtherList(const Clearpane::Identity& id)
+	{
+		if (!fs::Exists(GuardListPath))
+			return;
+		const auto l = ReadGuardList(GuardListPath);
+		if (ListIsFor(l, id))
+			return;
+		const std::string sd = SD_PREFIX, set = GuardSetsDir + (l.Ok ? l.Hash + "-" + l.Style : DamagedSet);
+		for (const auto& p : l.Paths)
+		{
+			std::error_code ec;
+			if (std::filesystem::is_regular_file(sd + p, ec))
+				MoveItem(sd + p, set + p);
+		}
+		for (const auto& p : l.Paths)
+			RemoveEmptyParents(sd + p);
+		MoveItem(GuardListPath, set + "/guard.txt");
+	}
+
+	// A power cut while the record was being replaced can leave the new one under its temporary name only
+	void RecoverRecord()
+	{
+		const std::string tmp = RecordPath + ".cptmp";
+		if (fs::Exists(RecordPath) || !fs::Exists(tmp))
+			return;
+		try
+		{
+			const auto raw = fs::OpenFile(tmp);
+			ClearpaneRecord::Parse(std::string(raw.begin(), raw.end()), "");
+		}
+		catch (const std::exception&)
+		{
+			return; // cut off while it was being written, before the first install wrote anything else
+		}
+		Step("rename", RecordPath);
+		rename(tmp.c_str(), RecordPath.c_str());
 	}
 
 	// The record (an empty one when there's none). Throws when there is one it can't read.
@@ -417,51 +645,58 @@ namespace
 
 	void SaveRecord(const ClearpaneRecord::Record& r)
 	{
-		const std::string text = ClearpaneRecord::Serialize(r);
-		WriteFileChecked(RecordPath, std::vector<uint8_t>(text.begin(), text.end()));
+		WriteFileChecked(RecordPath, ClearpaneRecord::Serialize(r));
 	}
 
 	ClearpaneRecord::Entry MakeEntry(const Clearpane::Prepared& p, bool complete)
 	{
+		const auto files = [&](const std::vector<Clearpane::OutFile>& outs) {
+			std::vector<ClearpaneRecord::File> list;
+			for (const auto& f : outs)
+				list.push_back({ f.Path, f.Data.size(), complete ? Clearpane::Sha256Hex(f.Data) : std::string() });
+			return list;
+		};
 		ClearpaneRecord::Entry e;
 		e.Firmware = p.Id.Firmware;
 		e.Hash = ClearpaneRecord::Lower(p.Id.Hash);
 		e.Kind = p.Type == Kind::Parts ? "parts" : "full";
 		e.Complete = complete;
 		e.AppVersion = Version::Number;
-		for (const auto& f : p.Files)
-			e.Files.push_back({ f.Path, f.Data.size(), complete ? Clearpane::Sha256Hex(f.Data) : std::string() });
+		e.Files = files(p.Files);
+		for (const auto& s : p.Styles)
+			e.Styles[s.Style] = files(s.Files);
 		return e;
 	}
 
-	// The checks every install starts with: the boot guard can be installed for this firmware, the record can be read
-	std::vector<uint8_t> GuardModuleForInstall(const Clearpane::Identity& id)
+	// What every install starts with
+	struct Base
 	{
-		if (!HashUsable(id.Hash))
-			throw std::runtime_error("The boot guard can't use this firmware's version hash. Nothing was written.");
-		auto module = fs::OpenFile(ASSET("sysmodule/ThemeSysmodule.nsp"));
-		if (!HasMarker(module, GuardMarker))
-			throw std::runtime_error("This build of Clearpane has no boot guard. Nothing was written.");
-		LoadRecordForWriting();
-		return module;
-	}
-
-	struct LockPatch
-	{
-		std::string Path;
-		bool Existed = false;
-		bool Ok = false;
+		std::vector<uint8_t> Module; // the boot guard
+		std::string LockPath;        // NXThemes Installer's lock-screen patch for this HOME Menu
+		bool LockOk = false;         // ... is in place
+		bool LockOurs = false;       // ... because an install of Clearpane wrote it, so it goes in the record
 	};
 
-	// The lock screen needs NXThemes Installer's HOME Menu patch on firmware 9.0.0 and later (stock behaviour; the
+	// Checks that the boot guard can be installed for this firmware and the record can be read, then sees to the lock
+	// screen's patch: it needs NXThemes Installer's HOME Menu patch on firmware 9.0.0 and later (stock behaviour; the
 	// installer also writes it at every start when it has one for this HOME Menu)
-	LockPatch EnsureLockPatch()
+	Base StartInstall(const Clearpane::Identity& id)
 	{
-		LockPatch l;
-		l.Path = fs::path::CfwFolder() + "exefs_patches/NxThemesInstaller/" + PatchMng::QlaunchBuildId() + ".ips";
-		l.Existed = fs::Exists(l.Path);
-		l.Ok = PatchMng::EnsureInstalled() == PatchMng::InstallResult::Ok;
-		return l;
+		Base b;
+		if (!HashUsable(id.Hash))
+			throw std::runtime_error("The boot guard can't use this firmware's version hash. Nothing was written.");
+		b.Module = fs::OpenFile(ASSET("sysmodule/ThemeSysmodule.nsp"));
+		if (GuardVersion(b.Module) < GuardWithStyles)
+			throw std::runtime_error("This build of Clearpane has no boot guard. Nothing was written.");
+		const auto recorded = ClearpaneRecord::Paths(LoadRecordForWriting());
+
+		b.LockPath = fs::path::CfwFolder() + "exefs_patches/NxThemesInstaller/" + PatchMng::QlaunchBuildId() + ".ips";
+		const bool existed = fs::Exists(b.LockPath);
+		b.LockOk = PatchMng::EnsureInstalled() == PatchMng::InstallResult::Ok;
+		// An earlier install's stays recorded: 1.0.0 dropped it when installing again, which deleted it
+		b.LockOurs = b.LockOk && fs::Exists(b.LockPath) &&
+			(!existed || std::find(recorded.begin(), recorded.end(), b.LockPath) != recorded.end());
+		return b;
 	}
 
 	const char* LockSkippedNote =
@@ -469,9 +704,8 @@ namespace
 		"page can download it; then install again.";
 
 	// The files every install writes besides the theme's archives: the font (as NXThemes Installer installs a .ttf),
-	// the small files it writes next to a theme, its lock-screen patch if written just now, and the boot guard
-	void AddCommonFiles(Clearpane::Prepared& p, const std::string& fontFile, const std::string& fontSha,
-		const LockPatch& lock, const std::vector<uint8_t>& module)
+	// the small files it writes next to a theme, its lock-screen patch if Clearpane wrote it, and the boot guard
+	void AddCommonFiles(Clearpane::Prepared& p, const std::string& fontFile, const std::string& fontSha, const Base& base)
 	{
 		DisplayLoading("Preparing the font...");
 		const auto ttf = fs::OpenFile(std::string(ASSET("clearpane/")) + fontFile);
@@ -482,17 +716,32 @@ namespace
 		p.Files.push_back({ fs::path::RomfsFolder("0100000000000039") + "dummy.bin", { 0x36, 0x36, 0x36 } });
 		for (const char* flagTid : { "0100000000001000", "0100000000001013", "0100000000001007", "0100000000000811", "0100000000000039" })
 			p.Files.push_back({ fs::path::FsMitmFolder() + flagTid + "/fsmitm.flag", {} });
-		// On the guard's list too: it moves with the HOME Menu's files, so NXThemes Installer's own check (which the
-		// guard keeps) always sees a consistent folder
-		p.Files.push_back({ fs::path::FsMitmFolder() + QlaunchTid + "/version_hash.bin", VersionHashFile(p.Id), true });
-		if (!lock.Existed && lock.Ok && fs::Exists(lock.Path))
-			p.Files.push_back({ lock.Path, fs::OpenFile(lock.Path) });
+		if (base.LockOurs)
+			p.Files.push_back({ base.LockPath, fs::OpenFile(base.LockPath) });
 
 		// The boot guard, in the place of NXThemes Installer's update-detection module
-		p.Files.push_back({ ModuleDir() + "exefs.nsp", module });
+		p.Files.push_back({ ModuleDir() + "exefs.nsp", base.Module });
 		p.Files.push_back({ ModuleDir() + "toolbox.json", fs::OpenFile(ASSET("sysmodule/toolbox.json")) });
 		p.Files.push_back({ ModuleDir() + "flags/boot2.flag", { 'a' } });
-		p.List = GuardList(p.Id.Hash, p.Id.Firmware, p.Files);
+	}
+
+	// Once a style's archives are built: its version_hash.bin and its list. And which style goes in place: the one the
+	// system setting asks for; if that can't be read, the one that's there now.
+	void FinishStyles(Clearpane::Prepared& p)
+	{
+		for (auto& s : p.Styles)
+		{
+			// version_hash.bin moves with the HOME Menu's files, so NXThemes Installer's own check (which the guard keeps)
+			// always sees a consistent folder
+			s.Files.push_back({ fs::path::FsMitmFolder() + QlaunchTid + "/version_hash.bin", VersionHashFile(p.Id) });
+			s.List = GuardList(p.Id, s.Style, s.Files);
+		}
+
+		p.Active = Clearpane::SystemStyle();
+		if (p.Active.empty())
+			p.Active = ReadGuardList(GuardListPath).Style;
+		if (std::none_of(p.Styles.begin(), p.Styles.end(), [&](const Clearpane::StyleSet& s) { return s.Style == p.Active; }))
+			p.Active = p.Styles.at(0).Style;
 	}
 
 	Clearpane::Prepared PrepareFull()
@@ -503,10 +752,11 @@ namespace
 		if (!Clearpane::HasPatchSet())
 			throw std::runtime_error("This version of Clearpane has no full set for firmware " + p.Id.Firmware + ".");
 		const json set = LoadJson(SetPath(p.Id.Firmware));
-		if (set.value("format", 0) != 2)
+		if (set.value("format", 0) != 3)
 			throw std::runtime_error("The patch set for " + p.Id.Firmware + " has an unknown format.");
-		const auto module = GuardModuleForInstall(p.Id);
-		const LockPatch lock = EnsureLockPatch();
+		const Base base = StartInstall(p.Id);
+		for (const char* style : { "dark", "light" })
+			p.Styles.push_back({ style, {}, {} });
 
 		for (const auto& t : set.at("titles"))
 		{
@@ -530,7 +780,7 @@ namespace
 			for (const auto& f : t.at("files"))
 			{
 				const std::string path = f.at("path").get<std::string>();
-				if (tid == QlaunchTid && path == "/lyt/Entrance.szs" && !lock.Ok)
+				if (tid == QlaunchTid && path == "/lyt/Entrance.szs" && !base.LockOk)
 				{
 					p.Notes.push_back(LockSkippedNote);
 					continue;
@@ -540,15 +790,21 @@ namespace
 					Clearpane::Sha256Hex(orig) != ClearpaneRecord::Lower(f.at("sha256").get<std::string>()))
 					throw Clearpane::MismatchError(name + " " + path + " isn't the original this full set was made for.");
 
-				DisplayLoading({ "Building " + name, path.substr(path.find_last_of('/') + 1) });
+				const std::string file = path.substr(path.find_last_of('/') + 1);
+				DisplayLoading({ "Building " + name, file });
 				const auto sarc = Yaz0::Decompress(orig);
 				std::vector<uint8_t>().swap(orig);
-				const auto result = ApplyDelta(sarc, fs::OpenFile(std::string(ASSET("clearpane/")) + f.at("delta").get<std::string>()));
-				if (result.size() != f.at("result_size").get<uint64_t>() ||
-					Clearpane::Sha256Hex(result) != ClearpaneRecord::Lower(f.at("result_sha256").get<std::string>()))
-					throw std::runtime_error(name + " " + path + ": the patched file doesn't match. Nothing was written.");
-
-				p.Files.push_back({ fs::path::RomfsFolder(tid) + path.substr(1), Yaz0::Compress(result, 3, f.at("align").get<int>()), true });
+				for (auto& s : p.Styles)
+				{
+					DisplayLoading({ "Building " + name + " (" + s.Style + ")", file });
+					const auto& d = f.at(s.Style);
+					const auto result = ApplyDelta(sarc, fs::OpenFile(std::string(ASSET("clearpane/")) + d.at("delta").get<std::string>()));
+					if (result.size() != d.at("result_size").get<uint64_t>() ||
+						Clearpane::Sha256Hex(result) != ClearpaneRecord::Lower(d.at("result_sha256").get<std::string>()))
+						throw std::runtime_error(name + " " + path + ": the patched file doesn't match. Nothing was written.");
+					s.Files.push_back({ fs::path::RomfsFolder(tid) + path.substr(1),
+						ClearpaneYaz0::Compress(result, d.at("align").get<int>()) });
+				}
 			}
 
 			if (t.contains("fade"))
@@ -560,7 +816,8 @@ namespace
 		}
 
 		const auto& font = set.at("font");
-		AddCommonFiles(p, font.at("file").get<std::string>(), font.at("sha256").get<std::string>(), lock, module);
+		AddCommonFiles(p, font.at("file").get<std::string>(), font.at("sha256").get<std::string>(), base);
+		FinishStyles(p);
 		return p;
 	}
 
@@ -573,12 +830,18 @@ namespace
 			throw std::runtime_error("Clearpane needs firmware 20.0.0 or later. Nothing was written.");
 		if (!ClearpaneParts::Available())
 			throw std::runtime_error("This build of Clearpane has no theme parts. Nothing was written.");
-		const auto module = GuardModuleForInstall(p.Id);
-		const LockPatch lock = EnsureLockPatch();
+		const Base base = StartInstall(p.Id);
 
-		auto built = ClearpaneParts::Build(lock.Ok);
-		for (auto& f : built.Files)
-			p.Files.push_back({ f.Path, std::move(f.Data), true });
+		// A style none of whose parts could be built isn't in here
+		auto built = ClearpaneParts::Build(base.LockOk);
+		for (auto& [style, files] : built.Styles)
+		{
+			Clearpane::StyleSet s;
+			s.Style = style;
+			for (auto& f : files)
+				s.Files.push_back({ f.Path, std::move(f.Data) });
+			p.Styles.push_back(std::move(s));
+		}
 		p.Themed = built.Themed;
 		p.Problems = built.Problems;
 		if (built.LockSkipped)
@@ -586,7 +849,8 @@ namespace
 
 		std::string fontFile, fontSha;
 		ClearpaneParts::Font(fontFile, fontSha);
-		AddCommonFiles(p, fontFile, fontSha, lock, module);
+		AddCommonFiles(p, fontFile, fontSha, base);
+		FinishStyles(p);
 		return p;
 	}
 
@@ -609,6 +873,13 @@ namespace
 		return s;
 	}
 }
+
+#ifndef __SWITCH__
+std::string Clearpane::TestSystemStyle = "dark";
+#endif
+#ifdef CLEARPANE_TESTS
+void (*Clearpane::TestStep)(const char* what, const std::string& path) = nullptr;
+#endif
 
 std::string Clearpane::Sha256Hex(const std::vector<uint8_t>& data)
 {
@@ -644,6 +915,27 @@ Clearpane::Identity Clearpane::Running()
 	return id;
 }
 
+std::string Clearpane::SystemStyle()
+{
+#ifdef __SWITCH__
+	ColorSetId id = ColorSetId_Dark;
+	if (R_FAILED(setsysInitialize()))
+		return "";
+	const Result rc = setsysGetColorSetId(&id);
+	setsysExit();
+	if (R_FAILED(rc))
+		return "";
+	return id == ColorSetId_Light ? "light" : id == ColorSetId_Dark ? "dark" : "";
+#else
+	return TestSystemStyle;
+#endif
+}
+
+std::string Clearpane::SettingName(const std::string& style)
+{
+	return style == "light" ? "Basic Light" : "Basic Dark";
+}
+
 bool Clearpane::HasPatchSet()
 {
 	return fs::Exists(SetPath(Running().Firmware));
@@ -669,6 +961,8 @@ Clearpane::Status Clearpane::ReadStatus()
 {
 	Status s;
 	s.Running = Running();
+	s.SystemStyle = SystemStyle();
+	RecoverRecord();
 	if (fs::Exists(RecordPath))
 	{
 		s.Installed = true;
@@ -676,7 +970,7 @@ Clearpane::Status Clearpane::ReadStatus()
 		{
 			const auto rec = LoadRecord();
 			for (const auto& e : rec.Entries)
-				s.Installs.push_back({ e.Firmware, e.Hash, e.Kind, e.Complete, e.Files.size() });
+				s.Installs.push_back({ e.Firmware, e.Hash, e.Kind, e.Complete, ClearpaneRecord::FileCount(e) });
 		}
 		catch (const std::exception& ex)
 		{
@@ -688,7 +982,7 @@ Clearpane::Status Clearpane::ReadStatus()
 	{
 		const std::string nsp = ModuleDir() + "exefs.nsp";
 		if (fs::Exists(nsp))
-			s.Guard = !HasMarker(fs::OpenFile(nsp), GuardMarker) ? GuardModule::Other
+			s.Guard = GuardVersion(fs::OpenFile(nsp)) == 0 ? GuardModule::Other
 				: fs::Exists(ModuleDir() + "flags/boot2.flag") ? GuardModule::On : GuardModule::Off;
 	}
 	catch (const std::exception&)
@@ -697,20 +991,22 @@ Clearpane::Status Clearpane::ReadStatus()
 
 	if (fs::Exists(GuardListPath))
 	{
-		std::string hash;
+		const auto l = ReadGuardList(GuardListPath);
 		s.ListActive = true;
-		ListStamp(GuardListPath, hash, s.ListFirmware);
-		s.ListMatches = ClearpaneRecord::Lower(hash) == ClearpaneRecord::Lower(s.Running.Hash);
+		s.ListDamaged = !l.Ok;
+		s.ListFirmware = l.Firmware;
+		s.ListMatches = ListIsFor(l, s.Running);
+		s.ListStyle = l.Style;
 	}
-	for (const auto& dir : StoredSetDirs())
+	for (const auto& set : StoredSets())
 	{
-		std::string hash, firmware;
-		ListStamp(dir + "/guard.txt", hash, firmware);
-		const std::string folder = std::filesystem::path(dir).filename().string();
-		if (ClearpaneRecord::Lower(folder) == ClearpaneRecord::Lower(s.Running.Hash))
-			s.StoredForRunning = true;
-		else
-			s.Stored.push_back(firmware.empty() ? folder : firmware);
+		if (!set.Usable())
+			continue; // what a power cut left of a set, or a damaged list's files: nothing brings those back
+		const bool running = ListIsFor(set.List, s.Running);
+		auto& names = running ? s.StoredStyles : s.Stored;
+		const std::string& name = running ? set.List.Style : set.List.Firmware;
+		if (std::find(names.begin(), names.end(), name) == names.end())
+			names.push_back(name);
 	}
 	s.TestSwitch = fs::Exists(GuardSwitchPath);
 	for (const auto& l : ReadLines(GuardLogPath))
@@ -737,48 +1033,96 @@ std::string Clearpane::Write(Prepared& p)
 	DisplayLoading("Writing...");
 	auto rec = LoadRecordForWriting();
 	KeepReplacedModule();
-	// A set the guard stored for this firmware is older than what's about to be written
-	if (fs::DirectoryExists(GuardSetsDir + p.Id.Hash))
-		fs::DeleteDirectory(GuardSetsDir + p.Id.Hash);
+	PutAsideOtherList(p.Id);
 
-	// Files the earlier install for this firmware wrote and this one doesn't (after a rename, say): deleted while
-	// they're still the ones Clearpane wrote
-	size_t cleaned = 0;
+	// Files in place that this install doesn't put there: the ones this version doesn't use any more (after a rename, say),
+	// and archives only the other style has (a part can fit in one style only), which the active list wouldn't cover.
+	// They're deleted while they're still what Clearpane wrote.
+	const auto earlier = rec;
+	std::unordered_set<std::string> unused, active;
 	for (const auto& f : ClearpaneRecord::Replace(rec, MakeEntry(p, false)))
+		unused.insert(f.Path);
+	for (const auto& s : p.Styles)
+		if (s.Style == p.Active)
+			for (const auto& f : s.Files)
+				active.insert(f.Path);
+	size_t cleaned = 0;
+	for (const auto& path : ClearpaneRecord::Paths(earlier))
 	{
 		std::error_code ec;
-		if (f.Sha256.empty() || !std::filesystem::is_regular_file(f.Path, ec) || Sha256Hex(fs::OpenFile(f.Path)) != f.Sha256)
+		if (!unused.count(path) && (!ClearpaneRecord::IsStyleFile(path) || active.count(path)))
 			continue;
-		std::filesystem::remove(f.Path, ec);
-		if (!ec)
-		{
-			cleaned++;
-			RemoveEmptyParents(f.Path);
-		}
+		if (!std::filesystem::is_regular_file(path, ec) || !ClearpaneRecord::IsOurs(earlier, path, Sha256Hex(fs::OpenFile(path))))
+			continue;
+		DeleteItem(path);
+		RemoveEmptyParents(path);
+		cleaned += unused.count(path);
 	}
 	SaveRecord(rec);
 
+	const size_t total = p.FileCount();
 	size_t written = 0;
+	const auto write = [&](const std::string& path, const std::vector<uint8_t>& data) {
+		DisplayLoading({ "Writing " + std::to_string(++written) + " of " + std::to_string(total),
+			path.substr(path.find_last_of('/') + 1) });
+		WriteFileChecked(path, data);
+	};
+
+	const std::string module = ModuleDir();
 	for (const auto& o : p.Files)
+		if (StartsWith(o.Path, module))
+			write(o.Path, o.Data);
+
+	const std::string hash = ClearpaneRecord::Lower(p.Id.Hash);
+	for (const auto& set : StoredSets())
 	{
-		DisplayLoading({ "Writing " + std::to_string(++written) + " of " + std::to_string(p.Files.size()),
-			o.Path.substr(o.Path.find_last_of('/') + 1) });
-		WriteFileChecked(o.Path, o.Data);
+		const std::string folder = ClearpaneRecord::Lower(set.Folder);
+		if (folder == hash || folder == hash + "-dark" || folder == hash + "-light" || folder == DamagedSet)
+			DeleteSet(set.Dir);
 	}
-	// The guard's list goes last: a boot after an install that was cut off never finds a list without its files
-	WriteFileChecked(GuardListPath, std::vector<uint8_t>(p.List.begin(), p.List.end()));
+
+	const auto setDir = [&](const std::string& style) { return GuardSetsDir + p.Id.Hash + "-" + style; };
+	for (const auto& s : p.Styles)
+	{
+		if (s.Style != p.Active || HasBytes(GuardListPath, std::vector<uint8_t>(s.List.begin(), s.List.end())))
+			continue;
+		// By way of its stored set, where the next boot finds it if this is cut off just after the old list went
+		const std::string list = setDir(s.Style) + "/guard.txt";
+		WriteFileChecked(list, s.List);
+		MoveItem(list, GuardListPath);
+		RemoveEmptyParents(list);
+	}
+	for (const auto& o : p.Files)
+		if (!StartsWith(o.Path, module))
+			write(o.Path, o.Data);
+	for (const auto& s : p.Styles)
+		if (s.Style == p.Active)
+			for (const auto& o : s.Files)
+				write(o.Path, o.Data);
+
+	for (const auto& s : p.Styles)
+	{
+		if (s.Style == p.Active)
+			continue;
+		for (const auto& o : s.Files)
+			write(setDir(s.Style) + SdPath(o.Path), o.Data);
+		WriteFileChecked(setDir(s.Style) + "/guard.txt", s.List);
+	}
+
 	ClearpaneRecord::Replace(rec, MakeEntry(p, true));
 	SaveRecord(rec);
 
+	const std::string files = std::to_string(total) + " files";
+	const std::string styles = p.Styles.size() > 1 ? "in both styles, dark and light" : "in the " + p.Active + " style";
 	std::string msg;
 	if (p.Type == Kind::Full)
-		msg = "Clearpane is installed for firmware " + p.Id.Firmware + " (" + std::to_string(p.Files.size()) +
-			" files), with its boot guard: after a firmware update the console starts with the stock look until you "
-			"install again.";
+		msg = "Clearpane is installed for firmware " + p.Id.Firmware + " " + styles + " (" + files + "), with its boot guard: "
+			"after a firmware update the console starts with the stock look until you install again.";
 	else
-		msg = "Clearpane's parts are installed for firmware " + p.Id.Firmware + " (" + std::to_string(p.Files.size()) +
-			" files): " + Join(p.Themed, ", ") + ", and the system font. The boot guard switches them off after a "
-			"firmware update.";
+		msg = "Clearpane's parts are installed for firmware " + p.Id.Firmware + " " + styles + " (" + files + "): " +
+			Join(p.Themed, ", ") + ", and the system font. The boot guard switches them off after a firmware update.";
+	if (p.Styles.size() > 1)
+		msg += " System Settings > Themes picks the style, Basic Dark or Basic Light: restart after changing it.";
 	if (cleaned)
 		msg += " " + std::to_string(cleaned) + (cleaned == 1 ? " file" : " files") +
 			" of the earlier install that this version doesn't use " + (cleaned == 1 ? "was" : "were") + " deleted.";
@@ -796,11 +1140,11 @@ std::vector<std::string> Clearpane::ChangedFiles()
 	const auto rec = LoadRecord();
 	DisplayLoading("Checking the installed files...");
 	const std::string moduleDir = ModuleDir();
-	const bool moduleOurs = ModuleIsOurs();
+	const bool otherModule = OtherModule();
 	for (const auto& p : ClearpaneRecord::Paths(rec))
 	{
 		// Another boot module is left alone anyway
-		if (StartsWith(p, moduleDir) && !moduleOurs)
+		if (StartsWith(p, moduleDir) && otherModule)
 			continue;
 		std::error_code ec;
 		if (std::filesystem::is_regular_file(p, ec) && !ClearpaneRecord::IsOurs(rec, p, Sha256Hex(fs::OpenFile(p))))
@@ -816,65 +1160,98 @@ std::string Clearpane::Remove(bool deleteChanged)
 	const auto rec = LoadRecord();
 
 	const std::string moduleDir = ModuleDir();
-	const bool moduleOurs = ModuleIsOurs();
-	const auto sets = StoredSetDirs();
-	const auto paths = ClearpaneRecord::Paths(rec);
-	size_t removed = 0, stored = 0, missing = 0;
-	std::vector<std::string> kept;
-
+	const std::string home = fs::path::FsMitmFolder() + QlaunchTid + "/";
+	const std::string versionFile = home + "version_hash.bin";
+	const bool otherModule = OtherModule();
 	DisplayLoading("Removing Clearpane...");
+
+	// What the boot guard keeps aside goes first: if this is cut off, it has nothing left to swap in
+	size_t removed = 0, stored = 0, missing = 0;
+	std::unordered_set<std::string> wasStored;
+	for (const auto& set : StoredSets())
+	{
+		std::vector<std::string> files;
+		ListTree(set.Dir, files);
+		for (const auto& f : files)
+		{
+			if (f == set.Dir + "/guard.txt")
+				continue;
+			stored++;
+			wasStored.insert(f.substr(set.Dir.size()));
+		}
+		DeleteSet(set.Dir);
+	}
+
+	// Then the recorded files: the ones that can crash an app on another firmware before the rest, and the boot guard,
+	// which moves them out of the way until then, last
+	auto paths = ClearpaneRecord::Paths(rec);
+	const auto turn = [&](const std::string& p) {
+		return p == versionFile ? 1 : ClearpaneRecord::IsStyleFile(p) ? 0 : StartsWith(p, moduleDir) ? 3 : 2;
+	};
+	std::stable_sort(paths.begin(), paths.end(), [&](const std::string& a, const std::string& b) { return turn(a) < turn(b); });
+	std::vector<std::string> kept;
+	bool homeKept = false;
 	for (const auto& p : paths)
 	{
 		std::error_code ec;
-		if (StartsWith(p, moduleDir) && !moduleOurs)
-			continue; // another boot module was put in our place: leave it
+		std::filesystem::remove(p + ".cptmp", ec); // from an install that was cut off
+		if (StartsWith(p, moduleDir) && otherModule)
+			continue; // leave it
 		if (std::filesystem::exists(p, ec))
 		{
-			if (!deleteChanged && !ClearpaneRecord::IsOurs(rec, p, Sha256Hex(fs::OpenFile(p))))
+			// NXThemes Installer's module deletes a HOME Menu folder that has no version_hash.bin, so that stays with any
+			// other file kept there
+			if ((p == versionFile && homeKept) || (!deleteChanged && !ClearpaneRecord::IsOurs(rec, p, Sha256Hex(fs::OpenFile(p)))))
 			{
 				kept.push_back(SdPath(p));
+				homeKept |= StartsWith(p, home);
 				continue;
 			}
-			std::filesystem::remove(p, ec);
-			if (ec)
-				throw std::runtime_error("Can't delete " + p);
+			DeleteItem(p);
 			removed++;
 		}
-		else if (std::any_of(sets.begin(), sets.end(), [&](const std::string& s) { return fs::Exists(s + SdPath(p)); }))
-			stored++;
-		else
+		else if (!wasStored.count(SdPath(p)))
 			missing++;
-		std::filesystem::remove(p + ".cptmp", ec);
 		std::filesystem::remove(p + ".cpoff", ec); // a file the guard couldn't store, renamed in place
 	}
 	for (const auto& p : paths)
 		RemoveEmptyParents(p);
 
-	// The boot module Install replaced comes back
+	// The boot module Install replaced comes back, its program last: it being there means all of it is
 	bool putBack = false;
 	if (!fs::Exists(moduleDir + "exefs.nsp") && fs::Exists(ReplacedDir + "exefs.nsp"))
 	{
-		WriteFileChecked(moduleDir + "exefs.nsp", fs::OpenFile(ReplacedDir + "exefs.nsp"));
 		if (fs::Exists(ReplacedDir + "toolbox.json"))
 			WriteFileChecked(moduleDir + "toolbox.json", fs::OpenFile(ReplacedDir + "toolbox.json"));
 		if (fs::Exists(ReplacedDir + "boot2.flag"))
 			WriteFileChecked(moduleDir + "flags/boot2.flag", fs::OpenFile(ReplacedDir + "boot2.flag"));
+		WriteFileChecked(moduleDir + "exefs.nsp", fs::OpenFile(ReplacedDir + "exefs.nsp"));
 		putBack = true;
 	}
 
-	// The guard's list, its stored sets, its log and test switch, the kept module, and the record
-	fs::DeleteDirectory(SD_PREFIX "/config/clearpane");
+	// The guard's list, its log and test switch and the kept module; the record last, so that Remove can be run again if
+	// anything before it was cut off
+	const std::string config = SD_PREFIX "/config/clearpane";
+	std::vector<std::string> files, folders;
+	ListFolder(config, files, folders);
+	for (const auto& f : folders)
+		DeleteTree(f);
+	for (const auto& f : files)
+		if (f != RecordPath)
+			DeleteItem(f);
+	DeleteItem(RecordPath);
+	DeleteItem(config);
 
 	std::string msg = "Clearpane is removed (" + std::to_string(removed) + " files";
 	if (stored)
-		msg += ", " + std::to_string(stored) + " the boot guard had stored for another firmware";
+		msg += ", and " + std::to_string(stored) + " the boot guard kept aside";
 	if (missing)
-		msg += ", " + std::to_string(missing) + " were already gone";
+		msg += "; " + std::to_string(missing) + (missing == 1 ? " was" : " were") + " already gone";
 	msg += ").";
 	if (putBack)
 		msg += " NXThemes Installer's own boot module is back.";
 	msg += " Restart the console before opening other screens.";
 	if (!kept.empty())
-		msg += "\n\nThese changed files were kept, and nothing records them now:" + Some(kept);
+		msg += "\n\nThese files were kept, and nothing records them now:" + Some(kept);
 	return msg;
 }

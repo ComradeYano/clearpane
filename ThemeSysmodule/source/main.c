@@ -8,6 +8,7 @@
 // - The hook is released if the HOME Menu never starts (maintenance mode) or started before the hook was set.
 // - A boot log with timings (/config/clearpane/guard.log): when the overlay and the HOME Menu were created.
 // - NRO_BUILD (Makefile.test) builds a test app that runs the guard's scenario tests on the SD card instead.
+// - 2026-12-23: reads System Settings > Themes too (Basic Dark / Basic Light), for the theme's two styles.
 #include <switch.h>
 #include <string.h>
 
@@ -22,11 +23,12 @@
 // Clearpane keeps NXThemes Installer 3.0.2's tag, so that app doesn't offer to replace this module, and adds its own
 // so Clearpane can tell the two apart.
 volatile char version_tag[] = "THEME_SYMODULE:3=";
-volatile char clearpane_tag[] = "CLEARPANE_GUARD:1=";
+volatile char clearpane_tag[] = "CLEARPANE_GUARD:2=";
 
 static FsFileSystem sdCard;
 static SetSysFirmwareVersion fw;
 static bool fw_ok;
+static int setting = GUARD_STYLE_UNKNOWN; // System Settings > Themes; unknown never changes the style
 
 static void init_cur_version(void)
 {
@@ -37,6 +39,11 @@ static void init_cur_version(void)
 			fw_ok = true;
 			hosversionSet(MAKEHOSVERSION(fw.major, fw.minor, fw.micro));
 		}
+		ColorSetId color = ColorSetId_Dark;
+		if (R_SUCCEEDED(setsysGetColorSetId(&color)))
+			setting = color == ColorSetId_Light  ? GUARD_STYLE_LIGHT
+					  : color == ColorSetId_Dark ? GUARD_STYLE_DARK
+												 : GUARD_STYLE_UNKNOWN;
 		setsysExit();
 	}
 
@@ -173,6 +180,7 @@ static void release_hook(void)
 static void fill_firmware(GuardFirmware* g)
 {
 	memset(g, 0, sizeof(*g));
+	g->style = setting;
 	if (!fw_ok)
 		return;
 	size_t n = 0;
@@ -365,7 +373,13 @@ int main(int argc, char* argv[])
 	tag_text(tag, sizeof(tag));
 	snprintf(line, sizeof(line), "Clearpane guard test (%s), firmware %s", tag, fw_ok ? fw.display_version : "unknown");
 	report_line(line);
-	report_line("Scenarios run in SD:" TEST_ROOT "/ (wiped first). This takes a minute.");
+	// The one thing the scenarios can't check: what this console answers for its own setting
+	snprintf(line, sizeof(line), "System Settings > Themes: %s",
+			 setting == GUARD_STYLE_LIGHT  ? "Basic Light"
+			 : setting == GUARD_STYLE_DARK ? "Basic Dark"
+										   : "couldn't be read");
+	report_line(line);
+	report_line("Scenarios run in SD:" TEST_ROOT "/ (wiped first). This takes a few minutes.");
 	report_line("");
 
 	if (R_FAILED(fsOpenSdCardFileSystem(&sdCard)))
@@ -374,7 +388,7 @@ int main(int argc, char* argv[])
 	{
 		int passed = 0, failed = 0;
 		gfs_nx_init(&sdCard, TEST_ROOT);
-		guard_tests_run(report_line, now_ms, &passed, &failed);
+		guard_tests_run(report_line, now_ms, false, &passed, &failed);
 		snprintf(line, sizeof(line), "Done: %d passed, %d failed.", passed, failed);
 		report_line("");
 		report_line(line);

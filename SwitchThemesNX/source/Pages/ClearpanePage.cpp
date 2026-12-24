@@ -7,10 +7,13 @@
 // Removed files that changed are named, since nothing records them afterwards.
 // 1.0.0 (2026-11-12): a line (and a sentence in the Install question) when NXThemes Installer's lock-screen patch for
 // this HOME Menu isn't on the SD card, since Install then leaves the lock screen as it is.
+// 1.1.0 (2026-12-23): two styles. A line says which one is in place, that it follows System Settings > Themes, and when a
+// restart would change it; the setting is read again while the page is open, since it can change in the background.
 #include "ClearpanePage.hpp"
 #include "../ViewFunctions.hpp"
 #include "../SwitchTools/ClearpaneRecord.hpp"
 
+#include <algorithm>
 #include <exception>
 #include <string>
 
@@ -22,8 +25,9 @@ namespace
 		"menu and the other system screens stay stock, and screen changes may flash grey.";
 
 	const char* Replaces =
-		"It replaces any theme installed for the HOME Menu, the User page and Player Select, and the system font. Its "
-		"boot guard takes the place of NXThemes Installer's update-detection module.";
+		"It installs two styles, dark and light, and follows System Settings > Themes at every restart. It replaces any "
+		"theme installed for the HOME Menu, the User page and Player Select, and the system font. Its boot guard takes the "
+		"place of NXThemes Installer's update-detection module.";
 
 	const char* LockPatchNote =
 		"The lock screen needs NXThemes Installer's HOME Menu patch for this firmware, and it isn't on the SD card yet. "
@@ -69,6 +73,24 @@ namespace
 	{
 		return i.Kind == "parts" ? "parts only" : "the full theme";
 	}
+
+	// The style in place, and what a restart would make of it. finished: the install wasn't cut off.
+	void StyleLine(const Clearpane::Status& s, bool finished, const ImVec4& colour)
+	{
+		const std::string other = s.ListStyle == "light" ? "dark" : "light";
+		const bool both = std::find(s.StoredStyles.begin(), s.StoredStyles.end(), other) != s.StoredStyles.end();
+		if (!both && finished)
+			Line("Style: " + s.ListStyle + " only. Install again to add the " + other + " style; Clearpane then follows System "
+				"Settings > Themes.", colour);
+		else if (!both || s.Guard != Clearpane::GuardModule::On || s.SystemStyle.empty())
+			Line("Style: " + s.ListStyle + ".", colour);
+		else if (s.SystemStyle == s.ListStyle)
+			Line("Style: " + s.ListStyle + ", following System Settings > Themes (" + Clearpane::SettingName(s.SystemStyle) + ").",
+				colour);
+		else
+			Line("Style: " + s.ListStyle + ". System Settings > Themes is on " + Clearpane::SettingName(s.SystemStyle) + " now: "
+				"restart the console to switch to " + s.SystemStyle + ".", Colors::Highlight);
+	}
 }
 
 ClearpanePage::ClearpanePage()
@@ -78,6 +100,12 @@ ClearpanePage::ClearpanePage()
 
 void ClearpanePage::Render(int X, int Y)
 {
+	// About once a second: the user may have changed the setting while Clearpane was in the background
+	if (++frames >= 60)
+	{
+		frames = 0;
+		dirty |= Clearpane::SystemStyle() != status.SystemStyle;
+	}
 	if (dirty)
 	{
 		status = Clearpane::ReadStatus();
@@ -90,7 +118,7 @@ void ClearpanePage::Render(int X, int Y)
 
 	Utils::ImGuiSetupPage(this, X, Y);
 	ImGui::PushFont(font30);
-	ImGui::TextWrapped("Clearpane themes the HOME Menu, Settings, the User page, Player Select, the system apps, the keyboard and the system font.");
+	ImGui::TextWrapped("Clearpane themes the HOME Menu, Settings, the User page, Player Select, the system apps, the keyboard and the system font, in dark or light.");
 	ImGui::NewLine();
 
 	const Clearpane::InstallInfo* here = InstallFor(status);
@@ -106,11 +134,20 @@ void ClearpanePage::Render(int X, int Y)
 			Line("On: " + KindText(*here) + " for firmware " + firmware + " (" + std::to_string(here->Files) + " files).", Colors::Highlight);
 		else
 			Line("On for firmware " + firmware + ".", Colors::Highlight);
+		StyleLine(status, !here || here->Complete, grey);
 	}
 	else if (status.ListActive)
-		Line("The theme's files in place were made for firmware " + status.ListFirmware + ", and this console runs " +
-			firmware + ". Restart the console so the boot guard can switch them off.", Colors::Red);
-	else if (status.StoredForRunning)
+	{
+		// The guard deals with these at the next start; without it, installing puts them aside too
+		const std::string what = status.ListDamaged ? "The boot guard's list of the theme's files is damaged. " :
+			"The theme's files in place were made for firmware " + status.ListFirmware + ", and this console runs " + firmware + ". ";
+		if (status.Guard == Clearpane::GuardModule::On)
+			Line(what + "Restart the console so the boot guard can switch them off.", Colors::Red);
+		else
+			Line(what + "The boot guard isn't running to switch them off: " +
+				(offer != Clearpane::Kind::None ? "install for this firmware, or remove Clearpane." : "remove Clearpane."), Colors::Red);
+	}
+	else if (!status.StoredStyles.empty())
 		Line("Switched off: the boot guard moved the theme's files aside. Restart the console to switch it back on.", Colors::Red);
 	else if (!status.Stored.empty())
 		Line("Switched off: installed for " + Join(status.Stored) + ", and this console runs " + firmware + ". The boot "
@@ -141,11 +178,11 @@ void ClearpanePage::Render(int X, int Y)
 			Line("Boot guard: not installed. Install again to add it.", Colors::Red);
 			break;
 		}
-		if ((status.ListActive || status.StoredForRunning) && !status.Stored.empty())
+		if ((status.ListActive || !status.StoredStyles.empty()) && !status.Stored.empty())
 			Line("Also installed for: " + Join(status.Stored) + " (kept aside while this firmware runs).", grey);
 	}
 
-	if (offer == Clearpane::Kind::Parts)
+	if (offer == Clearpane::Kind::Parts && !here)
 		Line("This version supports firmware " + firmware + " with parts only: " + PartsCover, grey);
 	else if (offer == Clearpane::Kind::None)
 		Line(offerReason, Colors::Red);
@@ -172,6 +209,7 @@ void ClearpanePage::Render(int X, int Y)
 		PushFunction([this]() { RunRemove(); });
 
 	ImGui::PopFont();
+	Utils::ImGuiSetWindowScrollable(); // with every line there is, it's longer than the page
 	Utils::ImGuiCloseWin();
 }
 
@@ -207,8 +245,9 @@ void ClearpanePage::RunInstall(Clearpane::Kind kind)
 
 		if (p.Type == Clearpane::Kind::Parts)
 		{
-			std::string summary = "Ready to write " + std::to_string(p.Files.size()) + " files: " + Join(p.Themed) +
-				", the system font and the boot guard.";
+			std::string summary = "Ready to write " + std::to_string(p.FileCount()) + " files: " + Join(p.Themed) +
+				(p.Styles.size() > 1 ? ", in both styles, the" : ", in the " + p.Active + " style only, the") +
+				" system font and the boot guard.";
 			if (!p.Problems.empty())
 				summary += "\n\nLeft out because they don't fit firmware " + p.Id.Firmware + ":" + Lines(p.Problems);
 			for (const auto& n : p.Notes)

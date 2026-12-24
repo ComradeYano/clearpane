@@ -1,5 +1,6 @@
 // Modified for Clearpane (2026-11-11): the update-detection module section is now a read-only status line for
 // Clearpane's boot guard, which the Clearpane page's Install and Remove manage; no notification dot for it.
+// 2026-12-23: the text says that the boot guard also puts the style in place that System Settings > Themes is set to.
 #include <vector>
 #include "SettingsPage.hpp"
 #include "../fs.hpp"
@@ -216,7 +217,7 @@ void SettingsPage::Render(int X, int Y)
 	ImGui::TextUnformatted("Boot guard");
 	ImGui::PopFont();
 
-	ImGui::TextWrapped("Clearpane installs a boot guard in place of NXThemes Installer's update-detection module. At every restart it switches the theme off if the console runs a firmware the theme wasn't made for, and back on when that firmware runs again. Install and Remove on the Clearpane page manage it.");
+	ImGui::TextWrapped("Clearpane installs a boot guard in place of NXThemes Installer's update-detection module. At every restart it puts the style in place that System Settings > Themes is set to, dark or light. It also switches the theme off if the console runs a firmware the theme wasn't made for, and back on when that firmware runs again. Install and Remove on the Clearpane page manage it.");
 	ImGui::PushStyleColor(ImGuiCol_Text, guard == Clearpane::GuardModule::On ? Colors::Highlight : Colors::Red);
 	ImGui::TextWrapped("%s",
 		guard == Clearpane::GuardModule::On ? "The boot guard is on." :

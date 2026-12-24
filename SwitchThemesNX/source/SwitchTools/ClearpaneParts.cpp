@@ -7,10 +7,13 @@
 // stock installer packs. A change that doesn't fit this firmware is left out and counted; a part that can't be built
 // at all is left out and named. Scripts/patchset.py's parts-check models this on the PC: on 21.0.0 the result equals the
 // approved archives byte for byte.
+// 1.1.0 (2026-12-23): parts.json format 2 holds each part in two styles, dark and light; each is built on its own from the
+// same original, and what was left out is reported per style where they differ.
 #include "ClearpaneParts.hpp"
 #include "ClearpaneAnim.hpp"
 #include "ClearpaneInstall.hpp"
 #include "ClearpaneRecord.hpp"
+#include "ClearpaneYaz0.hpp"
 #include "hactool.hpp"
 #include "../Dialogs.hpp"
 #include "../fs.hpp"
@@ -37,18 +40,25 @@ namespace
 {
 	const std::string PartsDir = ASSET("clearpane/parts/");
 
+	// A part in one style
+	struct PartStyle
+	{
+		std::string Style;
+		FileContainer Files;            // the theme part
+		std::string Anims, CommonAnims; // its edit lists ("" if none)
+	};
+
 	struct Part
 	{
 		std::string Id, Name, Title, Archive;
-		FileContainer Files;            // the theme part
-		std::string Anims, CommonAnims; // its edit lists ("" if none)
+		std::vector<PartStyle> Styles;
 	};
 
 	json Index()
 	{
 		const auto raw = fs::OpenFile(PartsDir + "parts.json");
 		const json idx = json::parse(std::string(raw.begin(), raw.end()));
-		if (idx.value("format", 0) != 1)
+		if (idx.value("format", 0) != 2)
 			throw std::runtime_error("This build's theme parts have an unknown format.");
 		return idx;
 	}
@@ -74,19 +84,24 @@ namespace
 			p.Name = e.at("name").get<std::string>();
 			p.Title = e.at("title").get<std::string>();
 			p.Archive = e.at("archive").get<std::string>();
-			const std::string dir = PartsDir + p.Id + "/";
-			for (const auto& [name, sha] : e.at("files").items())
-				p.Files[name] = Checked(dir + name, sha.get<std::string>());
-			if (e.contains("anims"))
+			for (const char* style : { "dark", "light" })
 			{
-				const auto d = Checked(dir + e["anims"].at("file").get<std::string>(), e["anims"].at("sha256").get<std::string>());
-				p.Anims.assign(d.begin(), d.end());
-			}
-			if (e.contains("common_anims"))
-			{
-				const auto d = Checked(dir + e["common_anims"].at("file").get<std::string>(),
-					e["common_anims"].at("sha256").get<std::string>());
-				p.CommonAnims.assign(d.begin(), d.end());
+				const json& js = e.at("styles").at(style);
+				const std::string dir = PartsDir + js.at("dir").get<std::string>() + "/";
+				const auto list = [&](const char* key) {
+					if (!js.contains(key))
+						return std::string();
+					const json& l = js.at(key);
+					const auto d = Checked(dir + l.at("file").get<std::string>(), l.at("sha256").get<std::string>());
+					return std::string(d.begin(), d.end());
+				};
+				PartStyle s;
+				s.Style = style;
+				for (const auto& [name, sha] : js.at("files").items())
+					s.Files[name] = Checked(dir + name, sha.get<std::string>());
+				s.Anims = list("anims");
+				s.CommonAnims = list("common_anims");
+				p.Styles.push_back(std::move(s));
 			}
 			parts.push_back(std::move(p));
 		}
@@ -156,7 +171,7 @@ namespace
 	std::vector<uint8_t> Pack(SARC::SarcData& sarc)
 	{
 		auto packed = SARC::Pack(sarc);
-		return Yaz0::Compress(packed.data, 3, packed.align);
+		return ClearpaneYaz0::Compress(packed.data, (int)packed.align);
 	}
 
 	// A part's own archive (NxEntry::DoInstall for nxtheme version 9 and later: background, icons, then the layout)
@@ -220,13 +235,44 @@ namespace
 		return Pack(sarc);
 	}
 
-	void Note(ClearpaneParts::Result& res, const std::string& name, int leftOut)
+	// What came of one archive, style by style
+	struct Outcome
 	{
-		if (!leftOut)
-			return;
-		res.LeftOut += leftOut;
-		res.Problems.push_back(name + ": " + std::to_string(leftOut) + (leftOut == 1 ? " change" : " changes") +
-			" left out");
+		std::map<std::string, int> LeftOut;       // the styles it was built in: changes that don't fit this firmware
+		std::map<std::string, std::string> Error; // the others: why not
+	};
+
+	std::string Changes(int n)
+	{
+		return std::to_string(n) + (n == 1 ? " change" : " changes") + " left out";
+	}
+
+	// Names the screen if it was built, and says what's missing: "Settings: 3 changes left out", or with the style where
+	// the two differ ("Settings: 3 changes left out in dark, 5 changes left out in light")
+	void Report(ClearpaneParts::Result& res, const std::string& name, const Outcome& o)
+	{
+		if (!o.LeftOut.empty())
+			res.Themed.push_back(name);
+		std::string line;
+		const auto add = [&](const std::string& what) { line += (line.empty() ? "" : ", ") + what; };
+
+		const bool everywhere = o.Error.empty() || o.LeftOut.empty();
+		const auto differ = [](const auto& m) {
+			return std::any_of(m.begin(), m.end(), [&](const auto& x) { return x.second != m.begin()->second; });
+		};
+		const bool named = !everywhere || differ(o.LeftOut) || differ(o.Error);
+		for (const auto& [style, n] : o.LeftOut)
+		{
+			if (n && (named || line.empty()))
+				add(Changes(n) + (named ? " in " + style : ""));
+		}
+		for (const auto& [style, why] : o.Error)
+		{
+			if (named || line.empty())
+				add("not installed" + (named ? " in " + style : std::string()) + " (" + why + ")");
+		}
+		if (!line.empty())
+			res.Problems.push_back(name + ": " + line);
 	}
 }
 
@@ -256,20 +302,29 @@ ClearpaneParts::Result ClearpaneParts::Build(bool lockPatchOk)
 	for (const auto& tid : titles)
 	{
 		const uint64_t id = std::stoull(tid, nullptr, 16);
+		const auto hasDialogs = [](const Part& p) {
+			return std::any_of(p.Styles.begin(), p.Styles.end(), [](const PartStyle& s) { return s.Files.count("common.json") > 0; });
+		};
 		std::vector<std::string> paths;
 		for (const auto& p : parts)
 		{
 			if (p.Title != tid || (p.Id == "lock" && !lockPatchOk))
 				continue;
 			paths.push_back("/lyt/" + p.Archive);
-			if (p.Files.count("common.json"))
+			if (hasDialogs(p))
 				paths.push_back("/lyt/common.szs");
 		}
 		if (paths.empty())
 			continue;
 
 		DisplayLoading({ "Reading this firmware's files", tid });
-		auto originals = hactool::ExtractFiles(id, paths);
+		const auto originals = hactool::ExtractFiles(id, paths);
+		const auto original = [&](const std::string& archive) -> const std::vector<uint8_t>& {
+			const auto it = originals.find("/lyt/" + archive);
+			if (it == originals.end())
+				throw std::runtime_error("this firmware has no " + archive);
+			return it->second;
+		};
 
 		for (auto& p : parts)
 		{
@@ -280,54 +335,51 @@ ClearpaneParts::Result ClearpaneParts::Build(bool lockPatchOk)
 				res.LockSkipped = true;
 				continue;
 			}
-			DisplayLoading({ "Building " + p.Name, p.Archive });
-			NxTheme theme(std::move(p.Files));
-			try
+			const bool dialogs = hasDialogs(p); // before the parts' files move into their NxThemes
+			Outcome screen, dialog;
+			for (auto& s : p.Styles)
 			{
-				if (!theme.IsValid())
-					throw std::runtime_error(theme.error.value_or("not a theme part"));
-				const auto* target = ThemeTargetInfo::Find(theme.manifest->Target);
-				if (!target || target->TitleId != id || target->SzsFile != "/lyt/" + p.Archive)
-					throw std::runtime_error("this build's part doesn't match its screen");
-				auto it = originals.find("/lyt/" + p.Archive);
-				if (it == originals.end())
-					throw std::runtime_error("this firmware has no " + p.Archive);
-				int leftOut = 0;
-				auto built = BuildMain(it->second, theme, p.Id, p.Anims, leftOut);
-				std::vector<uint8_t>().swap(it->second);
-				res.Files.push_back({ fs::path::RomfsFolder(tid) + "lyt/" + p.Archive, std::move(built) });
-				res.Themed.push_back(p.Name);
-				Note(res, p.Name, leftOut);
-			}
-			catch (const std::exception& ex)
-			{
-				res.Problems.push_back(p.Name + ": not installed (" + ex.what() + ")");
-				continue;
-			}
+				DisplayLoading({ "Building " + p.Name + " (" + s.Style + ")", p.Archive });
+				const NxTheme theme(std::move(s.Files));
+				try
+				{
+					if (!theme.IsValid())
+						throw std::runtime_error(theme.error.value_or("not a theme part"));
+					const auto* target = ThemeTargetInfo::Find(theme.manifest->Target);
+					if (!target || target->TitleId != id || target->SzsFile != "/lyt/" + p.Archive)
+						throw std::runtime_error("this build's part doesn't match its screen");
+					int leftOut = 0;
+					auto built = BuildMain(original(p.Archive), theme, p.Id, s.Anims, leftOut);
+					res.Styles[s.Style].push_back({ fs::path::RomfsFolder(tid) + "lyt/" + p.Archive, std::move(built) });
+					screen.LeftOut[s.Style] = leftOut;
+				}
+				catch (const std::exception& ex)
+				{
+					screen.Error[s.Style] = ex.what();
+					continue; // its dialogs go with it
+				}
 
-			if (!theme.HasCommonLayout())
-				continue;
-			const std::string dialogs = p.Name + " dialogs";
-			try
-			{
-				auto it = originals.find("/lyt/common.szs");
-				if (it == originals.end())
-					throw std::runtime_error("this firmware has no common.szs");
-				int leftOut = 0;
-				auto built = BuildCommon(it->second, theme, p.CommonAnims, leftOut);
-				std::vector<uint8_t>().swap(it->second);
-				res.Files.push_back({ fs::path::RomfsFolder(tid) + "lyt/common.szs", std::move(built) });
-				res.Themed.push_back(dialogs);
-				Note(res, dialogs, leftOut);
+				if (!theme.HasCommonLayout())
+					continue;
+				try
+				{
+					int leftOut = 0;
+					auto built = BuildCommon(original("common.szs"), theme, s.CommonAnims, leftOut);
+					res.Styles[s.Style].push_back({ fs::path::RomfsFolder(tid) + "lyt/common.szs", std::move(built) });
+					dialog.LeftOut[s.Style] = leftOut;
+				}
+				catch (const std::exception& ex)
+				{
+					dialog.Error[s.Style] = ex.what();
+				}
 			}
-			catch (const std::exception& ex)
-			{
-				res.Problems.push_back(dialogs + ": not installed (" + ex.what() + ")");
-			}
+			Report(res, p.Name, screen);
+			if (dialogs)
+				Report(res, p.Name + " dialogs", dialog);
 		}
 	}
 
-	if (res.Files.empty())
+	if (res.Styles.empty())
 	{
 		std::string why;
 		for (const auto& p : res.Problems)

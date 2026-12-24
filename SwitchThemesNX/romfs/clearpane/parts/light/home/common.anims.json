@@ -1,0 +1,33 @@
+{
+ "Tracks": [
+  {
+   "anim": "anim/BtnDialogNml_FocusKey.bflan",
+   "pane": "P_BtnBase",
+   "tag": "FLVC",
+   "target": 16,
+   "value": 220
+  },
+  {
+   "anim": "anim/BtnDialogNml_UnFocusKey.bflan",
+   "pane": "P_BtnBase",
+   "tag": "FLVC",
+   "target": 16,
+   "value": 220
+  },
+  {
+   "anim": "anim/BtnDialogNml_Invalid.bflan",
+   "pane": "N_BtnCntF",
+   "tag": "FLVC",
+   "target": 16,
+   "value": 220
+  }
+ ],
+ "Retarget": [
+  {
+   "anim": "anim/BtnDialogNml_Invalid.bflan",
+   "rename": {
+    "N_BtnCntF": "P_BtnBase"
+   }
+  }
+ ]
+}

@@ -1,0 +1,10415 @@
+{
+ "PatchName": "Clearpane System Settings",
+ "AuthorName": "ComradeYano",
+ "ID": "clearpane_set_v1",
+ "TargetFirmware": 200000,
+ "Files": [
+  {
+   "FileName": "blyt/Cursor3.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_Grow",
+     "Visible": false
+    },
+    {
+     "PaneName": "P_Main",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_BorderColorSelect0",
+       "PropValues": [
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_BorderColor0",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 2
+      },
+      {
+       "PropName": "S_DropShadowColorSelect",
+       "PropValues": [
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_DropShadowColor",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 2
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_Main",
+     "ForegroundColor": "00FF7A00",
+     "BackgroundColor": "FFFF7A00"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BgNav_Root.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_NavBg",
+     "Visible": false,
+     "Scale": {
+      "X": 0,
+      "Y": 0
+     }
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntNetTest.bflyt",
+   "Patches": [
+    {
+     "PaneName": "N_Root",
+     "Position": {
+      "X": 210,
+      "Y": 0,
+      "Z": 0
+     }
+    },
+    {
+     "PaneName": "T_Comp",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Testing",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Testing_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Comp",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_Testing",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Testing_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BgNml.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_Bg_00",
+     "Position": {
+      "X": -414,
+      "Y": 5,
+      "Z": 0
+     },
+     "Size": {
+      "X": 420,
+      "Y": 688
+     },
+     "ColorTL": "06FFFFFF",
+     "ColorTR": "06FFFFFF",
+     "ColorBL": "06FFFFFF",
+     "ColorBR": "06FFFFFF",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "32"
+       ],
+       "type": 2
+      },
+      {
+       "PropName": "S_BorderDrawMode",
+       "PropValues": [
+        "1"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_BorderVolume",
+       "PropValues": [
+        "0"
+       ],
+       "type": 2
+      },
+      {
+       "PropName": "S_BorderSize",
+       "PropValues": [
+        "1.5"
+       ],
+       "type": 2
+      },
+      {
+       "PropName": "S_BorderColorSelect0",
+       "PropValues": [
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_BorderColor0",
+       "PropValues": [
+        "1",
+        "1",
+        "1",
+        "0.35"
+       ],
+       "type": 2
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_Bg_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF",
+     "Transforms": [
+      {
+       "Name": "White1x1^r",
+       "ScaleX": 1,
+       "ScaleY": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/TextH1Ex.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_Icon",
+     "Visible": false,
+     "Scale": {
+      "X": 0,
+      "Y": 0
+     }
+    },
+    {
+     "PaneName": "P_DataIcon",
+     "Visible": false,
+     "Scale": {
+      "X": 0,
+      "Y": 0
+     }
+    },
+    {
+     "PaneName": "T_00",
+     "Position": {
+      "X": -596,
+      "Y": -4,
+      "Z": 0
+     },
+     "Scale": {
+      "X": 1.35,
+      "Y": 1.35
+     },
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_01",
+     "Position": {
+      "X": 146.5,
+      "Y": -4,
+      "Z": 0
+     },
+     "Scale": {
+      "X": 1.35,
+      "Y": 1.35
+     },
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "L_Line",
+     "Position": {
+      "X": -414,
+      "Y": 1,
+      "Z": 0
+     },
+     "Scale": {
+      "X": 0.331148,
+      "Y": 20
+     }
+    },
+    {
+     "PaneName": "P_Color",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_User",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "PullFrontPanes": [
+    "N_Line"
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "P_Color",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "T_User",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/TextH1.bflyt",
+   "Patches": [
+    {
+     "PaneName": "L_Line",
+     "Visible": false,
+     "Scale": {
+      "X": 0,
+      "Y": 0
+     }
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/AreaNmlNav.bflyt",
+   "Patches": [
+    {
+     "PaneName": "B_Cursor",
+     "Position": {
+      "X": 0,
+      "Y": -13.5,
+      "Z": 0
+     },
+     "Size": {
+      "X": 410,
+      "Y": 529
+     }
+    },
+    {
+     "PaneName": "B_Scroll",
+     "Position": {
+      "X": 0,
+      "Y": -13.5,
+      "Z": 0
+     },
+     "Size": {
+      "X": 410,
+      "Y": 529
+     }
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/LineHeader_Root.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_Line",
+     "ColorTL": "FFFEFAF8",
+     "ColorTR": "FFFEFAF8",
+     "ColorBL": "FFFEFAF8",
+     "ColorBR": "FFFEFAF8",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetBaseNav.bflyt",
+   "Patches": [
+    {
+     "PaneName": "N_Top",
+     "Size": {
+      "X": 10,
+      "Y": 108
+     }
+    },
+    {
+     "PaneName": "N_Sup",
+     "Position": {
+      "X": 0,
+      "Y": -108,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 44
+     }
+    },
+    {
+     "PaneName": "L_Sup",
+     "Position": {
+      "X": -56,
+      "Y": -22,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "N_FlightMode",
+     "Position": {
+      "X": 0,
+      "Y": -152,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 44
+     }
+    },
+    {
+     "PaneName": "L_FlightMode",
+     "Position": {
+      "X": -56,
+      "Y": -22,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "N_Display",
+     "Position": {
+      "X": 0,
+      "Y": -196,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 44
+     }
+    },
+    {
+     "PaneName": "L_Display",
+     "Position": {
+      "X": -56,
+      "Y": -22,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "N_Sound",
+     "Position": {
+      "X": 0,
+      "Y": -240,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 44
+     }
+    },
+    {
+     "PaneName": "L_Sound",
+     "Position": {
+      "X": -56,
+      "Y": -22,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "N_Lock",
+     "Position": {
+      "X": 0,
+      "Y": -284,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 44
+     }
+    },
+    {
+     "PaneName": "L_Lock",
+     "Position": {
+      "X": -56,
+      "Y": -22,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "N_Child",
+     "Position": {
+      "X": 0,
+      "Y": -328,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 44
+     }
+    },
+    {
+     "PaneName": "L_Child",
+     "Position": {
+      "X": -56,
+      "Y": -22,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "N_Internet",
+     "Position": {
+      "X": 0,
+      "Y": -372,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 44
+     }
+    },
+    {
+     "PaneName": "L_Internet",
+     "Position": {
+      "X": -56,
+      "Y": -22,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "N_DataMng",
+     "Position": {
+      "X": 0,
+      "Y": -416,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 44
+     }
+    },
+    {
+     "PaneName": "L_DataMng",
+     "Position": {
+      "X": -56,
+      "Y": -22,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "N_Player",
+     "Position": {
+      "X": 0,
+      "Y": -460,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 44
+     }
+    },
+    {
+     "PaneName": "L_Player",
+     "Position": {
+      "X": -56,
+      "Y": -22,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "N_Mii",
+     "Position": {
+      "X": 0,
+      "Y": -504,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 44
+     }
+    },
+    {
+     "PaneName": "L_Mii",
+     "Position": {
+      "X": -56,
+      "Y": -22,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "N_Amiibo",
+     "Position": {
+      "X": 0,
+      "Y": -548,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 44
+     }
+    },
+    {
+     "PaneName": "L_Amiibo",
+     "Position": {
+      "X": -56,
+      "Y": -22,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "N_Line_02",
+     "Position": {
+      "X": 0,
+      "Y": -592,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 0
+     }
+    },
+    {
+     "PaneName": "N_Theme",
+     "Position": {
+      "X": 0,
+      "Y": -592,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 44
+     }
+    },
+    {
+     "PaneName": "L_Theme",
+     "Position": {
+      "X": -56,
+      "Y": -22,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "N_Ntf",
+     "Position": {
+      "X": 0,
+      "Y": -636,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 44
+     }
+    },
+    {
+     "PaneName": "L_Ntf",
+     "Position": {
+      "X": -56,
+      "Y": -22,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "N_Sleep",
+     "Position": {
+      "X": 0,
+      "Y": -680,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 44
+     }
+    },
+    {
+     "PaneName": "L_Sleep",
+     "Position": {
+      "X": -56,
+      "Y": -22,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "N_Controller",
+     "Position": {
+      "X": 0,
+      "Y": -724,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 44
+     }
+    },
+    {
+     "PaneName": "L_Controller",
+     "Position": {
+      "X": -56,
+      "Y": -22,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "N_Tv",
+     "Position": {
+      "X": 0,
+      "Y": -768,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 44
+     }
+    },
+    {
+     "PaneName": "L_Tv",
+     "Position": {
+      "X": -56,
+      "Y": -22,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "N_Hardware",
+     "Position": {
+      "X": 0,
+      "Y": -812,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 44
+     }
+    },
+    {
+     "PaneName": "L_Hardware",
+     "Position": {
+      "X": -56,
+      "Y": -22,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "N_Btm",
+     "Position": {
+      "X": 0,
+      "Y": -856,
+      "Z": 0
+     },
+     "Size": {
+      "X": 10,
+      "Y": 86
+     }
+    },
+    {
+     "PaneName": "L_Line_00",
+     "Visible": false,
+     "Scale": {
+      "X": 0,
+      "Y": 0
+     }
+    },
+    {
+     "PaneName": "L_Line_01",
+     "Visible": false,
+     "Scale": {
+      "X": 0,
+      "Y": 0
+     }
+    },
+    {
+     "PaneName": "L_Line_02",
+     "Visible": false,
+     "Scale": {
+      "X": 0,
+      "Y": 0
+     }
+    },
+    {
+     "PaneName": "L_Line_03",
+     "Visible": false,
+     "Scale": {
+      "X": 0,
+      "Y": 0
+     }
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/Line_Root.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_Line",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_Line",
+     "ForegroundColor": "00665E5D",
+     "BackgroundColor": "FF665E5D"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnNav_Root.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_Active",
+     "Visible": false,
+     "Scale": {
+      "X": 0,
+      "Y": 0
+     },
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "Position": {
+      "X": 52,
+      "Y": 0,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     },
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnDecideKey",
+     "Visible": false,
+     "Position": {
+      "X": 52,
+      "Y": 0,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "P_BtnTouch",
+     "Position": {
+      "X": 52,
+      "Y": 0,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     },
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "B_Hit",
+     "Position": {
+      "X": 52,
+      "Y": 0,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     }
+    },
+    {
+     "PaneName": "T_00",
+     "ColorTL": "FFFFFFFF",
+     "ColorBL": "FFFFFFFF",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "9",
+        "20",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Sub",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "12",
+        "0",
+        "12",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "N_BtnFocusKey",
+     "Position": {
+      "X": 52,
+      "Y": 0,
+      "Z": 0
+     },
+     "Size": {
+      "X": 396,
+      "Y": 42
+     },
+     "Scale": {
+      "X": 0,
+      "Y": 0
+     }
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00FFFFFF",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "P_Active",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    }
+   ],
+   "AddGroups": [
+    {
+     "GroupName": "G_ActiveFill",
+     "Panes": [
+      "P_Active",
+      "T_00",
+      "T_Sub",
+      "P_BtnBase"
+     ]
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetBtnListCheckTheme_.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_CheckBaseOn",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Check",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00FFFFFF",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "P_CheckBaseOn",
+     "ForegroundColor": "00FF7A00",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_Check",
+     "ForegroundColor": "00FFFFFF",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetSlider.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_MeterBg",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Meter",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_IconL",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_MeterBg",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF6D6464"
+    },
+    {
+     "MaterialName": "P_Meter",
+     "ForegroundColor": "00FF7A00",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_IconL",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetSliderBtn.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnBase",
+     "Size": {
+      "X": 28,
+      "Y": 28
+     },
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      },
+      {
+       "PropName": "S_BorderColorSelect0",
+       "PropValues": [
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_BorderColor0",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnFocusKey",
+     "Size": {
+      "X": 28,
+      "Y": 28
+     },
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "N_BtnFocusKey",
+     "Size": {
+      "X": 28,
+      "Y": 28
+     },
+     "UsdPatches": [
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnFocusTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "20"
+       ],
+       "type": 2
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "001E1C1C",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "P_BtnFocusKey",
+     "ForegroundColor": "001E1C1C",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "P_BtnFocusTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnCenterCheck.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "P_CheckBaseOn",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Check",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_CheckBaseOn",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_Check",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnChildLockHardWare.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Title",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Function",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnLine",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_Title",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Function",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "P_BtnLine",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnChildLockSmartPhone.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_PhoneBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_PhoneBaseTerra",
+     "UsdPatches": [
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Title",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_PlayTime",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_RecordNotice",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Function",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnLine",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "P_PhoneBase",
+     "ForegroundColor": "001E1C1C",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "P_PhoneBaseTerra",
+     "ForegroundColor": "001E1C1C",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_Title",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_PlayTime",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_RecordNotice",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Function",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "P_BtnLine",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnIslandNml.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Image",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00323232",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "P_Image",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnLineIconOnly.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnLineNml.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnLinePlateNml.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00323232",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnListCheckText.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "T_CheckOn",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_CheckOff",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_CheckOn",
+     "ForegroundColor": "00FFFFFF",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_CheckOff",
+     "ForegroundColor": "00282828",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnListCheckTextIcon.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "T_CheckOn",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_CheckOff",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_CheckOn",
+     "ForegroundColor": "00FFFFFF",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_CheckOff",
+     "ForegroundColor": "00282828",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnListCheckTextIconSubText.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "T_CheckOn",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_CheckOff",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Sub",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_CheckOn",
+     "ForegroundColor": "00FFFFFF",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_CheckOff",
+     "ForegroundColor": "00282828",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_Sub",
+     "ForegroundColor": "00282828",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnListIcon.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnListInput.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Value",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "21",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_Value",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnListMovie.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnListNml.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00323232",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnListSelBox.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Value",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "21",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_ValueUnselect",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_Value",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_ValueUnselect",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnOpt_Root.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnSlotArw.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "25"
+       ],
+       "type": 2
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetBtnCardPlayer.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "T_PlayerName",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_PlayerName",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetBtnCardPlayerOrder.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "T_PlayerName",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_PlayerName",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetBtnCheckAlarm.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "T_CheckOn",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_IcoOff",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_CheckOff",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnLine",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "81",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_CheckOn",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_IcoOff",
+     "ForegroundColor": "1E000000",
+     "BackgroundColor": "F01E1C1C"
+    },
+    {
+     "MaterialName": "T_CheckOff",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "P_BtnLine",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetBtnListAlarm.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Notice",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "12",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Color",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "12",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Title",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_Notice",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_Color",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_Title",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetBtnListBluetooth.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "P_CheckBaseOn",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "77",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Check",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "79",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Current",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_CheckBaseOn",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_Check",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Current",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetBtnListData.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Size",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Unit",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Title",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Date",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Nand",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Sd",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Storage",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_Size",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_Unit",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_Title",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Date",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_Nand",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_Sd",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_Storage",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetBtnListRecover.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "T_TextRecoverStatus",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "9",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Title",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_State",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_TextRecoverStatus",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_Title",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_State",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetBtnListStoryData.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Status",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "12",
+        "0",
+        "24",
+        "9"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Title",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_StatusBUDone",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_IcoSyncBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_Status",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_Title",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_StatusBUDone",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "P_IcoSyncBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetBtnListUserData_.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Size",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Unit",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Date",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_Size",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_Unit",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Date",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetBtnNmlErrDetail.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_02",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00323232",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_01",
+     "ForegroundColor": "00323232",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_02",
+     "ForegroundColor": "00323232",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetStoryDlgCntBtnULDL.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Date",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "9",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Icon",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_DataOperation",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_Date",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFBF5C00"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "P_Icon",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "T_DataOperation",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/AlarmNumL.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_GTNum_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "4",
+        "12",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_GTNum_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/AlarmTime.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Day",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "4",
+        "12",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Colon",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "4",
+        "12",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Dot",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "4",
+        "12",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Comma",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "4",
+        "12",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_A",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "4",
+        "12",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_P",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "4",
+        "12",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_M",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "4",
+        "12",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Day",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_Colon",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_Dot",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_Comma",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_A",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_P",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_M",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/BtnSlotNum2.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Num_00_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "9",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Num_00_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "9",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Num_01_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "9",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Num_01_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "9",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Num_02_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "9",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Num_02_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "9",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Num_03_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "9",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Num_04_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "9",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Unit",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "12",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_ArwU",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_ArwD",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Num_00_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_Num_00_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_Num_01_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_Num_01_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_Num_02_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_Num_02_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_Num_03_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_Num_04_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_Unit",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_ArwU",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_ArwD",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_BtnBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/IllustMigUser.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_Circle",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Point",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Arw",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_ConsoleL",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_ConsoleR",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_Circle",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_Point",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_Arw",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_ConsoleL",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "P_ConsoleR",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/MeterDataMngSide.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_MeterB",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "9",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Size",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Unit",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Enough",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Enough",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_SizeAfter",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "9",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_UnitAfter",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "9",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Detail_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_SizeDetail_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_UnitDetail_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Detail_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_SizeDetail_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_UnitDetail_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Detail_02",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_SizeDetail_02",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_UnitDetail_02",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_MeterTitle",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_MeterBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_MeterF",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Aside",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_FreeSpace",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_SizeBefore",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_UnitBefore",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Arw",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_NoDevice",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_MeterB",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "T_Size",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_Unit",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_Enough",
+     "ForegroundColor": "1E000000",
+     "BackgroundColor": "E6DB6900"
+    },
+    {
+     "MaterialName": "T_Enough",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_SizeAfter",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_UnitAfter",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_Detail_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_SizeDetail_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_UnitDetail_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_Detail_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_SizeDetail_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_UnitDetail_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_Detail_02",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_SizeDetail_02",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_UnitDetail_02",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_MeterTitle",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "P_MeterBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "P_MeterF",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "T_Aside",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_FreeSpace",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_SizeBefore",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_UnitBefore",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "P_Arw",
+     "ForegroundColor": "001E1C1C",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "T_NoDevice",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/ProgressBar.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_Progress",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "77",
+        "4",
+        "0",
+        "71"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_ProgressBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "4",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_ProgressStop",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "4",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_Progress",
+     "ForegroundColor": "00FFFFFF",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_ProgressBase",
+     "ForegroundColor": "00FFFFFF",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "P_ProgressStop",
+     "ForegroundColor": "00FFFFFF",
+     "BackgroundColor": "FF1E1C1C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntChild.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_IcoCheck",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Pict",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_TextConnected",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Main",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_HeadNameParent",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_NameParent",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Status",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_IcoCheck",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_Pict",
+     "ForegroundColor": "32000000",
+     "BackgroundColor": "DC1E1C1C"
+    },
+    {
+     "MaterialName": "T_TextConnected",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Main",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_HeadNameParent",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_NameParent",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Status",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntChildMoonComplete.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_Check",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_SmartDev",
+     "UsdPatches": [
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_NX",
+     "UsdPatches": [
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Main",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_Check",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_SmartDev",
+     "ForegroundColor": "001E1C1C",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "P_NX",
+     "ForegroundColor": "001E1C1C",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_Main",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntControllerStickCheck.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_PinMove",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_PinCenter",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Confirm",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_CheckNumber_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_CheckNumber_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Check_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Check_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Attention",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_PinMove",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_PinCenter",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_Confirm",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_CheckNumber_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_CheckNumber_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Check_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Check_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Attention",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntControllerStickCorrect.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_Arw",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_RoundArwRActive",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_RoundArwLActive",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Turn",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_LineVActive",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_LineHActive",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Release",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_PinMove",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_PinCenter",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_DirectionExplain",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_TurnExplain",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_Arw",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_RoundArwRActive",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_RoundArwLActive",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_Turn",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_LineVActive",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_LineHActive",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "T_Release",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_PinMove",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_PinCenter",
+     "ForegroundColor": "00EB7000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_DirectionExplain",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_TurnExplain",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntDataMngScan.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_ResultIcon",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "24",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_ResultGood",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_InfoGood",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_ResultSoft",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_InfoSoft",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_ResultSd",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_InfoSd",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_ResultSavedata",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_InfoSavedata",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_ResultGoodCard",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_ResultBcat",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_ResultIcon",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_ResultGood",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_InfoGood",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_ResultSoft",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_InfoSoft",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_ResultSd",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_InfoSd",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_ResultSavedata",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_InfoSavedata",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_ResultGoodCard",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_ResultBcat",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetFullControllerBtn.bflyt",
+   "Patches": [
+    {
+     "PaneName": "TextBox_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "TextBox_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "TextBox_02",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "TextBox_03",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "TextBox_04",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "TextBox_05",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "TextBox_06",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "TextBox_07",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "TextBox_08",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "TextBox_09",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Line",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_FontCash",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "TextBox_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "TextBox_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "TextBox_02",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "TextBox_03",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "TextBox_04",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "TextBox_05",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "TextBox_06",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "TextBox_07",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "TextBox_08",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "TextBox_09",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "P_Line",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "T_FontCash",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetFullTvFit.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_ArwLT_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_ArwRT_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_ArwLB_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_ArwRB_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_ArwLT_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_ArwRT_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_ArwLB_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_ArwRB_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetMeterKeyPlusMinus.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_RoundR",
+     "UsdPatches": [
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_RoundL",
+     "UsdPatches": [
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Ico",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "9",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_RoundR_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_RoundL_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_IcoEff",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "9",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_RoundR",
+     "ForegroundColor": "00FF7A00",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "P_RoundL",
+     "ForegroundColor": "00FF7A00",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "P_Ico",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_RoundR_00",
+     "ForegroundColor": "00FF7A00",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "P_RoundL_00",
+     "ForegroundColor": "00FF7A00",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "P_IcoEff",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetSideData.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Sum",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_SizeSum",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_UnitSum",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Sum",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_SizeSum",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_UnitSum",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetSideStory.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_CheckBaseOn",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Check",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_SubBase",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_02",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_CheckBaseOn",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFEB7000"
+    },
+    {
+     "MaterialName": "P_Check",
+     "ForegroundColor": "14000000",
+     "BackgroundColor": "F0FFFFFF"
+    },
+    {
+     "MaterialName": "P_SubBase",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "T_02",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetStoryDataStatusSide.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_IcoCloud",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "9",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_IcoLocal",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "9",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "9",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Date",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "9",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Size",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "9",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Sub",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_IcoCloud",
+     "ForegroundColor": "14000000",
+     "BackgroundColor": "E6DB6900"
+    },
+    {
+     "MaterialName": "P_IcoLocal",
+     "ForegroundColor": "14000000",
+     "BackgroundColor": "E6DB6900"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_Date",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_Size",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    },
+    {
+     "MaterialName": "T_Sub",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetStoryStep.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_02",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_02",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/DBtmHeaderNml.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Line",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "P_Line",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/DCntAutoDownloadHint.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Title",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Bg",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_NX_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Wait",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Bg_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_ON_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_ON_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Title",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "P_Bg",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "P_NX_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "P_Wait",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "P_Bg_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "T_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "P_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "T_ON_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "P_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "T_ON_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/DCntAutoDownloadPromotion.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Title",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Bg",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_IcoCloud",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_IcoULArw",
+     "UsdPatches": [
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_IcoDLArw",
+     "UsdPatches": [
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_SaveData",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Console_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Console_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Title",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "P_Bg",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "P_IcoCloud",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_IcoULArw",
+     "ForegroundColor": "00FF7A00",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "P_IcoDLArw",
+     "ForegroundColor": "00FF7A00",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_SaveData",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFBF5C00"
+    },
+    {
+     "MaterialName": "T_Console_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Console_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/DCntAutoUploadPromotion.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Title",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Bg",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_IcoCloud",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_IcoULArw",
+     "UsdPatches": [
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_IcoDLArw",
+     "UsdPatches": [
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_SaveData",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Console_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Console_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Title",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "P_Bg",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "P_IcoCloud",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_IcoULArw",
+     "ForegroundColor": "00FF7A00",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "P_IcoDLArw",
+     "ForegroundColor": "00FF7A00",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_SaveData",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFBF5C00"
+    },
+    {
+     "MaterialName": "T_Console_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Console_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/IllustMigShop.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_Father",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Girl",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_Father",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "P_Girl",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/MoonInfo.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Url",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Url",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/MoonInfoPlate.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Url",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Url",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/ScrollIndicatorS.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_Indicator",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "4",
+        "2"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_Indicator",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntAlarmDetail.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Nickname",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Title",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_AsideAlarm",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Nickname",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Title",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_AsideAlarm",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntAlarmList.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_NoData",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_NoData",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntChildFunction.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Legal",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Legal",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Value",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntChildMoonCode.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Main",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Main",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntChildMoonConfirm.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_NameParent",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Error",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_CodeParent",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Main",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_NameParent",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Error",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_CodeParent",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_Main",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntChildMoonTop.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Main",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Main",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntControllerDel.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Num",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Num",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "P_Ico",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_IcoEff",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntControllerGyroCtrl.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Number_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Number_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Number_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Number_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "P_Ico",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "P_IcoEff",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntControllerStickTop.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_IcoStickBtm_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_IcoStickTop_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_IcoStickBtm",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_IcoStickTop",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Explain",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_SubExplain",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_IcoStickBtm_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "P_IcoStickTop_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "P_IcoStickBtm",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "P_IcoStickTop",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "T_Explain",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_SubExplain",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntDataMngList.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_NoData",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_NoData",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntDataMngSoft.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Version",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Version",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntDate.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Time",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Time",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntDisplay.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_BrightDisplayMode",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_BrightDisplayMode",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntDockUpdate.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntErrDetail.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Code",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Title",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Code",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Title",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Label",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Num",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Value",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntPlayerDeleteConfirm.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_Caution",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_Caution",
+     "ForegroundColor": "32000000",
+     "BackgroundColor": "DC1E1C1C"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntPlayerLA.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_PlayerName",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_PlayerName",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntPlayerMigIntro.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Text",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Text",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntPlayerMigIntro2.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Text",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Text",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntPlayerNA.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_AccountError",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_ResultIcon",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_PlayerName",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_AccountError",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "P_ResultIcon",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "T_PlayerName",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntPlayerNAFrd.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_FrdCode",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_FrdCode",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntPlayerNAOnlineLicense.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntPlayerUnlinkNA.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Text",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Text",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntRecoverData.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_NoData",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_NoData",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntSdFormatAgree.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Text",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Text",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntSoundSearch.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Wait",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Wait",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntStoryBackupSetting.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Explain",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Explain",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntStoryList.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_NoData",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_NoData",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntSup.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_SSID",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Err",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_ExFat",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Cradle",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Timezone",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Controller",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_NupVersion",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_NPNS",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_NPNS_LastNotified",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_SSID",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_Err",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_ExFat",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_Cradle",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_Timezone",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_Controller",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_NupVersion",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_NPNS",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_NPNS_LastNotified",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntSysFormatAgreeOffline.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_Caution",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Caution",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_Caution",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "T_Caution",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntSysUpdate2.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Ver",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_NoUpdate",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Ver",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_NoUpdate",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetDCntCheckIn.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetDCntChildESRB.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_HeadM",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_DetailM",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_HeadT",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_DetailT",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_HeadE10",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_DetailE10",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_HeadE",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_DetailE",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_HeadEC",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_DetailEC",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_HeadM",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_DetailM",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_HeadT",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_DetailT",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_HeadE10",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_DetailE10",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_HeadE",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_DetailE",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_HeadEC",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_DetailEC",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetDCntMoonInfo.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetDCntSup.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetDCntUSBConnect.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_Icon",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_Icon",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetDCntUSBConnectConfirm.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_Check",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_Check",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFF7A00"
+    },
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetDlgBtmTime.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Sepalate_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Sepalate_01",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Cologne",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Sepalate_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_Sepalate_01",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_Cologne",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetStoryDCntConflictError.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "P_Icon",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetTextErrInfo.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Num",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Label",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Value",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Num",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Label",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Value",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetTextInfoHead.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Label",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Value",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Label",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Value",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetTextInfoNet.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Label",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Value",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Label",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_Value",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetTextInfoShop.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetTextSerial.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_Device",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Number",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Label",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_NotFound",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Device",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Number",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Label",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_NotFound",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/TextBtnListAside.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/TextH2.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/TextHeadCenter.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/TextNml.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/TextNmlCenter.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/UrlHelp.bflyt",
+   "Patches": [
+    {
+     "PaneName": "P_IllustHelp",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_SiteName",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Url",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Address",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_IllustHelp",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF1E1C1C"
+    },
+    {
+     "MaterialName": "T_SiteName",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    },
+    {
+     "MaterialName": "T_Url",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Address",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "C7433C3C"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntDataMngScanSd.bflyt",
+   "Patches": [],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntNtfFriend.bflyt",
+   "Patches": [],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    },
+    {
+     "MaterialName": "T_Value",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFDB6900"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/SetCntTerms.bflyt",
+   "Patches": [],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FF000000"
+    }
+   ]
+  }
+ ]
+}

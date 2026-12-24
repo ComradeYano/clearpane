@@ -1,0 +1,67 @@
+{
+ "Tracks": [
+  {
+   "anim": "anim/TextH1_Icon.bflan",
+   "pane": "T_00",
+   "tag": "FLPA",
+   "target": 0,
+   "value": -538
+  },
+  {
+   "anim": "anim/BaseBg_In.bflan",
+   "pane": "N_Root",
+   "tag": "FLVC",
+   "target": 16,
+   "value": 255
+  },
+  {
+   "anim": "anim/BaseBg_Out.bflan",
+   "pane": "N_Root",
+   "tag": "FLVC",
+   "target": 16,
+   "value": 255
+  },
+  {
+   "anim": "anim/BgNml_In.bflan",
+   "pane": "N_Root",
+   "tag": "FLVC",
+   "target": 16,
+   "value": 255
+  },
+  {
+   "anim": "anim/BgNml_Out.bflan",
+   "pane": "N_Root",
+   "tag": "FLVC",
+   "target": 16,
+   "value": 255
+  }
+ ],
+ "Retarget": [
+  {
+   "anim": "anim/BtnNav_Root_Active.bflan",
+   "group": "G_ActiveFill",
+   "rename": {
+    "P_Active": "P_BtnBase"
+   }
+  },
+  {
+   "anim": "anim/BtnNav_Root_Inactive.bflan",
+   "group": "G_ActiveFill",
+   "rename": {
+    "P_Active": "P_BtnBase"
+   }
+  },
+  {
+   "anim": "anim/BtnNav_Root_FocusKey.bflan",
+   "rename": {
+    "P_BtnBase": "P_BtnDecideKey"
+   }
+  },
+  {
+   "anim": "anim/BtnNav_Root_UnFocusKey.bflan",
+   "rename": {
+    "P_BtnBase": "P_BtnDecideKey"
+   }
+  }
+ ]
+}

@@ -4,8 +4,10 @@
 // NxEntry::DoInstall, without its dialogs), then ClearpaneAnim applies the theme's animation edits. The parts in this
 // build (romfs:/clearpane/parts/, written by scripts/patchset.py in the theme project) carry our layout JSON, the
 // backgrounds, the icons and the edit lists, never whole animations.
+// 1.1.0 (2026-12-23): every part in two styles, dark and light, built from the same original.
 #pragma once
 #include <cstdint>
+#include <map>
 #include <string>
 #include <vector>
 
@@ -19,10 +21,9 @@ namespace ClearpaneParts
 
 	struct Result
 	{
-		std::vector<BuiltFile> Files;
+		std::map<std::string, std::vector<BuiltFile>> Styles; // "dark" and "light"; one with nothing built isn't in here
 		std::vector<std::string> Themed;   // the screens built, e.g. "Settings"
-		std::vector<std::string> Problems; // one line per screen with changes left out or not built
-		int LeftOut = 0;                   // changes left out because they don't fit this firmware
+		std::vector<std::string> Problems; // a line per screen with changes left out, or not built, in a style
 		bool LockSkipped = false;          // the lock screen wasn't built: its HOME Menu patch isn't installed
 	};
 

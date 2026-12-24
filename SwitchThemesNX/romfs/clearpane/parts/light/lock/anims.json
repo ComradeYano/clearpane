@@ -1,0 +1,32 @@
+{
+ "Tracks": [
+  {
+   "anim": "anim/EntMain_LockHomeIn.bflan",
+   "pane": "N_CntR",
+   "tag": "FLPA",
+   "target": 0,
+   "value": 180
+  },
+  {
+   "anim": "anim/EntMain_LockHomeOut.bflan",
+   "pane": "N_CntR",
+   "tag": "FLPA",
+   "target": 0,
+   "value": 180
+  },
+  {
+   "anim": "anim/EntMain_LockMainIn.bflan",
+   "pane": "N_CntR",
+   "tag": "FLPA",
+   "target": 0,
+   "value": 180
+  },
+  {
+   "anim": "anim/EntMain_LockMainOut.bflan",
+   "pane": "N_CntR",
+   "tag": "FLPA",
+   "target": 0,
+   "value": 180
+  }
+ ]
+}

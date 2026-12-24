@@ -834,7 +834,19 @@
      "ColorTL": "00FFFFFF",
      "ColorTR": "00FFFFFF",
      "ColorBL": "00FFFFFF",
-     "ColorBR": "00FFFFFF"
+     "ColorBR": "00FFFFFF",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
     },
     {
      "PaneName": "P_Reset",
@@ -847,6 +859,97 @@
      "PaneName": "T_Main",
      "ColorTL": "FFFFFFFF",
      "ColorBL": "FFFFFFFF"
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "P_Color",
+     "ForegroundColor": "00FFA954",
+     "BackgroundColor": "FFFFA954"
+    }
+   ]
+  },
+  {
+   "FileName": "blyt/RdtBtnChangeUser.bflyt",
+   "Patches": [
+    {
+     "PaneName": "T_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_Pict",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "C_B",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "P_BtnTouch",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      },
+      {
+       "PropName": "S_RoundRadius",
+       "PropValues": [
+        "14"
+       ],
+       "type": 2
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_00",
+     "ForegroundColor": "00FFA954",
+     "BackgroundColor": "FFFFA954"
+    },
+    {
+     "MaterialName": "P_Pict",
+     "ForegroundColor": "00FFA954",
+     "BackgroundColor": "FFFFA954"
+    },
+    {
+     "MaterialName": "P_BtnTouch",
+     "ForegroundColor": "00E07409",
+     "BackgroundColor": "FFE07409"
     }
    ]
   },
@@ -1024,40 +1127,6 @@
      "MaterialName": "P_Image",
      "ForegroundColor": "00000000",
      "BackgroundColor": "FFFFFFFF"
-    }
-   ]
-  },
-  {
-   "FileName": "blyt/RdtBtnChangeUser.bflyt",
-   "Patches": [
-    {
-     "PaneName": "P_BtnTouch",
-     "UsdPatches": [
-      {
-       "PropName": "C_W",
-       "PropValues": [
-        "0",
-        "0",
-        "0",
-        "0"
-       ],
-       "type": 1
-      },
-      {
-       "PropName": "S_RoundRadius",
-       "PropValues": [
-        "14"
-       ],
-       "type": 2
-      }
-     ]
-    }
-   ],
-   "Materials": [
-    {
-     "MaterialName": "P_BtnTouch",
-     "ForegroundColor": "00E07409",
-     "BackgroundColor": "FFE07409"
     }
    ]
   },

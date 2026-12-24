@@ -232,6 +232,21 @@
        "type": 1
       }
      ]
+    },
+    {
+     "PaneName": "P_Color",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
     }
    ],
    "Materials": [
@@ -244,6 +259,11 @@
      "MaterialName": "P_Tip",
      "ForegroundColor": "001E1C1C",
      "BackgroundColor": "E91E1C1C"
+    },
+    {
+     "MaterialName": "P_Color",
+     "ForegroundColor": "00FFFFFF",
+     "BackgroundColor": "FFFFFFFF"
     }
    ]
   },

@@ -1,6 +1,7 @@
 // Added for Clearpane (2026-11-12): Linux tests for the parts-only install's animation edits (ClearpaneAnim) and the
 // install record with one entry per firmware (ClearpaneRecord). The animation files are synthetic, built here in code
 // with the layout scripts/anim_patch.py reads, so no Nintendo-format file is committed. Run: make -C SwitchThemesNX/test/clearpane
+// 2026-12-23: the record's format 4, with each style's files apart.
 #include "../../source/SwitchTools/ClearpaneAnim.hpp"
 #include "../../source/SwitchTools/ClearpaneRecord.hpp"
 
@@ -306,7 +307,7 @@ namespace
 		const auto paths = ClearpaneRecord::Paths(rec);
 		CHECK(paths.size() == 3 && paths[0] == "sdmc:/a" && paths[1] == "sdmc:/fade/new.ips" && paths[2] == "sdmc:/parts-only");
 
-		// Format 3 round trip
+		// Format 4 round trip
 		const auto again = ClearpaneRecord::Parse(ClearpaneRecord::Serialize(rec), "");
 		CHECK(again.Entries.size() == 2);
 		CHECK(again.Entries[1].Firmware == "test" && again.Entries[1].Hash == "clearpanetest" && again.Entries[1].Kind == "parts");
@@ -324,6 +325,54 @@ namespace
 		CHECK(Throws([] { ClearpaneRecord::Parse(R"({"format": 3, "installs": [{"kind": "other", "files": []}]})", ""); }));
 		CHECK(Throws([] { ClearpaneRecord::Parse("{", ""); }));
 	}
+
+	void TestStyles()
+	{
+		std::printf("record with two styles\n");
+		const std::string home = "sdmc:/atmosphere/contents/0100000000001000/";
+		const std::string set = home + "romfs/lyt/Set.szs", added = home + "romfs/lyt/New.szs", version = home + "version_hash.bin";
+		CHECK(ClearpaneRecord::IsStyleFile(set) && ClearpaneRecord::IsStyleFile(version));
+		CHECK(!ClearpaneRecord::IsStyleFile(home + "fsmitm.flag"));
+		CHECK(!ClearpaneRecord::IsStyleFile("sdmc:/atmosphere/contents/0100000000000811/romfs/nintendo_udsg-r_std_003.bfttf"));
+		CHECK(!ClearpaneRecord::IsStyleFile("sdmc:/atmosphere/exefs_patches/clearpane_fade/0100000000001000.ips"));
+
+		// 1.0.0's record: its one style reads as dark
+		const auto old = ClearpaneRecord::Parse(R"({"format": 3, "app": "Clearpane", "guard": true, "installs": [
+			{"firmware": "21.0.0", "hash": "F6B2", "kind": "full", "complete": true, "app_version": "1.0.0", "files": [
+			{"path": "sdmc:/atmosphere/contents/0100000000001000/romfs/lyt/Set.szs", "size": 1, "sha256": "AA"},
+			{"path": "sdmc:/atmosphere/contents/0100000000001000/version_hash.bin", "size": 64, "sha256": "bb"},
+			{"path": "sdmc:/font", "size": 2, "sha256": "cc"}]}]})", "");
+		CHECK(old.Entries.size() == 1 && old.Entries[0].Files.size() == 1 && old.Entries[0].Styles.size() == 1);
+		CHECK(old.Entries[0].Styles.at("dark").size() == 2 && ClearpaneRecord::FileCount(old.Entries[0]) == 3);
+
+		// Two styles over it: a file both list counts twice, its path once, and either style's hash is ours
+		auto e = Entry("21.0.0", "f6b2", "full", { { "sdmc:/font", 2, "cc" } });
+		e.Styles["dark"] = { { set, 1, "aa" }, { added, 1, "dd" } };
+		e.Styles["light"] = { { set, 1, "ee" }, { added, 1, "ff" } };
+		auto rec = old;
+		auto dropped = ClearpaneRecord::Replace(rec, e);
+		CHECK(rec.Entries.size() == 1 && dropped.size() == 1 && dropped[0].Path == version && dropped[0].Sha256 == "bb");
+		CHECK(ClearpaneRecord::FileCount(rec.Entries[0]) == 5);
+		const auto paths = ClearpaneRecord::Paths(rec);
+		CHECK(paths.size() == 3 && paths[0] == "sdmc:/font" && paths[1] == set && paths[2] == added);
+		CHECK(ClearpaneRecord::IsOurs(rec, set, "aa") && ClearpaneRecord::IsOurs(rec, set, "EE"));
+		CHECK(!ClearpaneRecord::IsOurs(rec, set, "dd") && !ClearpaneRecord::IsOurs(rec, version, "bb"));
+
+		const auto again = ClearpaneRecord::Parse(ClearpaneRecord::Serialize(rec), "");
+		CHECK(again.Entries.size() == 1 && again.Entries[0].Files.size() == 1 && again.Entries[0].Styles.size() == 2);
+		CHECK(again.Entries[0].Styles.at("light")[1].Path == added && again.Entries[0].Styles.at("light")[1].Sha256 == "ff");
+		CHECK(ClearpaneRecord::Serialize(again) == ClearpaneRecord::Serialize(rec));
+
+		// Dropping an archive drops it in both styles
+		dropped = ClearpaneRecord::Replace(rec, Entry("21.0.0", "f6b2", "full", { { "sdmc:/font", 2, "cc" } }));
+		CHECK(dropped.size() == 4 && dropped[0].Path == set && dropped[3].Path == added);
+
+		CHECK(Throws([] { ClearpaneRecord::Parse(R"({"format": 4, "installs": [{"files": []}]})", ""); })); // no styles
+		CHECK(Throws([] { ClearpaneRecord::Parse(R"({"format": 4, "installs": [{"files": [], "styles": {"blue": []}}]})", ""); }));
+		const std::string noHash = R"({"format": 4, "installs": [{"complete": true, "files": [],
+			"styles": {"dark": [{"path": "p", "size": 1}]}}]})";
+		CHECK(Throws([&] { ClearpaneRecord::Parse(noHash, ""); }));
+	}
 }
 
 int main()
@@ -332,6 +381,7 @@ int main()
 	TestRetarget();
 	TestParse();
 	TestRecord();
+	TestStyles();
 	std::printf("%d checks, %d failed\n", checks, failures);
 	return failures ? 1 : 0;
 }

@@ -1,17 +1,17 @@
 # Clearpane
 
-A dark, glassy theme for the Nintendo Switch HOME Menu and its system screens, installed and removed with one
-button. Clearpane is a fork of [NXThemes Installer](https://github.com/exelix11/SwitchThemeInjector) by exelix; the
-original README is in that repository and in this one's history.
+A glassy theme for the Nintendo Switch HOME Menu and its system screens, in dark and light, installed and removed
+with one button. Clearpane is a fork of [NXThemes Installer](https://github.com/exelix11/SwitchThemeInjector) by
+exelix; the original README is in that repository and in this one's history.
 
-![HOME Menu](docs/images/home.png)
-
-| | |
+| Dark | Light |
 | --- | --- |
-| ![Settings](docs/images/settings.png) | ![User page](docs/images/user-page.png) |
-| ![News](docs/images/news.png) | ![Lock screen](docs/images/lock-screen.png) |
+| ![HOME Menu in dark](docs/images/home-dark.png) | ![HOME Menu in light](docs/images/home-light.png) |
+| ![System Settings > Themes in dark](docs/images/settings-dark.png) | ![System Settings > Themes in light](docs/images/settings-light.png) |
+| ![Quick Settings in dark](docs/images/quick-settings-dark.png) | ![Quick Settings in light](docs/images/quick-settings-light.png) |
 
-These are renders of the design; the theme on the console matches them.
+The HOME Menu, System Settings > Themes and Quick Settings (hold HOME), drawn with made-up games. The console looks the
+same apart from small details, such as the clock's digits and the battery.
 
 ## What it themes
 
@@ -21,10 +21,18 @@ These are renders of the design; the theme on the console matches them.
   other system apps, the system font (Inter) and the colour of screen changes.
 - **Parts only** (firmware 20.0.0 and later without a full set): the HOME Menu and its dialogs, the lock screen,
   All Software, Settings, News, the User page, Player Select and the system font. The other screens stay stock, and
-  screen changes may flash grey. Parts only is best effort: it's built on your console for a firmware nobody has
-  checked it on.
+  screen changes may flash grey. Nintendo draws Quick Settings, the POWER menu and pop-ups dark under Basic Light too,
+  so with parts only they're dark beside the light style. Parts only is best effort: it's built on your console for a
+  firmware nobody has checked it on.
 
 Clearpane needs a Switch running [Atmosphère](https://github.com/Atmosphere-NX/Atmosphere).
+
+## Dark and light
+
+Clearpane installs both styles and follows **System Settings > Themes**: Basic Dark gives the dark style, Basic Light
+the light one. After changing the setting, restart the console: the style changes while it starts. Until then the
+screens keep the old style and only the colour of screen changes follows. With the full theme, that page says so in red
+(in English, whatever the console's language).
 
 ## Install
 
@@ -48,8 +56,8 @@ tool has replaced some of them since, it lists them and asks whether to delete t
 
 ## Firmware updates
 
-Clearpane installs a small boot guard. At every start it compares the firmware the theme was made for with the one
-that runs:
+Clearpane installs a small boot guard. At every start it puts the right style in place, and it compares the firmware the
+theme was made for with the one that runs:
 
 - **After an update** it moves the theme's files aside, so the console starts with the stock look instead of
   crashing. Open Clearpane: it offers to install for the new firmware (the full theme if this version has a set for
@@ -61,7 +69,7 @@ puts that module back if it was there before.
 
 ## emuMMC and sysMMC on different firmware
 
-Both start from the same SD card. Install once on each; the guard swaps the right set in at every start. A sysMMC
+Both start from the same SD card. Install once on each; the guard swaps the right files in at every start. A sysMMC
 that runs without Atmosphère loads nothing from the SD card, so it needs nothing.
 
 ## If the console doesn't start
@@ -78,20 +86,20 @@ delete these folders, as far as they exist:
 | `atmosphere/contents/0100000000001008/` | the keyboard |
 | `atmosphere/contents/<title>/romfs/lyt/` | any other screen that fails to open |
 | `atmosphere/exefs_patches/clearpane_fade/` | the screen-change colour |
-| `config/clearpane/` | Clearpane's record, the guard's list and the files it keeps aside |
+| `config/clearpane/` | Clearpane's record, the guard's lists and the files it keeps aside (the other style's too) |
 
 ## Help test it
 
-Clearpane is tested on a Switch Lite on firmware 21.0.0. TV mode, attached Joy-Con, other models and other firmware
-haven't been seen yet. If you try them, please open an issue with the "Console test" template.
+Clearpane is tested on a Switch Lite on firmware 21.0.0, in both styles. TV mode, attached Joy-Con, other models and
+other firmware haven't been seen yet. If you try them, please open an issue with the "Console test" template.
 
 ## How it's built
 
 - The app builds in GitHub Actions (`.github/workflows/clearpane.yml`) in the devkitPro container, after the boot
   guard's scenario tests and the app's own tests pass on Linux.
-- The patch set for each firmware (`SwitchThemesNX/romfs/clearpane/`) holds deltas: instructions that copy from the
-  console's original file plus the theme's own bytes, with the SHA-256 of the original and of the result. A check on
-  the PC makes sure no stretch of Nintendo's bytes is carried.
+- The patch set for each firmware (`SwitchThemesNX/romfs/clearpane/`) holds deltas for both styles: instructions that
+  copy from the console's original file plus the theme's own bytes, with the SHA-256 of the original and of the result.
+  A check on the PC makes sure no stretch of Nintendo's bytes is carried.
 - The theme's sources (layouts, art, the build scripts) are in
   [ComradeYano/clearpane-theme](https://github.com/ComradeYano/clearpane-theme).
 - `CLEARPANE.md` lists every change made to NXThemes Installer.

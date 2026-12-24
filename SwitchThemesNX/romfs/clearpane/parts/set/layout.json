@@ -93,6 +93,81 @@
    ]
   },
   {
+   "FileName": "blyt/SetCntNetTest.bflyt",
+   "Patches": [
+    {
+     "PaneName": "N_Root",
+     "Position": {
+      "X": 210,
+      "Y": 0,
+      "Z": 0
+     }
+    },
+    {
+     "PaneName": "T_Comp",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Testing",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    },
+    {
+     "PaneName": "T_Testing_00",
+     "UsdPatches": [
+      {
+       "PropName": "C_W",
+       "PropValues": [
+        "0",
+        "0",
+        "0",
+        "0"
+       ],
+       "type": 1
+      }
+     ]
+    }
+   ],
+   "Materials": [
+    {
+     "MaterialName": "T_Comp",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFA954"
+    },
+    {
+     "MaterialName": "T_Testing",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "FFFFFFFF"
+    },
+    {
+     "MaterialName": "T_Testing_00",
+     "ForegroundColor": "00000000",
+     "BackgroundColor": "99F5EBEB"
+    }
+   ]
+  },
+  {
    "FileName": "blyt/BgNml.bflyt",
    "Patches": [
     {
@@ -392,24 +467,24 @@
      "PaneName": "B_Cursor",
      "Position": {
       "X": 0,
-      "Y": -12.5,
+      "Y": -13.5,
       "Z": 0
      },
      "Size": {
       "X": 410,
-      "Y": 531
+      "Y": 529
      }
     },
     {
      "PaneName": "B_Scroll",
      "Position": {
       "X": 0,
-      "Y": -12.5,
+      "Y": -13.5,
       "Z": 0
      },
      "Size": {
       "X": 410,
-      "Y": 531
+      "Y": 529
      }
     }
    ]
@@ -445,14 +520,14 @@
      "PaneName": "N_Top",
      "Size": {
       "X": 10,
-      "Y": 106
+      "Y": 108
      }
     },
     {
      "PaneName": "N_Sup",
      "Position": {
       "X": 0,
-      "Y": -106,
+      "Y": -108,
       "Z": 0
      },
      "Size": {
@@ -476,7 +551,7 @@
      "PaneName": "N_FlightMode",
      "Position": {
       "X": 0,
-      "Y": -150,
+      "Y": -152,
       "Z": 0
      },
      "Size": {
@@ -500,7 +575,7 @@
      "PaneName": "N_Display",
      "Position": {
       "X": 0,
-      "Y": -194,
+      "Y": -196,
       "Z": 0
      },
      "Size": {
@@ -524,7 +599,7 @@
      "PaneName": "N_Sound",
      "Position": {
       "X": 0,
-      "Y": -238,
+      "Y": -240,
       "Z": 0
      },
      "Size": {
@@ -548,7 +623,7 @@
      "PaneName": "N_Lock",
      "Position": {
       "X": 0,
-      "Y": -282,
+      "Y": -284,
       "Z": 0
      },
      "Size": {
@@ -572,7 +647,7 @@
      "PaneName": "N_Child",
      "Position": {
       "X": 0,
-      "Y": -326,
+      "Y": -328,
       "Z": 0
      },
      "Size": {
@@ -596,7 +671,7 @@
      "PaneName": "N_Internet",
      "Position": {
       "X": 0,
-      "Y": -370,
+      "Y": -372,
       "Z": 0
      },
      "Size": {
@@ -620,7 +695,7 @@
      "PaneName": "N_DataMng",
      "Position": {
       "X": 0,
-      "Y": -414,
+      "Y": -416,
       "Z": 0
      },
      "Size": {
@@ -644,7 +719,7 @@
      "PaneName": "N_Player",
      "Position": {
       "X": 0,
-      "Y": -458,
+      "Y": -460,
       "Z": 0
      },
      "Size": {
@@ -668,7 +743,7 @@
      "PaneName": "N_Mii",
      "Position": {
       "X": 0,
-      "Y": -502,
+      "Y": -504,
       "Z": 0
      },
      "Size": {
@@ -692,7 +767,7 @@
      "PaneName": "N_Amiibo",
      "Position": {
       "X": 0,
-      "Y": -546,
+      "Y": -548,
       "Z": 0
      },
      "Size": {
@@ -716,7 +791,7 @@
      "PaneName": "N_Line_02",
      "Position": {
       "X": 0,
-      "Y": -590,
+      "Y": -592,
       "Z": 0
      },
      "Size": {
@@ -728,7 +803,7 @@
      "PaneName": "N_Theme",
      "Position": {
       "X": 0,
-      "Y": -590,
+      "Y": -592,
       "Z": 0
      },
      "Size": {
@@ -752,7 +827,7 @@
      "PaneName": "N_Ntf",
      "Position": {
       "X": 0,
-      "Y": -634,
+      "Y": -636,
       "Z": 0
      },
      "Size": {
@@ -776,7 +851,7 @@
      "PaneName": "N_Sleep",
      "Position": {
       "X": 0,
-      "Y": -678,
+      "Y": -680,
       "Z": 0
      },
      "Size": {
@@ -800,7 +875,7 @@
      "PaneName": "N_Controller",
      "Position": {
       "X": 0,
-      "Y": -722,
+      "Y": -724,
       "Z": 0
      },
      "Size": {
@@ -824,7 +899,7 @@
      "PaneName": "N_Tv",
      "Position": {
       "X": 0,
-      "Y": -766,
+      "Y": -768,
       "Z": 0
      },
      "Size": {
@@ -848,7 +923,7 @@
      "PaneName": "N_Hardware",
      "Position": {
       "X": 0,
-      "Y": -810,
+      "Y": -812,
       "Z": 0
      },
      "Size": {
@@ -872,7 +947,7 @@
      "PaneName": "N_Btm",
      "Position": {
       "X": 0,
-      "Y": -854,
+      "Y": -856,
       "Z": 0
      },
      "Size": {
@@ -6320,73 +6395,6 @@
      "MaterialName": "T_ResultBcat",
      "ForegroundColor": "00000000",
      "BackgroundColor": "FFFFFFFF"
-    }
-   ]
-  },
-  {
-   "FileName": "blyt/SetCntNetTest.bflyt",
-   "Patches": [
-    {
-     "PaneName": "T_Comp",
-     "UsdPatches": [
-      {
-       "PropName": "C_W",
-       "PropValues": [
-        "0",
-        "0",
-        "0",
-        "0"
-       ],
-       "type": 1
-      }
-     ]
-    },
-    {
-     "PaneName": "T_Testing",
-     "UsdPatches": [
-      {
-       "PropName": "C_W",
-       "PropValues": [
-        "0",
-        "0",
-        "0",
-        "0"
-       ],
-       "type": 1
-      }
-     ]
-    },
-    {
-     "PaneName": "T_Testing_00",
-     "UsdPatches": [
-      {
-       "PropName": "C_W",
-       "PropValues": [
-        "0",
-        "0",
-        "0",
-        "0"
-       ],
-       "type": 1
-      }
-     ]
-    }
-   ],
-   "Materials": [
-    {
-     "MaterialName": "T_Comp",
-     "ForegroundColor": "00000000",
-     "BackgroundColor": "FFFFA954"
-    },
-    {
-     "MaterialName": "T_Testing",
-     "ForegroundColor": "00000000",
-     "BackgroundColor": "FFFFFFFF"
-    },
-    {
-     "MaterialName": "T_Testing_00",
-     "ForegroundColor": "00000000",
-     "BackgroundColor": "99F5EBEB"
     }
    ]
   },
